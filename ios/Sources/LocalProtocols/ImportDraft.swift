@@ -123,6 +123,44 @@ struct ImportDraft: Codable, Equatable {
         (try? expandTemplate(templates, .object(["id": .string(r.id), "params": .object(r.params)]))) != nil
     }
 
+    // MARK: - Details checks (card fields, tiers)
+
+    static let ymd: DateFormatter = {
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian); f.locale = Locale(identifier: "en_US_POSIX")
+        f.timeZone = .current; f.dateFormat = "yyyy-MM-dd"; f.isLenient = false
+        return f
+    }()
+    /// The stored date only when it is exactly YYYY-MM-DD and a real day.
+    static func parseYMD(_ s: String) -> Date? {
+        guard s.range(of: #"^\d{4}-\d{2}-\d{2}$"#, options: .regularExpression) != nil, let d = ymd.date(from: s) else { return nil }
+        return ymd.string(from: d) == s ? d : nil
+    }
+    /// A starting point for the date picker from text typed earlier (US month/day order);
+    /// the user sees it in the picker and corrects it against the card.
+    static func suggestedDate(_ s: String) -> Date? {
+        let t = s.trimmingCharacters(in: .whitespaces)
+        for fmt in ["M/d/yyyy", "M-d-yyyy", "M.d.yyyy", "yyyy/M/d", "yyyy-M-d", "MMMM d, yyyy", "MMM d, yyyy", "M/d/yy"] {
+            let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = fmt; f.isLenient = false
+            if let d = f.date(from: t) { return d }
+        }
+        return nil
+    }
+
+    /// Problems in the Details step that would stop the profile validating.
+    var detailsIssues: [String] {
+        var out: [String] = []
+        if institution.trimmingCharacters(in: .whitespaces).isEmpty { out.append("Type the institution") }
+        if revisionDate.isEmpty { out.append("Choose the revision date") }
+        else if Self.parseYMD(revisionDate) == nil { out.append("Choose the revision date with the date picker (“\(revisionDate)” can't be read)") }
+        if tiers.isEmpty { out.append("Add at least one tier") }
+        if tiers.contains(where: { $0.label.trimmingCharacters(in: .whitespaces).isEmpty }) { out.append("Give every tier a label") }
+        if Set(tiers.map(\.rank)).count != tiers.count { out.append("Give every tier a different rank") }
+        if Set(tiers.map(\.id)).count != tiers.count { out.append("Two tiers have the same name; rename or remove one") }
+        if vitals.contains(where: { $0.label.trimmingCharacters(in: .whitespaces).isEmpty }) { out.append("Give every vital a label") }
+        return out
+    }
+
     // MARK: - Assembly
 
     enum AssemblyError: LocalizedError, Equatable {

@@ -78,6 +78,22 @@ final class LocalProtocolsTests: XCTestCase {
         XCTAssertNoThrow(try d.buildProfile(templates: templates, createdVia: "photo_import"))
     }
 
+    func testRevisionDateIsCheckedBeforeSave() throws {
+        var d = ImportDraft()
+        d.institution = "Test"
+        d.tiers = [.init(id: "a", label: "A", color: "#000000", rank: 1)]
+        d.revisionDate = "2/23/2026"
+        XCTAssertNil(ImportDraft.parseYMD(d.revisionDate))
+        XCTAssertEqual(d.detailsIssues.count, 1)
+        XCTAssertEqual(ImportDraft.suggestedDate(d.revisionDate).map(ImportDraft.ymd.string), "2026-02-23")
+        XCTAssertNil(ImportDraft.parseYMD("2026-02-30"), "not a real day")
+        d.revisionDate = "2026-02-23"
+        XCTAssertNotNil(ImportDraft.parseYMD(d.revisionDate))
+        XCTAssertEqual(d.detailsIssues, [])
+        d.tiers.append(.init(id: "b", label: "B", color: "#000000", rank: 1))
+        XCTAssertEqual(d.detailsIssues, ["Give every tier a different rank"])
+    }
+
     // MARK: - Storage
 
     func testStorageProtectionAndBackupExclusion() throws {

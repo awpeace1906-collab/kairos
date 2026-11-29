@@ -238,7 +238,7 @@ struct PhotoImportFlow: View {
             Section("Card") {
                 TextField("Institution", text: $draft.institution)
                 TextField("Title", text: $draft.title)
-                TextField("Revision date (YYYY-MM-DD)", text: $draft.revisionDate).keyboardType(.numbersAndPunctuation)
+                revisionDateRow
                 TextField("Banner text (optional)", text: $draft.bannerText, axis: .vertical)
             }
             Section {
@@ -278,6 +278,33 @@ struct PhotoImportFlow: View {
             Button("Review lines") { reviewIndex = 0; step = .review }
                 .disabled(draft.lines.isEmpty || draft.tiers.isEmpty)
                 .accessibilityIdentifier("import-review-start")
+        }
+    }
+
+    /// Date picker only, so the stored value is always YYYY-MM-DD. Text typed in older drafts
+    /// is offered as the picker's starting point and must be checked against the card.
+    @ViewBuilder private var revisionDateRow: some View {
+        if let d = ImportDraft.parseYMD(draft.revisionDate) {
+            DatePicker("Revision date", selection: Binding(get: { d }, set: { draft.revisionDate = ImportDraft.ymd.string(from: $0) }),
+                       displayedComponents: .date)
+                .accessibilityIdentifier("import-revision-date")
+        } else {
+            VStack(alignment: .leading, spacing: 4) {
+                HStack {
+                    Text("Revision date")
+                    Spacer()
+                    Button("Choose…") {
+                        draft.revisionDate = ImportDraft.ymd.string(from: ImportDraft.suggestedDate(draft.revisionDate) ?? Date())
+                    }
+                    .accessibilityIdentifier("import-revision-date-choose")
+                }
+                if !draft.revisionDate.isEmpty {
+                    Text("“\(draft.revisionDate)” can't be read as a date. Tap Choose…, then check the date matches the card.")
+                        .font(Theme.caption).foregroundStyle(Theme.severityColor("high"))
+                } else {
+                    HelpLine("The card's last review or revision date.")
+                }
+            }
         }
     }
 
@@ -480,11 +507,15 @@ struct PhotoImportFlow: View {
     private var saveStep: some View {
         let gate = draft.saveGate
         let issues = draft.assemblyIssues(templates: store.templates)
-        let ready = gate.ok && issues.isEmpty
+        let details = draft.detailsIssues
+        let late = (gate.ok && issues.isEmpty && details.isEmpty) ? profileIssues : []
+        let ready = gate.ok && issues.isEmpty && details.isEmpty && late.isEmpty
         return Form {
             Section {
+                ForEach(details, id: \.self) { issueRow("Details", $0) { fromSave = false; step = .details } }
+                ForEach(late, id: \.self) { issueRow("Profile check", $0) { fromSave = false; step = .details } }
                 if ready { Label("Every line is assigned, confirmed and double-checked, and every criterion is complete.", systemImage: "checkmark.seal") }
-                ForEach(Array(gate.blocking.enumerated()), id: \.offset) { _, b in
+                ForEach(Array(gate.blocking.enumerated()).filter { !$0.element.code.hasPrefix("missing_") }, id: \.offset) { _, b in
                     let idx = b.line.flatMap { id in draft.lines.firstIndex { $0.id == id } }
                     issueRow(idx.map(draft.lineLabel) ?? "Details", Self.gateText(b.code)) {
                         if let idx { open(idx, .review) } else { step = .details }
@@ -515,6 +546,23 @@ struct PhotoImportFlow: View {
             }
         }
         .accessibilityIdentifier("save-issue")
+    }
+
+    /// The same validation the library runs on Save, run ahead of time, in words.
+    private var profileIssues: [String] {
+        do {
+            let built = try draft.buildProfile(templates: store.templates, createdVia: "photo_import")
+            return validateProfile(built, templates: store.templates).map { i in
+                switch i.code {
+                case "missing_metadata": return "Fill in \(i.at.replacingOccurrences(of: "_", with: " ")) on the Details step"
+                case "bad_revision_date": return "Choose the revision date with the date picker"
+                case "duplicate_tier_rank": return "Give every tier a different rank"
+                case "duplicate_tier_id": return "Two tiers have the same name"
+                case "no_tiers": return "Add at least one tier"
+                default: return "\(i.code.replacingOccurrences(of: "_", with: " ")) (\(i.at))"
+                }
+            }
+        } catch { return [error.localizedDescription] }
     }
 
     private static func gateText(_ code: String) -> String {
