@@ -467,18 +467,28 @@ struct PhotoImportFlow: View {
     private func fixBar(current: Int?) -> some View {
         let left = lineProblems.count
         return HStack {
-            Button { fromSave = false; step = .save } label: { Label("Save check", systemImage: "arrow.uturn.backward") }
-                .buttonStyle(.bordered)
-                .accessibilityIdentifier("import-back-to-save")
-            Spacer()
             if left > 0 {
+                Button { fromSave = false; step = .save } label: { Label("Save check", systemImage: "arrow.uturn.backward") }
+                    .buttonStyle(.bordered)
+                    .accessibilityIdentifier("import-back-to-save")
+                Spacer()
                 Button { nextProblem(after: current) } label: { Label("Next problem (\(left))", systemImage: "arrow.right") }
                     .buttonStyle(.borderedProminent).tint(Theme.accent)
                     .accessibilityIdentifier("import-next-problem")
             } else {
-                Label("No line problems left", systemImage: "checkmark.seal").font(Theme.caption).foregroundStyle(.secondary)
+                finishedButton.frame(maxWidth: .infinity)
             }
         }
+    }
+
+    /// Every line problem is fixed: back to the save check, where Save to library is waiting
+    /// (or any card-detail problem still left is listed).
+    private var finishedButton: some View {
+        Button { showLines = false; fromSave = false; step = .save } label: {
+            Label("Finished", systemImage: "checkmark.seal.fill").font(Theme.semibold(17)).frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.borderedProminent).tint(Theme.accent).controlSize(.large)
+        .accessibilityIdentifier("import-finished")
     }
 
     /// Every line at a glance: jump to any one, show only those needing attention,
@@ -498,6 +508,9 @@ struct PhotoImportFlow: View {
                 }
                 if shown.isEmpty {
                     Text(onlyProblems ? "No line needs attention." : "No lines.").foregroundStyle(.secondary)
+                }
+                if probs.isEmpty && !selecting && step != .save {
+                    Section { finishedButton.frame(maxWidth: .infinity) }
                 }
                 ForEach(shown, id: \.self) { i in
                     lineRow(i, problems: probs[i] ?? [])
