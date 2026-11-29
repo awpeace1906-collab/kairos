@@ -44,6 +44,40 @@ final class LocalProtocolsTests: XCTestCase {
         XCTAssertEqual(offenders, [], "a profile is in the app bundle")
     }
 
+    // MARK: - Save check (no fixture; generic placeholder text)
+
+    func testSaveCheckListsMissingTierKindAndRuleBeforeSave() throws {
+        let templates = try Self.kit("rule-templates.json")
+        var d = ImportDraft()
+        d.institution = "Test"; d.revisionDate = "2026-01-01"
+        d.tiers = [.init(id: "a", label: "A", color: "#000000", rank: 1)]
+        func l(_ id: String, _ text: String, _ role: String, tier: String?) -> ImportDraft.ReviewLine {
+            .init(id: id, text: text, sourceIndex: 0, page: nil, box: .zero, path: .ocr, role: role, tier: tier, confirmed: true, doubleChecked: true)
+        }
+        var crit = l("x1", "Item one", "criterion", tier: "a"); crit.kind = "criterion"
+        crit.auto = .init(id: "vital_lt", params: [:])                  // numbers not typed yet
+        let team = l("x2", "Member", "team_response", tier: nil)          // no tier
+        let noKind = l("x3", "Item two", "criterion", tier: "a")          // no kind
+        var adv = l("x4", "Advice", "criterion", tier: "a"); adv.kind = "advisory"
+        d.lines = [crit, team, noKind, adv, l("x5", "Footer", "metadata", tier: nil)]
+
+        XCTAssertTrue(d.saveGate.ok, "the kit's gate covers roles and confirmation only")
+        let issues = d.assemblyIssues(templates: templates)
+        XCTAssertEqual(issues.map(\.index), [0, 1, 2, 3])
+        XCTAssertEqual(issues.map(\.fix), [.rules, .review, .rules, .rules])
+        XCTAssertEqual(d.lineLabel(1), "Line 2 of 5 · “Member”", "users see line numbers and text, not internal ids")
+        XCTAssertThrowsError(try d.buildProfile(templates: templates, createdVia: "photo_import")) { e in
+            XCTAssertFalse(e.localizedDescription.contains("x2"), e.localizedDescription)
+        }
+
+        d.lines[0].auto = nil
+        d.lines[1].tier = "a"
+        d.lines[2].kind = "discretion"
+        d.lines[3].advisoryTier = "a"
+        XCTAssertEqual(d.assemblyIssues(templates: templates), [])
+        XCTAssertNoThrow(try d.buildProfile(templates: templates, createdVia: "photo_import"))
+    }
+
     // MARK: - Storage
 
     func testStorageProtectionAndBackupExclusion() throws {

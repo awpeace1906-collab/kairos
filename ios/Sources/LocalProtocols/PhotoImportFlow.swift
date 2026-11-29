@@ -29,6 +29,8 @@ struct PhotoImportFlow: View {
     @State private var message: String?
     @State private var reviewIndex = 0
     @State private var showHelp = false
+    @State private var fromSave = false        // opened a line from the save check; offer the way back
+    @State private var rulesFocus: Int?        // line index to scroll to on the rules step
 
     var body: some View {
         Group {
@@ -290,6 +292,7 @@ struct PhotoImportFlow: View {
                 let line = draft.lines[i]
                 ScrollView {
                     VStack(alignment: .leading, spacing: 12) {
+                        if fromSave { backToSave }
                         Text("Line \(i + 1) of \(draft.lines.count) · \(line.path.rawValue)").font(Theme.mono(11)).foregroundStyle(.secondary)
                         if let img = images[key(line.sourceIndex, line.page)]?.crop(normalized: line.box) {
                             Image(uiImage: img).resizable().scaledToFit().frame(maxHeight: 140)
@@ -306,6 +309,11 @@ struct PhotoImportFlow: View {
                             Text("None").tag("")
                             ForEach(draft.tiers) { Text($0.label).tag($0.id) }
                         } }
+                        if let r = draft.lines[i].role, ImportDraft.rolesNeedingTier.contains(r), draft.lines[i].tier == nil {
+                            Label("Choose a tier: a \(r.replacingOccurrences(of: "_", with: " ")) line needs one.", systemImage: "exclamationmark.triangle")
+                                .font(Theme.caption).foregroundStyle(Theme.severityColor("high"))
+                                .accessibilityIdentifier("review-tier-missing")
+                        }
                         HelpLine(ImportHelp.tier)
                         TextField("Group (optional)", text: Binding(get: { draft.lines[i].group ?? "" }, set: { draft.lines[i].group = $0.isEmpty ? nil : $0 }))
                         HStack {
@@ -352,7 +360,9 @@ struct PhotoImportFlow: View {
     private var templateList: [JSONValue] { store.templates["templates"]?.array ?? [] }
 
     private var rulesStep: some View {
+        ScrollViewReader { proxy in
         Form {
+            if fromSave { backToSave }
             ForEach(draft.lines.indices.filter { draft.lines[$0].role == "criterion" }, id: \.self) { i in
                 Section {
                     Text(draft.lines[i].text).font(Theme.callout)
@@ -381,9 +391,28 @@ struct PhotoImportFlow: View {
                         HelpLine(ImportHelp.advisoryTier)
                     default: EmptyView()
                     }
-                }
+                } header: { Text(draft.lineLabel(i)).textCase(nil) }
+                .id(i)
             }
-            Button("Review and save") { step = .save }.buttonStyle(.borderedProminent).tint(Theme.accent)
+            Button("Review and save") { fromSave = false; step = .save }.buttonStyle(.borderedProminent).tint(Theme.accent)
+        }
+        .onAppear {
+            if let f = rulesFocus { DispatchQueue.main.async { withAnimation { proxy.scrollTo(f, anchor: .top) } }; rulesFocus = nil }
+        }
+        }
+    }
+
+    private var backToSave: some View {
+        Button { fromSave = false; step = .save } label: { Label("Back to save check", systemImage: "arrow.uturn.backward") }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("import-back-to-save")
+    }
+
+    private func open(_ index: Int, _ fix: ImportDraft.Issue.Fix) {
+        fromSave = true
+        switch fix {
+        case .review: reviewIndex = index; step = .review
+        case .rules: rulesFocus = index; step = .rules
         }
     }
 
@@ -450,19 +479,52 @@ struct PhotoImportFlow: View {
 
     private var saveStep: some View {
         let gate = draft.saveGate
+        let issues = draft.assemblyIssues(templates: store.templates)
+        let ready = gate.ok && issues.isEmpty
         return Form {
-            Section("Save check") {
-                if gate.ok { Label("Every line is assigned, confirmed and double-checked.", systemImage: "checkmark.seal") }
+            Section {
+                if ready { Label("Every line is assigned, confirmed and double-checked, and every criterion is complete.", systemImage: "checkmark.seal") }
                 ForEach(Array(gate.blocking.enumerated()), id: \.offset) { _, b in
-                    Button("\(b.code.replacingOccurrences(of: "_", with: " "))\(b.line.map { " — \($0)" } ?? "")") {
-                        if let id = b.line, let idx = draft.lines.firstIndex(where: { $0.id == id }) { reviewIndex = idx; step = .review }
+                    let idx = b.line.flatMap { id in draft.lines.firstIndex { $0.id == id } }
+                    issueRow(idx.map(draft.lineLabel) ?? "Details", Self.gateText(b.code)) {
+                        if let idx { open(idx, .review) } else { step = .details }
                     }
                 }
+                ForEach(issues) { iss in
+                    issueRow(draft.lineLabel(iss.index), iss.problem) { open(iss.index, iss.fix) }
+                }
+            } header: { Text("Save check") } footer: {
+                if !ready { Text("Tap a problem to go to that line. Fix it, then tap “Back to save check”.") }
             }
             Button("Save to library") { save() }
-                .disabled(!gate.ok)
+                .disabled(!ready)
                 .buttonStyle(.borderedProminent).tint(Theme.accent)
                 .accessibilityIdentifier("import-save")
+        }
+    }
+
+    private func issueRow(_ where_: String, _ problem: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(problem).font(Theme.callout).foregroundStyle(Theme.severityColor("high"))
+                    Text(where_).font(Theme.caption).foregroundStyle(.secondary).lineLimit(2)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").font(Theme.caption).foregroundStyle(.tertiary)
+            }
+        }
+        .accessibilityIdentifier("save-issue")
+    }
+
+    private static func gateText(_ code: String) -> String {
+        switch code {
+        case "missing_institution": return "Type the institution on the Details step"
+        case "missing_revision_date": return "Type the revision date on the Details step"
+        case "unassigned_line": return "Choose a role"
+        case "unconfirmed_line": return "Confirm the line matches the card"
+        case "needs_double_check": return "Double-check every number and symbol"
+        default: return code.replacingOccurrences(of: "_", with: " ")
         }
     }
 

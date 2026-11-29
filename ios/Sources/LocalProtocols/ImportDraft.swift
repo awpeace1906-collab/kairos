@@ -72,16 +72,66 @@ struct ImportDraft: Codable, Equatable {
         }
     }
 
+    // MARK: - Assembly checks (shown in the save check, before Save is enabled)
+
+    /// "Line 114 of 140 · “Trauma attending within 15…”": how a line is named to the user (never its internal id).
+    func lineLabel(_ index: Int) -> String {
+        guard lines.indices.contains(index) else { return "Line \(index + 1)" }
+        let t = lines[index].text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let short = t.count > 48 ? String(t.prefix(48)) + "…" : t
+        return "Line \(index + 1) of \(lines.count) · “\(short)”"
+    }
+    func lineLabel(id: String) -> String { lines.firstIndex { $0.id == id }.map(lineLabel) ?? "Line \(id)" }
+
+    /// One thing that stops the profile being built, tied to the line and the step where it is fixed.
+    struct Issue: Identifiable, Equatable {
+        enum Fix: Equatable { case review, rules }
+        var id: String { "\(index)-\(problem)" }
+        let index: Int
+        let problem: String
+        let fix: Fix
+    }
+
+    static let rolesNeedingTier: Set<String> = ["criterion", "team_response", "response_time"]
+
+    /// Everything buildProfile would refuse, found ahead of time (the kit's save gate covers role,
+    /// confirmation and double-check; this covers tier, kind and auto-rule completeness).
+    func assemblyIssues(templates: JSONValue) -> [Issue] {
+        var out: [Issue] = []
+        for (i, l) in lines.enumerated() {
+            guard let role = l.role, role != "ignore" else { continue }
+            if Self.rolesNeedingTier.contains(role), l.tier == nil {
+                out.append(.init(index: i, problem: "Choose a tier", fix: .review))
+            }
+            guard role == "criterion" else { continue }
+            guard let kind = l.kind else { out.append(.init(index: i, problem: "Choose a kind", fix: .rules)); continue }
+            switch kind {
+            case "criterion":
+                if let r = l.auto, !templateOK(r, templates) { out.append(.init(index: i, problem: "Finish the auto-rule: every number and the vital", fix: .rules)) }
+            case "compound":
+                if (l.compoundRequiresTier ?? "").isEmpty { out.append(.init(index: i, problem: "Choose “Also needs any criterion of”", fix: .rules)) }
+                if let r = l.compoundBase, !templateOK(r, templates) { out.append(.init(index: i, problem: "Finish the base auto-rule: every number and the vital", fix: .rules)) }
+            case "advisory":
+                if (l.advisoryTier ?? "").isEmpty { out.append(.init(index: i, problem: "Choose “Show when the result is”", fix: .rules)) }
+            default: break
+            }
+        }
+        return out
+    }
+
+    private func templateOK(_ r: TemplateRef, _ templates: JSONValue) -> Bool {
+        (try? expandTemplate(templates, .object(["id": .string(r.id), "params": .object(r.params)]))) != nil
+    }
+
     // MARK: - Assembly
 
     enum AssemblyError: LocalizedError, Equatable {
-        case gate([String]), template(String, String), missingKind(String), missingTier(String)
+        case gate([String]), issues([String]), template(String, String)
         var errorDescription: String? {
             switch self {
             case .gate(let c): return "Not ready to save: \(c.joined(separator: ", "))."
-            case .template(let line, let code): return "Line \(line): auto-rule problem (\(code))."
-            case .missingKind(let line): return "Line \(line): choose a kind."
-            case .missingTier(let line): return "Line \(line): choose a tier."
+            case .issues(let s): return "Not ready to save. " + s.joined(separator: "\n")
+            case .template(let line, let code): return "\(line): auto-rule problem (\(code))."
             }
         }
     }
@@ -91,6 +141,8 @@ struct ImportDraft: Codable, Equatable {
     func buildProfile(templates: JSONValue, createdVia: String) throws -> JSONValue {
         let gate = saveGate
         guard gate.ok else { throw AssemblyError.gate(gate.blocking.map(\.code)) }
+        let issues = assemblyIssues(templates: templates)
+        guard issues.isEmpty else { throw AssemblyError.issues(issues.map { "\(lineLabel($0.index)): \($0.problem)." }) }
 
         var team: [String: [JSONValue]] = [:]
         var responseTime: [String: String] = [:]
@@ -114,10 +166,10 @@ struct ImportDraft: Codable, Equatable {
             case "group_header":
                 if let t = l.tier { currentGroup[t] = l.text } else { for t in tiers { currentGroup[t.id] = l.text } }
             case "team_response":
-                guard let t = l.tier else { throw AssemblyError.missingTier(l.id) }
+                guard let t = l.tier else { continue } // assemblyIssues already refused this
                 team[t, default: []].append(.string(l.text))
             case "response_time":
-                guard let t = l.tier else { throw AssemblyError.missingTier(l.id) }
+                guard let t = l.tier else { continue } // assemblyIssues already refused this
                 responseTime[t] = responseTime[t].map { $0 + " " + l.text } ?? l.text
             case "note":
                 if let i = lastCriterionIndex, var o = criteria[i].object {
@@ -125,8 +177,7 @@ struct ImportDraft: Codable, Equatable {
                     criteria[i] = .object(o)
                 }
             case "criterion":
-                guard let t = l.tier else { throw AssemblyError.missingTier(l.id) }
-                guard let kind = l.kind else { throw AssemblyError.missingKind(l.id) }
+                guard let t = l.tier, let kind = l.kind else { continue } // assemblyIssues already refused these
                 counters[t, default: 0] += 1
                 let group = l.group ?? currentGroup[t] ?? ""
                 var c: [String: JSONValue] = [
@@ -136,7 +187,7 @@ struct ImportDraft: Codable, Equatable {
                 switch kind {
                 case "criterion":
                     if let ref = l.auto {
-                        let x = try expand(ref, line: l.id)
+                        let x = try expand(ref, line: lineLabel(id: l.id))
                         c["auto"] = .object(["rule": x.rule, "label": .string(x.label), "template": x.ref])
                     }
                 case "compound":
@@ -147,12 +198,12 @@ struct ImportDraft: Codable, Equatable {
                         "unmet_hint": .string(l.compoundHint ?? ""),
                     ]
                     if let ref = l.compoundBase {
-                        let x = try expand(ref, line: l.id)
+                        let x = try expand(ref, line: lineLabel(id: l.id))
                         comp["base_auto"] = x.rule; comp["base_template"] = x.ref
                     }
                     c["compound"] = .object(comp)
                 case "advisory":
-                    c["show_when_result_tier"] = .string(l.advisoryTier ?? t)
+                    c["show_when_result_tier"] = .string(l.advisoryTier ?? "")
                 default: break
                 }
                 criteria.append(.object(c))
