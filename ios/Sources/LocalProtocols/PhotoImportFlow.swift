@@ -31,6 +31,11 @@ struct PhotoImportFlow: View {
     @State private var showHelp = false
     @State private var fromSave = false        // opened a line from the save check; offer the way back
     @State private var rulesFocus: Int?        // line index to scroll to on the rules step
+    @State private var lastOpened: Int?        // line last opened from a problem (for "Next problem")
+    @State private var showLines = false
+    @State private var onlyProblems = true
+    @State private var selecting = false
+    @State private var selected: Set<String> = []
 
     var body: some View {
         Group {
@@ -47,14 +52,20 @@ struct PhotoImportFlow: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) { Button("Close") { persist(); done() } }
-            if step == .review || step == .rules {
-                ToolbarItem(placement: .primaryAction) {
-                    Button { showHelp = true } label: { Image(systemName: "info.circle") }
-                        .accessibilityLabel("Definitions")
-                        .accessibilityIdentifier("import-help")
+            if step == .review || step == .rules || step == .save {
+                ToolbarItemGroup(placement: .primaryAction) {
+                    Button { selecting = false; selected = []; showLines = true } label: { Image(systemName: "list.bullet") }
+                        .accessibilityLabel("All lines")
+                        .accessibilityIdentifier("import-lines")
+                    if step != .save {
+                        Button { showHelp = true } label: { Image(systemName: "info.circle") }
+                            .accessibilityLabel("Definitions")
+                            .accessibilityIdentifier("import-help")
+                    }
                 }
             }
         }
+        .sheet(isPresented: $showLines) { lineListSheet }
         .sheet(isPresented: $showHelp) {
             ImportHelpSheet(templates: templateList.map {
                 JSONValueLite(label: $0["label"]?.string ?? "", plain: $0["plain"]?.string ?? "")
@@ -319,7 +330,7 @@ struct PhotoImportFlow: View {
                 let line = draft.lines[i]
                 ScrollView {
                     VStack(alignment: .leading, spacing: 12) {
-                        if fromSave { backToSave }
+                        if fromSave { fixBar(current: i) }
                         Text("Line \(i + 1) of \(draft.lines.count) · \(line.path.rawValue)").font(Theme.mono(11)).foregroundStyle(.secondary)
                         if let img = images[key(line.sourceIndex, line.page)]?.crop(normalized: line.box) {
                             Image(uiImage: img).resizable().scaledToFit().frame(maxHeight: 140)
@@ -389,7 +400,7 @@ struct PhotoImportFlow: View {
     private var rulesStep: some View {
         ScrollViewReader { proxy in
         Form {
-            if fromSave { backToSave }
+            if fromSave { fixBar(current: lastOpened) }
             ForEach(draft.lines.indices.filter { draft.lines[$0].role == "criterion" }, id: \.self) { i in
                 Section {
                     Text(draft.lines[i].text).font(Theme.callout)
@@ -426,17 +437,144 @@ struct PhotoImportFlow: View {
         .onAppear {
             if let f = rulesFocus { DispatchQueue.main.async { withAnimation { proxy.scrollTo(f, anchor: .top) } }; rulesFocus = nil }
         }
+        .onChange(of: rulesFocus) { f in
+            if let f { DispatchQueue.main.async { withAnimation { proxy.scrollTo(f, anchor: .top) } }; rulesFocus = nil }
+        }
         }
     }
 
-    private var backToSave: some View {
-        Button { fromSave = false; step = .save } label: { Label("Back to save check", systemImage: "arrow.uturn.backward") }
-            .buttonStyle(.bordered)
-            .accessibilityIdentifier("import-back-to-save")
+    // MARK: - Fixing problems without paging through every line
+
+    private struct Problem { let index: Int; let text: String; let fix: ImportDraft.Issue.Fix }
+
+    /// Every line-level problem (the kit's gate plus assembly checks), in card order.
+    private var lineProblems: [Problem] {
+        var out: [Problem] = []
+        for b in draft.saveGate.blocking {
+            if let id = b.line, let i = draft.lines.firstIndex(where: { $0.id == id }) { out.append(.init(index: i, text: Self.gateText(b.code), fix: .review)) }
+        }
+        out += draft.assemblyIssues(templates: store.templates).map { .init(index: $0.index, text: $0.problem, fix: $0.fix) }
+        return out.sorted { ($0.index, $0.fix == .review ? 0 : 1) < ($1.index, $1.fix == .review ? 0 : 1) }
+    }
+
+    /// Opens the next line with a problem after `current` (wrapping), or the save check when none are left.
+    private func nextProblem(after current: Int?) {
+        let ps = lineProblems
+        guard let p = ps.first(where: { $0.index > (current ?? -1) }) ?? ps.first else { fromSave = false; step = .save; return }
+        open(p.index, p.fix)
+    }
+
+    private func fixBar(current: Int?) -> some View {
+        let left = lineProblems.count
+        return HStack {
+            Button { fromSave = false; step = .save } label: { Label("Save check", systemImage: "arrow.uturn.backward") }
+                .buttonStyle(.bordered)
+                .accessibilityIdentifier("import-back-to-save")
+            Spacer()
+            if left > 0 {
+                Button { nextProblem(after: current) } label: { Label("Next problem (\(left))", systemImage: "arrow.right") }
+                    .buttonStyle(.borderedProminent).tint(Theme.accent)
+                    .accessibilityIdentifier("import-next-problem")
+            } else {
+                Label("No line problems left", systemImage: "checkmark.seal").font(Theme.caption).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    /// Every line at a glance: jump to any one, show only those needing attention,
+    /// or set role/tier on several at once. Confirmation stays one line at a time.
+    private var lineListSheet: some View {
+        let probs = Dictionary(grouping: lineProblems, by: \.index)
+        let shown = draft.lines.indices.filter { !onlyProblems || probs[$0] != nil }
+        return NavigationStack {
+            List {
+                Section {
+                    Picker("Show", selection: $onlyProblems) {
+                        Text("Needs attention (\(probs.count))").tag(true)
+                        Text("All (\(draft.lines.count))").tag(false)
+                    }
+                    .pickerStyle(.segmented)
+                    .accessibilityIdentifier("lines-filter")
+                }
+                if shown.isEmpty {
+                    Text(onlyProblems ? "No line needs attention." : "No lines.").foregroundStyle(.secondary)
+                }
+                ForEach(shown, id: \.self) { i in
+                    lineRow(i, problems: probs[i] ?? [])
+                }
+            }
+            .navigationTitle(selecting ? "\(selected.count) selected" : "Lines")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(selecting ? "Cancel" : "Select") { selecting.toggle(); selected = [] }
+                        .accessibilityIdentifier("lines-select")
+                }
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { showLines = false } }
+                if selecting {
+                    ToolbarItemGroup(placement: .bottomBar) {
+                        Menu("Set role") {
+                            ForEach(Self.roles, id: \.self) { r in
+                                Button(r.replacingOccurrences(of: "_", with: " ")) { bulk { $0.role = r } }
+                            }
+                        }
+                        .disabled(selected.isEmpty)
+                        .accessibilityIdentifier("lines-set-role")
+                        Spacer()
+                        Menu("Set tier") {
+                            Button("None") { bulk { $0.tier = nil } }
+                            ForEach(draft.tiers) { t in Button(t.label) { bulk { $0.tier = t.id } } }
+                        }
+                        .disabled(selected.isEmpty)
+                        .accessibilityIdentifier("lines-set-tier")
+                    }
+                }
+            }
+        }
+    }
+
+    private func bulk(_ change: (inout ImportDraft.ReviewLine) -> Void) {
+        for i in draft.lines.indices where selected.contains(draft.lines[i].id) { change(&draft.lines[i]) }
+    }
+
+    private func lineRow(_ i: Int, problems: [Problem]) -> some View {
+        let l = draft.lines[i]
+        let isSelected = selected.contains(l.id)
+        return Button {
+            if selecting {
+                if isSelected { selected.remove(l.id) } else { selected.insert(l.id) }
+            } else {
+                showLines = false
+                if let p = problems.first { open(i, p.fix) } else { fromSave = true; lastOpened = i; reviewIndex = i; step = .review }
+            }
+        } label: {
+            HStack(alignment: .top, spacing: 10) {
+                if selecting {
+                    Image(systemName: isSelected ? "checkmark.circle.fill" : "circle").foregroundStyle(isSelected ? Theme.accent : .secondary)
+                }
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("\(i + 1)  \(l.text)").font(Theme.callout).lineLimit(2).foregroundStyle(.primary)
+                    HStack(spacing: 6) {
+                        Text(l.role?.replacingOccurrences(of: "_", with: " ") ?? "no role")
+                        if let t = l.tier, let tier = draft.tiers.first(where: { $0.id == t }) { Text("· \(tier.label)") }
+                        if l.role == "criterion", let k = l.kind, k != "criterion" { Text("· \(k)") }
+                    }
+                    .font(Theme.caption).foregroundStyle(.secondary)
+                    if let p = problems.first {
+                        Text(problems.count > 1 ? "\(p.text) (+\(problems.count - 1) more)" : p.text)
+                            .font(Theme.caption).foregroundStyle(Theme.severityColor("high"))
+                    }
+                }
+                Spacer(minLength: 0)
+                if problems.isEmpty && l.confirmed { Image(systemName: "checkmark").font(Theme.caption).foregroundStyle(.secondary) }
+            }
+        }
+        .accessibilityIdentifier("line-row-\(i + 1)")
     }
 
     private func open(_ index: Int, _ fix: ImportDraft.Issue.Fix) {
         fromSave = true
+        lastOpened = index
         switch fix {
         case .review: reviewIndex = index; step = .review
         case .rules: rulesFocus = index; step = .rules
