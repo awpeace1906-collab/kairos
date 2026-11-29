@@ -28,6 +28,7 @@ struct PhotoImportFlow: View {
     @State private var busy = false
     @State private var message: String?
     @State private var reviewIndex = 0
+    @State private var showHelp = false
 
     var body: some View {
         Group {
@@ -44,6 +45,18 @@ struct PhotoImportFlow: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) { Button("Close") { persist(); done() } }
+            if step == .review || step == .rules {
+                ToolbarItem(placement: .primaryAction) {
+                    Button { showHelp = true } label: { Image(systemName: "info.circle") }
+                        .accessibilityLabel("Definitions")
+                        .accessibilityIdentifier("import-help")
+                }
+            }
+        }
+        .sheet(isPresented: $showHelp) {
+            ImportHelpSheet(templates: templateList.map {
+                JSONValueLite(label: $0["label"]?.string ?? "", plain: $0["plain"]?.string ?? "")
+            })
         }
         .overlay { if busy { ProgressView("Reading text on this device…").padding().background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12)) } }
         .alert(message ?? "", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) { Button("OK", role: .cancel) {} }
@@ -284,14 +297,16 @@ struct PhotoImportFlow: View {
                         }
                         TextField("Text", text: $draft.lines[i].text, axis: .vertical).font(Theme.callout)
                             .padding(8).background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 8))
-                        Picker("Role", selection: Binding(get: { draft.lines[i].role ?? "" }, set: { draft.lines[i].role = $0.isEmpty ? nil : $0 })) {
+                        LabeledContent("Role") { Picker("Role", selection: Binding(get: { draft.lines[i].role ?? "" }, set: { draft.lines[i].role = $0.isEmpty ? nil : $0 })) {
                             Text("Choose…").tag("")
                             ForEach(Self.roles, id: \.self) { Text($0.replacingOccurrences(of: "_", with: " ")).tag($0) }
-                        }
-                        Picker("Tier", selection: Binding(get: { draft.lines[i].tier ?? "" }, set: { draft.lines[i].tier = $0.isEmpty ? nil : $0 })) {
+                        } }
+                        HelpLine(ImportHelp.role(draft.lines[i].role) ?? "What this line is on the card. Tap ⓘ for every choice.")
+                        LabeledContent("Tier") { Picker("Tier", selection: Binding(get: { draft.lines[i].tier ?? "" }, set: { draft.lines[i].tier = $0.isEmpty ? nil : $0 })) {
                             Text("None").tag("")
                             ForEach(draft.tiers) { Text($0.label).tag($0.id) }
-                        }
+                        } }
+                        HelpLine(ImportHelp.tier)
                         TextField("Group (optional)", text: Binding(get: { draft.lines[i].group ?? "" }, set: { draft.lines[i].group = $0.isEmpty ? nil : $0 }))
                         HStack {
                             Button("Merge with next") { draft.merge(i) }.disabled(i + 1 >= draft.lines.count)
@@ -345,26 +360,37 @@ struct PhotoImportFlow: View {
                         Text("Choose…").tag("")
                         ForEach(["criterion", "discretion", "compound", "advisory"], id: \.self) { Text($0).tag($0) }
                     }
+                    HelpLine(ImportHelp.kind(draft.lines[i].kind) ?? "How this criterion counts toward the result. Tap ⓘ for every choice.")
                     switch draft.lines[i].kind {
                     case "criterion":
                         ruleEditor(Binding(get: { draft.lines[i].auto }, set: { draft.lines[i].auto = $0 }), title: "Auto-rule (optional)")
                     case "compound":
                         TextField("Base text", text: Binding(get: { draft.lines[i].compoundBaseText ?? "" }, set: { draft.lines[i].compoundBaseText = $0 }))
+                        HelpLine(ImportHelp.compoundBase)
                         Picker("Also needs any criterion of", selection: Binding(get: { draft.lines[i].compoundRequiresTier ?? "" }, set: { draft.lines[i].compoundRequiresTier = $0 })) {
                             Text("Choose…").tag(""); ForEach(draft.tiers) { Text($0.label).tag($0.id) }
                         }
+                        HelpLine(ImportHelp.compoundTier)
                         TextField("Hint when not met", text: Binding(get: { draft.lines[i].compoundHint ?? "" }, set: { draft.lines[i].compoundHint = $0 }))
+                        HelpLine(ImportHelp.compoundHint)
                         ruleEditor(Binding(get: { draft.lines[i].compoundBase }, set: { draft.lines[i].compoundBase = $0 }), title: "Base auto-rule (optional)")
                     case "advisory":
                         Picker("Show when the result is", selection: Binding(get: { draft.lines[i].advisoryTier ?? "" }, set: { draft.lines[i].advisoryTier = $0 })) {
                             Text("Choose…").tag(""); ForEach(draft.tiers) { Text($0.label).tag($0.id) }
                         }
+                        HelpLine(ImportHelp.advisoryTier)
                     default: EmptyView()
                     }
                 }
             }
             Button("Review and save") { step = .save }.buttonStyle(.borderedProminent).tint(Theme.accent)
         }
+    }
+
+    /// "infant_age_max" → "Infant age max": the template's own parameter name, readable.
+    static func paramName(_ id: String) -> String {
+        let s = id.replacingOccurrences(of: "_", with: " ")
+        return s.prefix(1).uppercased() + s.dropFirst()
     }
 
     /// Template picker + user-typed parameters, with the filled-in `plain` sentence.
@@ -378,18 +404,25 @@ struct PhotoImportFlow: View {
                 Text(templateList.first { $0["id"]?.string == id }?["label"]?.string ?? id).tag(id)
             }
         }
+        HelpLine(ImportHelp.autoRule)
         if let r = ref.wrappedValue, let t = templateList.first(where: { $0["id"]?.string == r.id }) {
             ForEach(t["params"]?.array?.compactMap { $0["id"]?.string } ?? [], id: \.self) { pid in
                 let type = t["params"]?.array?.first { $0["id"]?.string == pid }?["type"]?.string
+                let name = Self.paramName(pid)
                 if type == "vital_id" {
-                    Picker(pid, selection: Binding(get: { r.params[pid]?.string ?? "" }, set: { ref.wrappedValue?.params[pid] = .string($0) })) {
+                    Picker(name, selection: Binding(get: { r.params[pid]?.string ?? "" }, set: { ref.wrappedValue?.params[pid] = .string($0) })) {
                         Text("Choose…").tag("")
                         ForEach(draft.vitals) { Text($0.label.isEmpty ? $0.id : $0.label).tag($0.id) }
                     }
+                    HelpLine(ImportHelp.vital)
                 } else {
-                    TextField(pid, text: Binding(get: { r.params[pid]?.number.map(jsNumberString) ?? "" },
-                                                 set: { ref.wrappedValue?.params[pid] = Double($0.replacingOccurrences(of: ",", with: ".")).map { .number($0) } }))
-                        .keyboardType(.decimalPad)
+                    LabeledContent(name) {
+                        TextField("From the card", text: Binding(get: { r.params[pid]?.number.map(jsNumberString) ?? "" },
+                                                     set: { ref.wrappedValue?.params[pid] = Double($0.replacingOccurrences(of: ",", with: ".")).map { .number($0) } }))
+                            .keyboardType(.decimalPad)
+                            .multilineTextAlignment(.trailing)
+                            .font(Theme.mono(16))
+                    }
                 }
             }
             Text(fillPlain(t, params: r.params, vitalLabel: { id in draft.vitals.first { $0.id == id }?.label ?? id }))
