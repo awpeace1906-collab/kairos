@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-25T00:00:00Z",
+  "generatedAt": "2026-12-05T00:00:00Z",
   "entries": [
     {
       "id": "apfel-ponv",
@@ -260,6 +260,31 @@
         "prehospital",
         "icu",
         "or"
+      ]
+    },
+    {
+      "id": "la-max-dosing",
+      "title": "Local Anesthetic Max Dose",
+      "section": "Calculators",
+      "category": "Anesthesia / Airway / OR",
+      "tags": [],
+      "keywords": [
+        "local anesthetic max dose",
+        "LAST",
+        "lidocaine max",
+        "bupivacaine max",
+        "ropivacaine max",
+        "toxic dose"
+      ],
+      "contentType": "calculator",
+      "route": "/calculators/anesthesia-airway-or/la-max-dosing",
+      "settingEmphasis": [
+        "or",
+        "ed"
+      ],
+      "audience": [
+        "adult",
+        "peds"
       ]
     },
     {

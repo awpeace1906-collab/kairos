@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-25T00:00:00Z",
+  "generatedAt": "2026-12-05T00:00:00Z",
   "groupOrder": [
     "Guidelines & consensus statements",
     "Randomized trials & major studies",
@@ -7,7 +7,7 @@
     "Reference texts & drug libraries",
     "Other primary sources"
   ],
-  "count": 1025,
+  "count": 1030,
   "items": [
     {
       "text": "2025 PALS — Pediatric Cardiac Arrest Algorithm; Pediatric Bradycardia with a Pulse; Pediatric Tachycardia with a Pulse (AHA-aligned)",
@@ -7174,6 +7174,18 @@
       ]
     },
     {
+      "text": "Coté CJ, Wilson S (AAP/AAPD). Pediatrics 2019",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "la-max-dosing",
+          "title": "Local Anesthetic Max Dose",
+          "section": "Calculators",
+          "route": "/calculators/anesthesia-airway-or/la-max-dosing"
+        }
+      ]
+    },
+    {
       "text": "Courtney & Courtney. The Complexity of Biomechanics Causing Primary Blast Induced TBI. Front Neurol. 2015; Rosenfeld et al. Neurological Effects of Blast Injury",
       "group": "Other primary sources",
       "usedBy": [
@@ -7834,6 +7846,18 @@
       ]
     },
     {
+      "text": "de Jong RH, Bonin JD. Anesthesiology 1981",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "la-max-dosing",
+          "title": "Local Anesthetic Max Dose",
+          "section": "Calculators",
+          "route": "/calculators/anesthesia-airway-or/la-max-dosing"
+        }
+      ]
+    },
+    {
       "text": "De Waele JJ, et al. Intra-abdominal hypertension and abdominal compartment syndrome. Am J Kidney Dis. 2011;57(1):159-169.",
       "group": "Other primary sources",
       "usedBy": [
@@ -8154,6 +8178,18 @@
           "title": "TEG / ROTEM Interpretation",
           "section": "Reference Library",
           "route": "/reference-library/anticoagulation-labs/teg-rotem-interpretation"
+        }
+      ]
+    },
+    {
+      "text": "El-Boghdadly K, Pawa A, Chin KJ. Local Reg Anesth 2018",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "la-max-dosing",
+          "title": "Local Anesthetic Max Dose",
+          "section": "Calculators",
+          "route": "/calculators/anesthesia-airway-or/la-max-dosing"
         }
       ]
     },
@@ -11428,6 +11464,18 @@
       ]
     },
     {
+      "text": "Rosenberg PH, Veering BT, Urmey WF. Reg Anesth Pain Med 2004",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "la-max-dosing",
+          "title": "Local Anesthetic Max Dose",
+          "section": "Calculators",
+          "route": "/calculators/anesthesia-airway-or/la-max-dosing"
+        }
+      ]
+    },
+    {
       "text": "Rotman et al. Ballistic Injury Imaging: The Basics. (retained fragment + trajectory reconstruction)",
       "group": "Other primary sources",
       "usedBy": [
@@ -12300,6 +12348,18 @@
           "title": "Contraception — Methods & Emergency Contraception",
           "section": "Reference Library",
           "route": "/reference-library/obstetric-gynecologic/contraception-methods"
+        }
+      ]
+    },
+    {
+      "text": "US prescribing information: lidocaine with epinephrine (Hospira 2026), Marcaine (Pfizer 2026), Naropin (2024), Polocaine (2019), Nesacaine (2025), Exparel (2023)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "la-max-dosing",
+          "title": "Local Anesthetic Max Dose",
+          "section": "Calculators",
+          "route": "/calculators/anesthesia-airway-or/la-max-dosing"
         }
       ]
     },

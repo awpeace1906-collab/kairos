@@ -11,6 +11,7 @@ export const CONTENT_DIR = join(ROOT, "..", "content");
 export const TOOL_FILES = [
   ["Resources/Extubation/extubation-logic.json", "tools/extubation-logic.json"],
   ["Resources/NEE/nee-logic.json", "tools/nee-logic.json"],
+  ["Resources/LAMaxDose/la-maxdose-logic.json", "tools/la-maxdose-logic.json"],
 ];
 export const MODULES_DIR = join(CONTENT_DIR, "modules");
 export const SCHEMA_DIR = join(CONTENT_DIR, "schema");

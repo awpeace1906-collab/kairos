@@ -22,6 +22,8 @@ struct CalculatorView: View {
             ExtubationToolView()
         } else if calc.engine == .builtin, calc.tool == "nee" {
             NEEToolView()
+        } else if calc.engine == .builtin, calc.tool == "la-max-dosing" {
+            LAMaxToolView()
         } else {
             standard
         }

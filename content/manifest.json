@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-25T00:00:00Z",
+  "generatedAt": "2026-12-05T00:00:00Z",
   "schemaVersion": 1,
   "contentBaseHint": "https://content.kairos.example/v1/",
   "modules": {
@@ -72,6 +72,15 @@
       "path": "modules/calculators/anesthesia-airway-or/extubation-decision-tool.json",
       "contentType": "calculator",
       "section": "Calculators"
+    },
+    "calculators/anesthesia-airway-or/la-max-dosing": {
+      "content_version": 1,
+      "hash": "1a6c3f84e87c8361",
+      "path": "modules/calculators/anesthesia-airway-or/la-max-dosing.json",
+      "contentType": "calculator",
+      "section": "Calculators",
+      "review_tier": 1,
+      "next_review_due": "2027-03-05"
     },
     "calculators/anesthesia-airway-or/lemon-airway": {
       "content_version": 1,

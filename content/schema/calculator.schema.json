@@ -33,7 +33,8 @@
           "tool": {
             "enum": [
               "extubation",
-              "nee"
+              "nee",
+              "la-max-dosing"
             ]
           }
         },
@@ -175,9 +176,10 @@
         "ekg-axis",
         "acid-base",
         "extubation",
-        "nee"
+        "nee",
+        "la-max-dosing"
       ],
-      "description": "engine=builtin only: which code-backed tool renders this module. ekg-axis → web/src/lib/axisEngine.js + ios/Sources/Calc/AxisEngine.swift (tools/fixtures/axis-golden-vectors.json); acid-base → web/src/lib/acidBaseEngine.js + ios/Sources/Calc/AcidBaseEngine.swift (tools/fixtures/acid-base-golden-vectors.json); extubation → web/src/lib/extubationEngine.js + ios/Packages/ExtubationEngine, driven entirely by Resources/Extubation/extubation-logic.json (tested against that kit's vignettes), so its module carries navigation fields only — no toolContent, purpose or interpretation; nee → web/src/lib/neeEngine.js + ios/Packages/NEECore, driven entirely by Resources/NEE/nee-logic.json (kit vignettes), likewise a navigation stub."
+      "description": "engine=builtin only: which code-backed tool renders this module. ekg-axis → web/src/lib/axisEngine.js + ios/Sources/Calc/AxisEngine.swift (tools/fixtures/axis-golden-vectors.json); acid-base → web/src/lib/acidBaseEngine.js + ios/Sources/Calc/AcidBaseEngine.swift (tools/fixtures/acid-base-golden-vectors.json); extubation → web/src/lib/extubationEngine.js + ios/Packages/ExtubationEngine, driven entirely by Resources/Extubation/extubation-logic.json (tested against that kit's vignettes), so its module carries navigation fields only — no toolContent, purpose or interpretation; nee → web/src/lib/neeEngine.js + ios/Packages/NEECore, driven entirely by Resources/NEE/nee-logic.json (kit vignettes), likewise a navigation stub; la-max-dosing → web/src/lib/laMaxEngine.js + ios/Packages/LAMaxCore, driven entirely by Resources/LAMaxDose/la-maxdose-logic.json (kit vignettes), likewise a navigation stub."
     },
     "toolContent": {
       "type": "object",

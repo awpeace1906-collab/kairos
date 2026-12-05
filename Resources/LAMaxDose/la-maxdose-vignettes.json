@@ -1,0 +1,866 @@
+{
+  "logic_version": "1.1.0",
+  "tolerance": 0.001,
+  "notes": "Expected values computed by hand from the label/consensus numbers, not from the engine. max, limited_by, remaining and max_table_warning_codes are checked only for the keys listed. remaining_count checks the number of remaining rows.",
+  "vignettes": [
+    {
+      "id": "V01",
+      "title": "Adult 70 kg, no age, no rows: max table (bupivacaine is the label's flat adult max)",
+      "input": {
+        "weightKg": 70
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [],
+        "info": [
+          "age_not_entered",
+          "no_rows"
+        ],
+        "dosing_weight_kg": 70,
+        "total_fraction": null,
+        "max": {
+          "lidocaine/plain": 300,
+          "lidocaine/epi": 490,
+          "bupivacaine/plain": 175,
+          "bupivacaine/epi": 225,
+          "ropivacaine/plain": 210,
+          "mepivacaine/plain": 350,
+          "chloroprocaine/plain": 770,
+          "chloroprocaine/epi": 980,
+          "liposomal_bupivacaine/plain": 266
+        }
+      }
+    },
+    {
+      "id": "V02",
+      "title": "120 kg adult: absolute ceilings apply (AnesCalc showed 540 mg lidocaine)",
+      "input": {
+        "weightKg": 120,
+        "ageYears": 45
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [],
+        "info": [
+          "no_rows"
+        ],
+        "dosing_weight_kg": 120,
+        "total_fraction": null,
+        "max": {
+          "lidocaine/plain": 300,
+          "lidocaine/epi": 500,
+          "bupivacaine/plain": 175,
+          "bupivacaine/epi": 225,
+          "ropivacaine/plain": 250,
+          "mepivacaine/plain": 400,
+          "chloroprocaine/plain": 800,
+          "chloroprocaine/epi": 1000
+        },
+        "limited_by": {
+          "lidocaine/plain": "ceiling",
+          "ropivacaine/plain": "ceiling"
+        }
+      }
+    },
+    {
+      "id": "V03",
+      "title": "Chloroprocaine 60 kg: 11 and 14 mg/kg (AnesCalc used 4.5)",
+      "input": {
+        "weightKg": 60,
+        "ageYears": 30
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [],
+        "info": [
+          "no_rows"
+        ],
+        "dosing_weight_kg": 60,
+        "total_fraction": null,
+        "max": {
+          "chloroprocaine/plain": 660,
+          "chloroprocaine/epi": 840
+        }
+      }
+    },
+    {
+      "id": "V04",
+      "title": "Laceration: 20 mL 1% lidocaine with epi, 50 kg",
+      "input": {
+        "weightKg": 50,
+        "ageYears": 25,
+        "rows": [
+          {
+            "agent": "lidocaine",
+            "variant": "epi",
+            "amount": 20,
+            "unit": "mL",
+            "concentrationPercent": 1
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [],
+        "info": [],
+        "dosing_weight_kg": 50,
+        "total_fraction": 0.5714285714285714,
+        "max": {
+          "lidocaine/epi": 350
+        },
+        "remaining": {
+          "lidocaine/epi": 150,
+          "lidocaine/plain": 96.42857142857142
+        }
+      }
+    },
+    {
+      "id": "V05",
+      "title": "Mixture lidocaine + bupivacaine, 80 kg: near max",
+      "input": {
+        "weightKg": 80,
+        "ageYears": 50,
+        "rows": [
+          {
+            "agent": "lidocaine",
+            "variant": "plain",
+            "amount": 10,
+            "unit": "mL",
+            "concentrationPercent": 1
+          },
+          {
+            "agent": "bupivacaine",
+            "variant": "plain",
+            "amount": 20,
+            "unit": "mL",
+            "concentrationPercent": 0.5
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [
+          "near_max"
+        ],
+        "info": [],
+        "dosing_weight_kg": 80,
+        "total_fraction": 0.9047619047619047
+      }
+    },
+    {
+      "id": "V06",
+      "title": "Over max: 20 mL 2% plain lidocaine, 80 kg",
+      "input": {
+        "weightKg": 80,
+        "ageYears": 50,
+        "rows": [
+          {
+            "agent": "lidocaine",
+            "variant": "plain",
+            "amount": 20,
+            "unit": "mL",
+            "concentrationPercent": 2
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [
+          "over_max"
+        ],
+        "info": [],
+        "dosing_weight_kg": 80,
+        "total_fraction": 1.3333333333333333,
+        "remaining_count": 0
+      }
+    },
+    {
+      "id": "V07",
+      "title": "Exactly 80% triggers caution",
+      "input": {
+        "weightKg": 50,
+        "ageYears": 40,
+        "rows": [
+          {
+            "agent": "lidocaine",
+            "variant": "plain",
+            "amount": 180,
+            "unit": "mg"
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [
+          "near_max"
+        ],
+        "info": [],
+        "dosing_weight_kg": 50,
+        "total_fraction": 0.8
+      }
+    },
+    {
+      "id": "V08",
+      "title": "Exactly 100% is caution, not over",
+      "input": {
+        "weightKg": 50,
+        "ageYears": 40,
+        "rows": [
+          {
+            "agent": "lidocaine",
+            "variant": "plain",
+            "amount": 225,
+            "unit": "mg"
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [
+          "near_max"
+        ],
+        "info": [],
+        "dosing_weight_kg": 50,
+        "total_fraction": 1.0,
+        "remaining_count": 0
+      }
+    },
+    {
+      "id": "V09",
+      "title": "Infant 3 months, 6 kg: amides reduced 30%, ester not",
+      "input": {
+        "weightKg": 6,
+        "ageYears": 0.25
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [
+          "infant_reduction"
+        ],
+        "info": [
+          "no_rows"
+        ],
+        "dosing_weight_kg": 6,
+        "total_fraction": null,
+        "max": {
+          "lidocaine/plain": 18.9,
+          "lidocaine/epi": 29.4,
+          "ropivacaine/plain": 12.6,
+          "chloroprocaine/plain": 66,
+          "bupivacaine/plain": null
+        },
+        "max_table_warning_codes": {
+          "bupivacaine/plain": [
+            "bupivacaine_under_12"
+          ],
+          "chloroprocaine/plain": [
+            "chloroprocaine_under_3"
+          ]
+        },
+        "limited_by": {
+          "bupivacaine/plain": "not_established"
+        }
+      }
+    },
+    {
+      "id": "V10",
+      "title": "Infant bupivacaine row: label gives no max under 12, not counted",
+      "input": {
+        "weightKg": 6,
+        "ageYears": 0.25,
+        "rows": [
+          {
+            "agent": "bupivacaine",
+            "variant": "plain",
+            "amount": 2,
+            "unit": "mL",
+            "concentrationPercent": 0.25
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [
+          "infant_reduction",
+          "bupivacaine_under_12",
+          "no_max_for_age"
+        ],
+        "info": [],
+        "dosing_weight_kg": 6,
+        "total_fraction": null
+      }
+    },
+    {
+      "id": "V11",
+      "title": "Child 7 y ropivacaine: label peds note",
+      "input": {
+        "weightKg": 25,
+        "ageYears": 7,
+        "rows": [
+          {
+            "agent": "ropivacaine",
+            "variant": "plain",
+            "amount": 15,
+            "unit": "mL",
+            "concentrationPercent": 0.2
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [
+          "ropivacaine_peds_not_established"
+        ],
+        "info": [],
+        "dosing_weight_kg": 25,
+        "total_fraction": 0.4
+      }
+    },
+    {
+      "id": "V12",
+      "title": "Child 2 y chloroprocaine: no label dose under 3",
+      "input": {
+        "weightKg": 12,
+        "ageYears": 2,
+        "rows": [
+          {
+            "agent": "chloroprocaine",
+            "variant": "plain",
+            "amount": 2,
+            "unit": "mL",
+            "concentrationPercent": 3
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [
+          "chloroprocaine_under_3"
+        ],
+        "info": [],
+        "dosing_weight_kg": 12,
+        "total_fraction": 0.45454545454545453
+      }
+    },
+    {
+      "id": "V13",
+      "title": "IBW male 180 cm, 100 kg",
+      "input": {
+        "weightKg": 100,
+        "ageYears": 40,
+        "heightCm": 180,
+        "sex": "male",
+        "weightBasis": "ibw"
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [],
+        "info": [
+          "no_rows"
+        ],
+        "basis_used": "ibw",
+        "dosing_weight_kg": 74.99212598425197,
+        "max": {
+          "lidocaine/plain": 300,
+          "bupivacaine/plain": 175,
+          "ropivacaine/plain": 224.9763779527559,
+          "lidocaine/epi": 500
+        }
+      }
+    },
+    {
+      "id": "V14",
+      "title": "LBW female 160 cm, 90 kg",
+      "input": {
+        "weightKg": 90,
+        "ageYears": 40,
+        "heightCm": 160,
+        "sex": "female",
+        "weightBasis": "lbw"
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [],
+        "info": [
+          "no_rows"
+        ],
+        "basis_used": "lbw",
+        "dosing_weight_kg": 48.06394699888381,
+        "max": {
+          "lidocaine/plain": 216.28776149497713,
+          "bupivacaine/plain": 175,
+          "ropivacaine/plain": 144.19184099665142
+        }
+      }
+    },
+    {
+      "id": "V15",
+      "title": "IBW above actual weight: actual is used",
+      "input": {
+        "weightKg": 50,
+        "ageYears": 30,
+        "heightCm": 170,
+        "sex": "female",
+        "weightBasis": "ibw"
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [],
+        "info": [
+          "no_rows"
+        ],
+        "basis_used": "ibw",
+        "dosing_weight_kg": 50,
+        "max": {
+          "bupivacaine/plain": 175,
+          "lidocaine/plain": 225
+        }
+      }
+    },
+    {
+      "id": "V16",
+      "title": "Lean basis in a child falls back to actual",
+      "input": {
+        "weightKg": 35,
+        "ageYears": 10,
+        "weightBasis": "lbw"
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [
+          "lean_basis_adult_only"
+        ],
+        "info": [
+          "no_rows"
+        ],
+        "basis_used": "actual",
+        "dosing_weight_kg": 35
+      }
+    },
+    {
+      "id": "V17",
+      "title": "IBW without height: error",
+      "input": {
+        "weightKg": 80,
+        "ageYears": 40,
+        "weightBasis": "ibw"
+      },
+      "expect": {
+        "status": "error",
+        "errors": [
+          "height_sex_required"
+        ]
+      }
+    },
+    {
+      "id": "V18",
+      "title": "No weight: error",
+      "input": {
+        "ageYears": 40
+      },
+      "expect": {
+        "status": "error",
+        "errors": [
+          "weight_required"
+        ]
+      }
+    },
+    {
+      "id": "V19",
+      "title": "mL without concentration: error",
+      "input": {
+        "weightKg": 70,
+        "rows": [
+          {
+            "agent": "lidocaine",
+            "variant": "plain",
+            "amount": 10,
+            "unit": "mL"
+          }
+        ]
+      },
+      "expect": {
+        "status": "error",
+        "errors": [
+          "concentration_required"
+        ]
+      }
+    },
+    {
+      "id": "V20",
+      "title": "Lidocaine 5%: concentration out of range",
+      "input": {
+        "weightKg": 70,
+        "rows": [
+          {
+            "agent": "lidocaine",
+            "variant": "plain",
+            "amount": 1,
+            "unit": "mL",
+            "concentrationPercent": 5
+          }
+        ]
+      },
+      "expect": {
+        "status": "error",
+        "errors": [
+          "concentration_out_of_range"
+        ]
+      }
+    },
+    {
+      "id": "V21",
+      "title": "No epinephrine variant for mepivacaine or ropivacaine",
+      "input": {
+        "weightKg": 70,
+        "rows": [
+          {
+            "agent": "mepivacaine",
+            "variant": "epi",
+            "amount": 10,
+            "unit": "mL",
+            "concentrationPercent": 1
+          },
+          {
+            "agent": "ropivacaine",
+            "variant": "epi",
+            "amount": 10,
+            "unit": "mL",
+            "concentrationPercent": 0.5
+          }
+        ]
+      },
+      "expect": {
+        "status": "error",
+        "errors": [
+          "unknown_variant",
+          "unknown_variant"
+        ]
+      }
+    },
+    {
+      "id": "V22",
+      "title": "Exparel 266 mg with bupivacaine HCl 75 mg: allowed ratio",
+      "input": {
+        "weightKg": 80,
+        "ageYears": 50,
+        "rows": [
+          {
+            "agent": "liposomal_bupivacaine",
+            "variant": "plain",
+            "amount": 20,
+            "unit": "mL"
+          },
+          {
+            "agent": "bupivacaine",
+            "variant": "plain",
+            "amount": 30,
+            "unit": "mL",
+            "concentrationPercent": 0.25
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [],
+        "info": [
+          "exparel_not_in_total",
+          "exparel_96h"
+        ],
+        "dosing_weight_kg": 80,
+        "total_fraction": 0.42857142857142855,
+        "exparel_mg": 266
+      }
+    },
+    {
+      "id": "V23",
+      "title": "Exparel 133 mg with bupivacaine HCl 100 mg: ratio above 1:2",
+      "input": {
+        "weightKg": 80,
+        "ageYears": 50,
+        "rows": [
+          {
+            "agent": "liposomal_bupivacaine",
+            "variant": "plain",
+            "amount": 10,
+            "unit": "mL"
+          },
+          {
+            "agent": "bupivacaine",
+            "variant": "plain",
+            "amount": 20,
+            "unit": "mL",
+            "concentrationPercent": 0.5
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [
+          "exparel_ratio"
+        ],
+        "info": [
+          "exparel_not_in_total",
+          "exparel_96h"
+        ],
+        "dosing_weight_kg": 80,
+        "total_fraction": 0.5714285714285714,
+        "exparel_mg": 133
+      }
+    },
+    {
+      "id": "V24",
+      "title": "Exparel with lidocaine: 20-minute rule",
+      "input": {
+        "weightKg": 70,
+        "ageYears": 50,
+        "rows": [
+          {
+            "agent": "liposomal_bupivacaine",
+            "variant": "plain",
+            "amount": 266,
+            "unit": "mg"
+          },
+          {
+            "agent": "lidocaine",
+            "variant": "plain",
+            "amount": 5,
+            "unit": "mL",
+            "concentrationPercent": 1
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [
+          "exparel_other_la"
+        ],
+        "info": [
+          "exparel_not_in_total",
+          "exparel_96h"
+        ],
+        "dosing_weight_kg": 70,
+        "total_fraction": 0.16666666666666666,
+        "exparel_mg": 266
+      }
+    },
+    {
+      "id": "V25",
+      "title": "Exparel child 10 y, 30 kg: 4 mg/kg max exceeded",
+      "input": {
+        "weightKg": 30,
+        "ageYears": 10,
+        "rows": [
+          {
+            "agent": "liposomal_bupivacaine",
+            "variant": "plain",
+            "amount": 10,
+            "unit": "mL"
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [
+          "exparel_over_max"
+        ],
+        "info": [
+          "exparel_not_in_total",
+          "exparel_96h"
+        ],
+        "dosing_weight_kg": 30,
+        "total_fraction": null,
+        "exparel_mg": 133,
+        "max": {
+          "liposomal_bupivacaine/plain": 120
+        }
+      }
+    },
+    {
+      "id": "V26",
+      "title": "Exparel age 4: not approved, no maximum shown",
+      "input": {
+        "weightKg": 18,
+        "ageYears": 4,
+        "rows": [
+          {
+            "agent": "liposomal_bupivacaine",
+            "variant": "plain",
+            "amount": 5,
+            "unit": "mL"
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [
+          "exparel_under_6"
+        ],
+        "info": [
+          "exparel_not_in_total",
+          "exparel_96h"
+        ],
+        "dosing_weight_kg": 18,
+        "total_fraction": null,
+        "exparel_mg": 66.5,
+        "max": {
+          "liposomal_bupivacaine/plain": null
+        }
+      }
+    },
+    {
+      "id": "V27",
+      "title": "Risk factors add notes and never change numbers",
+      "input": {
+        "weightKg": 70,
+        "ageYears": 30,
+        "riskFactors": [
+          "pregnancy",
+          "high_absorption_site"
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [],
+        "info": [
+          "no_rows"
+        ],
+        "dosing_weight_kg": 70,
+        "total_fraction": null,
+        "risk_notes": [
+          "pregnancy",
+          "high_absorption_site"
+        ],
+        "max": {
+          "lidocaine/plain": 300,
+          "bupivacaine/plain": 175
+        }
+      }
+    },
+    {
+      "id": "V28",
+      "title": "Zero amount is ignored",
+      "input": {
+        "weightKg": 70,
+        "ageYears": 30,
+        "rows": [
+          {
+            "agent": "lidocaine",
+            "variant": "plain",
+            "amount": 0,
+            "unit": "mL",
+            "concentrationPercent": 1
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [],
+        "info": [
+          "no_rows"
+        ],
+        "dosing_weight_kg": 70,
+        "total_fraction": null
+      }
+    },
+    {
+      "id": "V29",
+      "title": "Negative amount: error",
+      "input": {
+        "weightKg": 70,
+        "rows": [
+          {
+            "agent": "lidocaine",
+            "variant": "plain",
+            "amount": -2,
+            "unit": "mL",
+            "concentrationPercent": 1
+          }
+        ]
+      },
+      "expect": {
+        "status": "error",
+        "errors": [
+          "negative_amount"
+        ]
+      }
+    },
+    {
+      "id": "V30",
+      "title": "Amount in mg, 40 kg",
+      "input": {
+        "weightKg": 40,
+        "ageYears": 30,
+        "rows": [
+          {
+            "agent": "lidocaine",
+            "variant": "plain",
+            "amount": 150,
+            "unit": "mg"
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [
+          "near_max"
+        ],
+        "info": [],
+        "dosing_weight_kg": 40,
+        "total_fraction": 0.8333333333333334
+      }
+    },
+    {
+      "id": "V31",
+      "title": "Small adult 50 kg: bupivacaine stays at the label's 175 mg",
+      "input": {
+        "weightKg": 50,
+        "ageYears": 30,
+        "rows": [
+          {
+            "agent": "bupivacaine",
+            "variant": "plain",
+            "amount": 30,
+            "unit": "mL",
+            "concentrationPercent": 0.25
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [],
+        "info": [],
+        "dosing_weight_kg": 50,
+        "total_fraction": 0.42857142857142855,
+        "max": {
+          "bupivacaine/plain": 175,
+          "bupivacaine/epi": 225
+        },
+        "limited_by": {
+          "bupivacaine/plain": "flat"
+        }
+      }
+    },
+    {
+      "id": "V32",
+      "title": "Teen 14 y, 45 kg: bupivacaine label adult max applies",
+      "input": {
+        "weightKg": 45,
+        "ageYears": 14
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [],
+        "info": [
+          "no_rows"
+        ],
+        "dosing_weight_kg": 45,
+        "total_fraction": null,
+        "max": {
+          "bupivacaine/plain": 175,
+          "lidocaine/plain": 202.5
+        }
+      }
+    }
+  ]
+}

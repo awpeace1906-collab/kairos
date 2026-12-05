@@ -7,13 +7,15 @@ import { renderAxisTool } from "./axisTool.js";
 import { renderAcidBaseTool } from "./acidBaseTool.js";
 import { renderExtubationTool } from "./extubationTool.js";
 import { renderNEETool } from "./neeTool.js";
+import { renderLAMaxTool } from "./laMaxTool.js";
 
-export function renderCalculator(mod, route) {
+export function renderCalculator(mod, route, store) {
   // Code-backed tools (engine: "builtin") have their own view.
   if (mod.engine === "builtin" && mod.tool === "ekg-axis") return renderAxisTool(mod, route);
   if (mod.engine === "builtin" && mod.tool === "acid-base") return renderAcidBaseTool(mod, route);
   if (mod.engine === "builtin" && mod.tool === "extubation") return renderExtubationTool(mod);
   if (mod.engine === "builtin" && mod.tool === "nee") return renderNEETool(mod);
+  if (mod.engine === "builtin" && mod.tool === "la-max-dosing") return renderLAMaxTool(mod, store);
   const saved = session.get(route);
   const state = { items: saved.items || {}, inputs: saved.inputs || {} };
 

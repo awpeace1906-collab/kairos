@@ -8,7 +8,7 @@ import { renderList, renderTable, richText } from "./prose.js";
 export function renderContent(mod, route, store) {
   switch (mod.contentType) {
     case "calculator":
-      return renderCalculator(mod, route);
+      return renderCalculator(mod, route, store);
     case "reference":
       return renderReference(mod);
     case "procedure":
