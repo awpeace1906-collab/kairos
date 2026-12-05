@@ -1,0 +1,439 @@
+{
+  "schema_version": "1.0",
+  "logic_version": "1.0.0",
+  "id": "la-max-dosing",
+  "title": "Local Anesthetic Max Dose",
+  "last_verified": "2026-12-05",
+  "ui": {
+    "weight_label": "Weight (kg)",
+    "age_label": "Age (years)",
+    "age_optional_marker": "Optional (adult limits if blank)",
+    "height_label": "Height (cm)",
+    "sex_label": "Sex",
+    "sex_options": [
+      {
+        "id": "male",
+        "label": "Male"
+      },
+      {
+        "id": "female",
+        "label": "Female"
+      }
+    ],
+    "weight_basis_label": "Dose on",
+    "dosing_weight_line": "Dosing weight: {dosing_weight} kg ({basis})",
+    "max_table_heading": "Maximum single dose",
+    "max_table_limited_by_ceiling": "capped at label/consensus ceiling",
+    "max_table_limited_by_weight": "weight-based",
+    "rows_heading": "What has been given (or is planned)",
+    "add_row": "Add agent",
+    "amount_label": "Amount",
+    "concentration_label": "Concentration (%)",
+    "result_label": "Of combined maximum",
+    "remaining_heading": "Still available",
+    "remaining_line": "{agent} ({variant}): {mg} mg = {ml_list}",
+    "risk_heading": "Patient and site factors",
+    "breakdown_heading": "Breakdown",
+    "sources_heading": "Sources",
+    "clear_all": "Clear all",
+    "sources_rule": "Sources lists the citation of every agent shown in the max table, then of every note shown (static notes always count), each once, in that order.",
+    "max_table_limited_by_flat": "label flat maximum",
+    "max_table_not_established": "Not approved at this age"
+  },
+  "output": {
+    "display_decimals": {
+      "mg": 0,
+      "ml": 1,
+      "percent": 0,
+      "weight_kg": 1
+    }
+  },
+  "units": {
+    "mg_per_ml_per_percent": 10,
+    "amount_units": [
+      "mg",
+      "mL"
+    ],
+    "note": "A 1% solution contains 10 mg/mL."
+  },
+  "weight": {
+    "unit": "kg",
+    "min_inclusive": 1,
+    "max_inclusive": 350,
+    "required": true
+  },
+  "age": {
+    "unit": "years",
+    "min_inclusive": 0,
+    "max_inclusive": 120,
+    "required": false,
+    "adult_from_years": 18
+  },
+  "height": {
+    "unit": "cm",
+    "min_inclusive": 121.92,
+    "max_inclusive": 213.36,
+    "note": "Matches the 48-84 inch range of the Kairos ideal-body-weight card."
+  },
+  "weight_basis": {
+    "default": "actual",
+    "dosing_weight_rule": "dosing weight = min(basis weight, actual weight)",
+    "adult_only_bases": [
+      "ibw",
+      "lbw"
+    ],
+    "options": [
+      {
+        "id": "actual",
+        "label": "Actual body weight",
+        "needs_height_sex": false
+      },
+      {
+        "id": "ibw",
+        "label": "Ideal body weight (Devine)",
+        "needs_height_sex": true,
+        "formula": "devine",
+        "devine": {
+          "base_kg_male": 50,
+          "female_minus_kg": 4.5,
+          "kg_per_inch_over_60": 2.3,
+          "inches_reference": 60,
+          "cm_per_inch": 2.54
+        },
+        "citation": "devine_1974"
+      },
+      {
+        "id": "lbw",
+        "label": "Lean body weight (Janmahasatian)",
+        "needs_height_sex": true,
+        "formula": "janmahasatian",
+        "janmahasatian": {
+          "male": {
+            "numerator": 9270,
+            "a": 6680,
+            "b": 216
+          },
+          "female": {
+            "numerator": 9270,
+            "a": 8780,
+            "b": 244
+          },
+          "form": "LBW = numerator x W / (a + b x BMI), BMI = W / (height m)^2"
+        },
+        "citation": "janmahasatian_2005"
+      }
+    ]
+  },
+  "infant_reduction": {
+    "applies_to_class": "amide",
+    "below_age_years": 0.5,
+    "factor": {
+      "num": 7,
+      "den": 10
+    },
+    "citation": "aapd_cote",
+    "alternative_not_used": "El-Boghdadly 2018: reduce 15% below 4 months."
+  },
+  "mixing": {
+    "model": "additive",
+    "rule": "total fraction = sum over rows of (mg given / that agent-variant's max mg)",
+    "caution_fraction": 0.8,
+    "caution_fraction_source": "Kairos default, not from a source. Andrew to confirm.",
+    "over_fraction": 1.0,
+    "citation": "dejong_1981"
+  },
+  "agents": [
+    {
+      "id": "lidocaine",
+      "label": "Lidocaine",
+      "class": "amide",
+      "counted_in_total": true,
+      "concentrations_percent": [
+        0.5,
+        1,
+        1.5,
+        2
+      ],
+      "max_concentration_percent": 4,
+      "variants": [
+        {
+          "id": "plain",
+          "label": "plain",
+          "mg_per_kg": 4.5,
+          "ceiling_mg": 300
+        },
+        {
+          "id": "epi",
+          "label": "with epinephrine",
+          "mg_per_kg": 7,
+          "ceiling_mg": 500
+        }
+      ],
+      "citation": "label_lidocaine"
+    },
+    {
+      "id": "bupivacaine",
+      "label": "Bupivacaine",
+      "class": "amide",
+      "counted_in_total": true,
+      "concentrations_percent": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "max_concentration_percent": 0.75,
+      "variants": [
+        {
+          "id": "plain",
+          "label": "plain",
+          "mg_per_kg": 2.5,
+          "ceiling_mg": 175
+        },
+        {
+          "id": "epi",
+          "label": "with epinephrine",
+          "mg_per_kg": 3,
+          "ceiling_mg": 225
+        }
+      ],
+      "peds_warning": {
+        "below_age_years": 12,
+        "code": "bupivacaine_under_12"
+      },
+      "citation": "label_marcaine"
+    },
+    {
+      "id": "ropivacaine",
+      "label": "Ropivacaine",
+      "class": "amide",
+      "counted_in_total": true,
+      "concentrations_percent": [
+        0.2,
+        0.5,
+        0.75,
+        1
+      ],
+      "max_concentration_percent": 1,
+      "variants": [
+        {
+          "id": "plain",
+          "label": "plain",
+          "mg_per_kg": 3,
+          "ceiling_mg": 250
+        }
+      ],
+      "peds_warning": {
+        "below_age_years": 18,
+        "code": "ropivacaine_peds_not_established"
+      },
+      "citation": "label_naropin"
+    },
+    {
+      "id": "mepivacaine",
+      "label": "Mepivacaine",
+      "class": "amide",
+      "counted_in_total": true,
+      "concentrations_percent": [
+        1,
+        1.5,
+        2,
+        3
+      ],
+      "max_concentration_percent": 3,
+      "variants": [
+        {
+          "id": "plain",
+          "label": "plain",
+          "mg_per_kg": 5,
+          "ceiling_mg": 400
+        }
+      ],
+      "citation": "label_polocaine"
+    },
+    {
+      "id": "chloroprocaine",
+      "label": "Chloroprocaine",
+      "class": "ester",
+      "counted_in_total": true,
+      "concentrations_percent": [
+        2,
+        3
+      ],
+      "max_concentration_percent": 3,
+      "variants": [
+        {
+          "id": "plain",
+          "label": "plain",
+          "mg_per_kg": 11,
+          "ceiling_mg": 800
+        },
+        {
+          "id": "epi",
+          "label": "with epinephrine",
+          "mg_per_kg": 14,
+          "ceiling_mg": 1000
+        }
+      ],
+      "peds_warning": {
+        "below_age_years": 3,
+        "code": "chloroprocaine_under_3"
+      },
+      "citation": "label_nesacaine"
+    },
+    {
+      "id": "liposomal_bupivacaine",
+      "label": "Liposomal bupivacaine (Exparel)",
+      "class": "amide",
+      "counted_in_total": false,
+      "fixed_mg_per_ml": 13.3,
+      "variants": [
+        {
+          "id": "plain",
+          "label": "infiltration / field block",
+          "adult_flat_mg": 266,
+          "peds": {
+            "from_age_years": 6,
+            "below_age_years": 17,
+            "mg_per_kg": 4,
+            "ceiling_mg": 266
+          }
+        }
+      ],
+      "peds_warning": {
+        "below_age_years": 6,
+        "code": "exparel_under_6"
+      },
+      "same_syringe_bupivacaine_ratio": {
+        "num": 1,
+        "den": 2,
+        "rule": "bupivacaine HCl mg / Exparel mg must be <= this",
+        "partner_agent": "bupivacaine"
+      },
+      "citation": "label_exparel"
+    }
+  ],
+  "risk_factors": [
+    {
+      "id": "elderly_frail",
+      "label": "Elderly, frail or low muscle mass",
+      "message": "risk_elderly_frail",
+      "citation": "el_boghdadly_2018"
+    },
+    {
+      "id": "pregnancy",
+      "label": "Pregnancy",
+      "message": "risk_pregnancy",
+      "citation": "el_boghdadly_2018"
+    },
+    {
+      "id": "heart_failure",
+      "label": "Severe heart failure or conduction disease",
+      "message": "risk_heart_failure",
+      "citation": "el_boghdadly_2018"
+    },
+    {
+      "id": "hepatic",
+      "label": "Significant liver disease",
+      "message": "risk_hepatic",
+      "citation": "el_boghdadly_2018"
+    },
+    {
+      "id": "renal",
+      "label": "Renal failure",
+      "message": "risk_renal",
+      "citation": "el_boghdadly_2018"
+    },
+    {
+      "id": "high_absorption_site",
+      "label": "High-absorption site (intercostal, paravertebral, fascial plane)",
+      "message": "risk_high_absorption_site",
+      "citation": "el_boghdadly_2018"
+    },
+    {
+      "id": "repeat_or_infusion",
+      "label": "Repeat doses or continuous infusion",
+      "message": "risk_repeat_or_infusion",
+      "citation": "label_lidocaine"
+    }
+  ],
+  "messages": {
+    "error_weight_required": "Enter a weight.",
+    "error_weight_out_of_range": "Weight must be between 1 and 350 kg.",
+    "error_age_out_of_range": "Age must be between 0 and 120 years.",
+    "error_height_sex_required": "{basis} needs height and sex.",
+    "error_height_out_of_range": "Height must be between 122 and 213 cm.",
+    "error_unknown_agent": "Unknown agent: {agent}.",
+    "error_unknown_variant": "{agent} is not available {variant}.",
+    "error_non_numeric_amount": "{agent}: amount must be a number.",
+    "error_negative_amount": "{agent}: amount cannot be negative.",
+    "error_unknown_unit": "{agent}: unit {unit} is not supported.",
+    "error_concentration_required": "{agent}: enter the concentration to convert mL to mg.",
+    "error_concentration_out_of_range": "{agent}: concentration must be above 0% and no more than {max}%.",
+    "warning_over_max": "Combined dose is {percent}% of the maximum. This is above the recommended limit.",
+    "warning_near_max": "Combined dose is {percent}% of the maximum. Little room left.",
+    "warning_lean_basis_adult_only": "Ideal and lean body weight formulas are for adults. Actual weight was used.",
+    "warning_infant_reduction": "Under 6 months: amide maximums reduced by 30%.",
+    "warning_bupivacaine_under_12": "The bupivacaine label does not recommend it under 12 years. Pediatric doses come from specialty guidance, not the label.",
+    "warning_ropivacaine_peds_not_established": "The ropivacaine label says pediatric safety and effectiveness are not established. Pediatric block doses come from ESRA/ASRA guidance.",
+    "warning_chloroprocaine_under_3": "The chloroprocaine label gives no dose under 3 years.",
+    "warning_exparel_under_6": "Exparel is not approved under 6 years.",
+    "warning_exparel_over_max": "Exparel dose is above its label maximum of {max} mg.",
+    "warning_exparel_ratio": "Bupivacaine HCl is more than half the Exparel dose by mg. The label allows them together only at a ratio of 1:2 or less.",
+    "warning_exparel_other_la": "Other local anesthetics given with Exparel: the label says wait at least 20 minutes after them before giving Exparel.",
+    "info_age_not_entered": "No age entered, so adult limits are shown.",
+    "info_no_rows": "Enter what has been given to see the combined total.",
+    "info_exparel_not_in_total": "Exparel is tracked on its own and is not added to the combined total.",
+    "info_exparel_96h": "The Exparel label says to avoid other local anesthetics for 96 hours after it.",
+    "risk_elderly_frail": "Consider reducing the dose (about 10-20% in the elderly). Low muscle mass raises risk.",
+    "risk_pregnancy": "Pregnancy increases sensitivity. Consider a lower dose.",
+    "risk_heart_failure": "Severe heart failure: consider a lower dose.",
+    "risk_hepatic": "Liver disease: a single dose usually needs no change, but reduce repeat doses and infusions.",
+    "risk_renal": "Renal failure: usually no reduction unless uremic with acidosis.",
+    "risk_high_absorption_site": "Absorption is faster from intercostal, paravertebral and fascial plane sites. Consider dosing on lean body weight and a lower total.",
+    "risk_repeat_or_infusion": "These are single-dose limits. Repeat doses and infusions have their own 24-hour limits."
+  },
+  "static_notes": [
+    {
+      "id": "not_evidence_based",
+      "text": "Published maximum doses are not evidence based. Toxicity depends on site, speed, injection into a vessel and the patient, not only on mg/kg.",
+      "citation": "rosenberg_2004"
+    },
+    {
+      "id": "additive",
+      "text": "Doses of different agents are added as fractions of each maximum, because toxicity is roughly additive.",
+      "citation": "dejong_1981"
+    },
+    {
+      "id": "out_of_scope",
+      "text": "Not for tumescent lidocaine, topical airway lidocaine, spinal doses or IV lidocaine infusions.",
+      "citation": "el_boghdadly_2018"
+    },
+    {
+      "id": "last_rescue",
+      "text": "Signs of toxicity: stop injecting, call for help, and open the LAST lipid rescue card.",
+      "citation": "neal_2021",
+      "cross_link": "last-lipid-rescue"
+    },
+    {
+      "id": "disclaimer",
+      "text": "A reference aid, not a substitute for clinical judgment. Check doses against your institution's policy."
+    }
+  ],
+  "citations": {
+    "label_lidocaine": "Lidocaine HCl and epinephrine injection, USP. US prescribing information (Hospira). DailyMed setid c3490a23-14c4-43f7-b066-96a4c4298fde, revised 4/2026.",
+    "label_marcaine": "Marcaine (bupivacaine HCl) and Marcaine with epinephrine. US prescribing information (Hospira/Pfizer). DailyMed setid 67578b56-7540-487e-1fba-481255620e78, revised 10/2026.",
+    "label_naropin": "Naropin (ropivacaine HCl) injection. US prescribing information. DailyMed setid 23d2d448-a744-4877-9f2d-7e57c198da89, revised 3/2024.",
+    "label_polocaine": "Polocaine (mepivacaine HCl) injection. US prescribing information (Fresenius Kabi). DailyMed setid a27d0815-ae6b-4a21-a8f5-564c01e83814, revised 4/2019.",
+    "label_nesacaine": "Nesacaine (chloroprocaine HCl) injection. US prescribing information (Fresenius Kabi), as posted December 2025.",
+    "label_exparel": "Exparel (bupivacaine liposome injectable suspension). US prescribing information (Pacira), revised 11/2023.",
+    "el_boghdadly_2018": "El-Boghdadly K, Pawa A, Chin KJ. Local anesthetic systemic toxicity: current perspectives. Local Reg Anesth. 2018;11:35-44. doi:10.2147/LRA.S154512. PMID 30122981.",
+    "rosenberg_2004": "Rosenberg PH, Veering BT, Urmey WF. Maximum recommended doses of local anesthetics: a multifactorial concept. Reg Anesth Pain Med. 2004;29(6):564-575. doi:10.1016/j.rapm.2004.08.003. PMID 15635516.",
+    "dejong_1981": "de Jong RH, Bonin JD. Mixtures of local anesthetics are no more toxic than the parent drugs. Anesthesiology. 1981;54(3):177-181. doi:10.1097/00000542-198103000-00001. PMID 7469099.",
+    "neal_2018": "Neal JM, Barrington MJ, Fettiplace MR, et al. The Third American Society of Regional Anesthesia and Pain Medicine Practice Advisory on Local Anesthetic Systemic Toxicity: Executive Summary 2017. Reg Anesth Pain Med. 2018;43(2):113-123. doi:10.1097/AAP.0000000000000720. PMID 29356773.",
+    "neal_2021": "Neal JM, Neal EJ, Weinberg GL. American Society of Regional Anesthesia and Pain Medicine Local Anesthetic Systemic Toxicity checklist: 2020 version. Reg Anesth Pain Med. 2021;46(1):81-82. doi:10.1136/rapm-2020-101986. PMID 33148630.",
+    "aapd_cote": "American Academy of Pediatric Dentistry. Use of local anesthesia for pediatric dental patients. The Reference Manual of Pediatric Dentistry 2025 (revised 2023), table adapted from Coté CJ, Wilson S. Pediatrics. 2019;143(6):e20191000. doi:10.1542/peds.2019-1000. PMID 31138666.",
+    "suresh_2018": "Suresh S, Ecoffey C, Bosenberg A, et al. The ESRA/ASRA recommendations on local anesthetics and adjuvants dosage in pediatric regional anesthesia. Reg Anesth Pain Med. 2018. doi:10.1097/AAP.0000000000000702. PMID 29319604.",
+    "janmahasatian_2005": "Janmahasatian S, Duffull SB, Ash S, et al. Quantification of lean bodyweight. Clin Pharmacokinet. 2005;44(10):1051-1065. PMID 16176118.",
+    "devine_1974": "Devine BJ. Gentamicin therapy. Drug Intell Clin Pharm. 1974;8:650-655. Formula as used by the Kairos ideal-body-weight card."
+  }
+}
