@@ -38,8 +38,8 @@
 - **Flag:** Lyme "late disease escalates to IV ceftriaxone" vs IDSA/AAN/ACR 2020 (arthritis: oral 28 d; neuro: oral doxy or IV ceftriaxone; carditis: IV only if hospitalized). Minor: recurrent VVC ≥ 3/yr per CDC 2021 (module ≥ 4); cefotaxime unavailable in US; HCV genotyping no longer required for pangenotypic regimens.
 
 ### ⚠️ erc-2025-pediatric-life-support
-- Verified vs ERC PLS 2025 (Resuscitation 215:110767) and RCUK 2025: 4 J/kg (adult max 120–200 J), escalate to 8 J/kg max 360 J; IV ≤ 5 min/2 attempts → IO; noradrenaline/adrenaline/milrinone; DBP ≥ 25/≥ 30; hydrocortisone 1–2 mg/kg; TXA 15–20 mg/kg (max 1 g) then 2 mg/kg/h ≥ 8 h; crystalloid ≤ 20 mL/kg in haemorrhage; IBW in high BMI; NLS to 24 h.
-- **Flag (ERC vs RCUK mismatch):** intubation max 2 attempts in ERC (module 4 = RCUK); stacked-shock drug timing in ERC = amiodarone after failed 3rd stacked shock, adrenaline at 4 min (module = RCUK "after 5th/7th"), and the "don't cross-apply adult sequence" warning conflicts with ERC; pads AP or AL in ERC 2025 (module AP < 25 kg = RCUK/2021); 500 mL adolescent cap and hydrocortisone max 100 mg not found in ERC/RCUK text (DFTB only).
+- Verified vs ERC PLS 2025 (Resuscitation 215:110767) and RCUK 2025: 4 J/kg (adult max 120–200 J), escalate to 8 J/kg max 360 J; IV ≤ 5 min/2 attempts → IO; norepinephrine/epinephrine/milrinone; DBP ≥ 25/≥ 30; hydrocortisone 1–2 mg/kg; TXA 15–20 mg/kg (max 1 g) then 2 mg/kg/h ≥ 8 h; crystalloid ≤ 20 mL/kg in hemorrhage; IBW in high BMI; NLS to 24 h.
+- **Flag (ERC vs RCUK mismatch):** intubation max 2 attempts in ERC (module 4 = RCUK); stacked-shock drug timing in ERC = amiodarone after failed 3rd stacked shock, epinephrine at 4 min (module = RCUK "after 5th/7th"), and the "don't cross-apply adult sequence" warning conflicts with ERC; pads AP or AL in ERC 2025 (module AP < 25 kg = RCUK/2021); 500 mL adolescent cap and hydrocortisone max 100 mg not found in ERC/RCUK text (DFTB only).
 - Sources: ERC PLS 2025 full text (certifico.com mirror); RCUK PLS 2025 (resus.org.uk); DFTB summary.
 
 ### ⚠️ heart-failure-continuum (correction applied + flag)

@@ -78,7 +78,7 @@ Prior log: docs/TIER1_VERIFICATION.md (Sept 2026). `node tools/validate.mjs` aft
 - Checked: Bazett `qt / sqrt(60/hr)` and Fridericia `qt / cbrt(60/hr)`; QT 400 ms at HR 75 gives 447 / 431 ms. Prolonged QTc is ≥ 450 ms (men) / ≥ 460 ms (women), and short QT is ≤ 390 ms, per AHA/ACCF/HRS 2009.
 - Issue: the notes attributed "markedly abnormal ≥ 500 ms" to AHA/ACCF/HRS 2009. That statement mentions 500 ms only as an FDA drug-study category. The > 500 ms threshold, described as "highly abnormal" with 2-3× torsades risk, comes from the AHA/ACCF 2010 torsades-prevention statement.
 - Fix: the notes now read "AHA/ACCF/HRS 2009: 'prolonged' ≥ 450 ms (men) / ≥ 460 ms (women). QTc > 500 ms is 'highly abnormal' with a 2- to 3-fold higher torsades risk (AHA/ACCF 2010 torsades prevention statement)."
-- Style notes, not errors: the 2009 statement prefers linear correction formulas over Bazett. With no sex input, a woman at 450-459 ms is labelled "Prolonged".
+- Style notes, not errors: the 2009 statement prefers linear correction formulas over Bazett. With no sex input, a woman at 450-459 ms is labeled "Prolonged".
 - Sources: Rautaharju PM et al. Circulation 2009;119:e241-50 (https://hrsonline.org/documents/interpretation-electrocardiogram-part-iv-st-segment-t-and-u-waves-and-qt-intervalpdf/download). Drew BJ et al. J Am Coll Cardiol 2010;55:934-47 (PMID 20185054; PMC3057430).
 
 ### ✅ timi-nstemi

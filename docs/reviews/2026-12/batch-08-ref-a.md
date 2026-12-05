@@ -84,7 +84,7 @@ Reviewer scope: 11 Reference Library modules. Every dose, threshold, time window
   - CAFG 3-attempt rule.
   - 6.0 cuffed ETT, bougie, and the 90° rotation with the cutting edge caudal.
   - DAS 2025 also lists a #20 scalpel alongside #10.
-  - DAS 2025 prioritises first-pass success and puts VL first-line.
+  - DAS 2025 prioritizes first-pass success and puts VL first-line.
 - **Issue 1 (plan order).** The module says the SGA is "new for 2025… as Plan B" and that "the order also changed from 2015". This is wrong.
   - DAS 2015 (Frerk, BJA 2015;115:827-48, PMID 26556848) already had SGA as Plan B and face mask as Plan C.
   - The DAS 2025 abstract (Ahmad, BJA 2026;136:283-307, PMID 41203471) says "We maintain the concept of a linear algorithm… SGA (Plan B); facemask (Plan C)".

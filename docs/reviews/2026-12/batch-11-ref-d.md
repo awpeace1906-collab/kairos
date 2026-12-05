@@ -109,7 +109,7 @@ Reviewer: subagent, batch `11-ref-d`. Nine long reference-library modules. Each 
   1. **Phase time windows differ from the cited AES 2016 algorithm.**
      - Module: benzodiazepine at "0–5 min", second-line at "5–20 min", refractory at "> 20–30 min".
      - AES 2016: stabilization 0–5 min; initial benzodiazepine 5–20 min; second therapy 20–40 min; third therapy 40–60 min.
-     - The module's tighter clock may be intentional, but it is labelled as if it were the guideline.
+     - The module's tighter clock may be intentional, but it is labeled as if it were the guideline.
   2. **Propofol infusion "1–15 mg/kg/hr" goes above NCS 2012.**
      - NCS 2012: 1–2 mg/kg load; start at 20 mcg/kg/min; 30–200 mcg/kg/min ≈ 1.8–12 mg/kg/hr.
      - 15 mg/kg/hr ≈ 250 mcg/kg/min, which is beyond the guideline ceiling and in the PRIS range.

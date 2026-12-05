@@ -1,12 +1,12 @@
 # Batch 10-ref-c — Reference Library (Tier-1/Tier-3 re-review, 2026-12-05)
 
 ### ⚠️ hyperkalemia-management
-- Checked: calcium gluconate 1–3 g / CaCl 1 g central; insulin 10 U + 25 g dextrose; albuterol 10–20 mg neb; SZC 10 g TID; patiromer 8.4 g; bicarbonate not routine; furosemide 40–80 mg; BRASH. Doses match the UKKA hyperkalaemia guideline (current July 2026 version) and the Lokelma/Veltassa labels.
+- Checked: calcium gluconate 1–3 g / CaCl 1 g central; insulin 10 U + 25 g dextrose; albuterol 10–20 mg neb; SZC 10 g TID; patiromer 8.4 g; bicarbonate not routine; furosemide 40–80 mg; BRASH. Doses match the UKKA hyperkalemia guideline (current July 2026 version) and the Lokelma/Veltassa labels.
 - Issue 1: the bicarbonate row and sources attribute the evidence to an "NEJM 2018" trial/meta-analysis. No NEJM 2018 study of bicarbonate in non-acidotic hyperkalemia exists (PubMed search returned none). The closest 2018 trial, BICAR-ICU, was in the Lancet and studied metabolic acidemia, not hyperkalemia. The attribution needs replacing (e.g. UKKA 2023/2026 guideline 16.5: bicarbonate "not used routinely", grade 2C).
 - Issue 2: "Repeat [calcium] q30 min if the ECG hasn't improved." The usual teaching is to recheck the ECG and repeat the dose within about 5–10 min if changes persist; q30 min fits the duration of effect, not a non-response. The UKKA text I read gives no interval, so the maintainer should decide.
 - Issue 3: the UKKA guideline and the MHRA 2023 National Patient Safety Alert set the dose at 6.8 mmol of calcium (30 mL of 10% gluconate = 3 g, or 10 mL of 10% chloride). The module's lower bound of "1 g" gluconate is the underdose the alert warns against.
 - No edit made.
-- Sources: UKKA Clinical Practice Guideline, Management of Hyperkalaemia in Adults (updated July 2026); MHRA NatPSA/2023/007/MHRA (calcium gluconate underdosing); PubMed search, no NEJM 2018 match.
+- Sources: UKKA Clinical Practice Guideline, Management of Hyperkalemia in Adults (updated July 2026); MHRA NatPSA/2023/007/MHRA (calcium gluconate underdosing); PubMed search, no NEJM 2018 match.
 
 ### ✏️ icu-workflow
 - Checked: REVISE (n=4,821; GI bleed 1.0% vs 3.5%, HR 0.30; 90-day mortality 29.1% vs 30.9%, NS) ✓ against NEJM 2024;391:9-20 (PMID 38875111). NICE-SUGAR (n=6,104; 81–108 harmful; target 140–180) ✓. PREVENT proximal DVT 3.9% vs 4.2% ✓. Enoxaparin 40 mg daily / UFH 5,000 U q8–12h ✓. ABCDEF cohort n=15,226 ✓. I-PASS 23% / 30% ✓. RASS 0 to −1 ✓.
@@ -47,7 +47,7 @@
 - Issue 1: "Cystectomy | At the time of detorsion | Reduces recurrence". ACOG CO 783 (per summaries of the full text) considers routine cystectomy at detorsion unnecessary because it may add trauma to an edematous ovary. The guidance is to reimage at 6–12 weeks and operate later if the cyst persists.
 - Issue 2: the "6–8 hour window" callout and keyword. ACOG states there is no known maximal time after which ischemia is irreversible.
 - Issue 3: oophoropexy. ACOG does not recommend it routinely to prevent recurrence, so "consider for the contralateral ovary" needs a source.
-- Issue 4: the source is labelled "ACOG 2023", but CO 783 is from 2019.
+- Issue 4: the source is labeled "ACOG 2023", but CO 783 is from 2019.
 - No edit made.
 
 ### ✅ padis-bundle

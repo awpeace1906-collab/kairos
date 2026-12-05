@@ -25,7 +25,7 @@ Edits were made in two files only: `peds-amiodarone-arrest.json` and `neonatal-h
 
 ### ✅ vasoactive-inotropic-score
 - Checked: VIS = dopamine + dobutamine + 100·epi + 100·NE + 10·milrinone + 10,000·vasopressin (U/kg/min) ✔. This is the Gaies 2010 coefficient set.
-- Bands 0–15 / 15–30 / > 30 are the app's own coarse grouping and are labelled approximate. Koponen 2019 used 0–5, > 5–15, > 15–30, > 30–45 and > 45.
+- Bands 0–15 / 15–30 / > 30 are the app's own coarse grouping and are labeled approximate. Koponen 2019 used 0–5, > 5–15, > 15–30, > 30–45 and > 45.
 - Style note: the notes sentence ("Some published versions … use norepinephrine ×100 — the coefficient set here follows the common adult adaptation") is muddled. The set used here already includes NE ×100, and it is the original pediatric Gaies set. Suggest clarifying the wording; the score itself is unaffected.
 - Sources: Gaies MG et al. PCCM 2010;11:234-8 (PMID 19794327); Koponen T et al. BJA 2019;122:428-36 (PMID 30857599).
 

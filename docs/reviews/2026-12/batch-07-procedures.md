@@ -9,7 +9,7 @@ Reviewer note: the full text of the ASRA 5th-edition anticoagulation guideline c
 - **Fix (s5):** "(DAS 2015 Plan B; up to 3 attempts)" → "(DAS 2015/2025 Plan B; up to 3 attempts)".
 - COVALENT (Schmid et al., JAMA Netw Open 2026;9(8):e2625965, PMID 42545700): first-pass 87.6% VLH, 82.9% VLM, 78.2% DL ✓. Lip/dental/blood complications 10.9% vs 23.2% vs 24.1% ✓.
 - Intracuff lidocaine: meta-analysis (Lam et al., PLoS One 2015, PMID 26288276) gives an early sore-throat RR of 0.46 ✓ and a cough RR of 0.41–0.43; the module's "~0.3–0.4" is close enough and not load-bearing. A 19:1 mix of 2% lidocaine to 8.4% bicarbonate was confirmed in an RCT (PMC11020563) ✓.
-- Note (no edit): DAS 2025 prefers HFNO above 30 L/min for apnoeic oxygenation in patients at risk of a difficult airway. The module's NC at 15 L/min is framed as low-risk, so it is not wrong, but the maintainer may want to add the HFNO option.
+- Note (no edit): DAS 2025 prefers HFNO above 30 L/min for apneic oxygenation in patients at risk of a difficult airway. The module's NC at 15 L/min is framed as low-risk, so it is not wrong, but the maintainer may want to add the HFNO option.
 
 ### ✏️ awake-intubation
 - Topical lidocaine ceiling of 9 mg/kg lean body weight ✓. Glycopyrrolate IV 0.1–0.2 mg, so the module's 0.2 mg is within range ✓. Two-point confirmation, and induction only after it ✓. All checked against the DAS ATI guideline (Ahmad et al., Anaesthesia 2020;75:509-528, PMID 31729018).
