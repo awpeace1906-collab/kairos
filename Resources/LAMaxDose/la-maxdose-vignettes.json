@@ -1,11 +1,11 @@
 {
-  "logic_version": "1.0.0",
+  "logic_version": "1.1.0",
   "tolerance": 0.001,
   "notes": "Expected values computed by hand from the label/consensus numbers, not from the engine. max, limited_by, remaining and max_table_warning_codes are checked only for the keys listed. remaining_count checks the number of remaining rows.",
   "vignettes": [
     {
       "id": "V01",
-      "title": "Adult 70 kg, no age, no rows: max table",
+      "title": "Adult 70 kg, no age, no rows: max table (bupivacaine is the label's flat adult max)",
       "input": {
         "weightKg": 70
       },
@@ -22,7 +22,7 @@
           "lidocaine/plain": 300,
           "lidocaine/epi": 490,
           "bupivacaine/plain": 175,
-          "bupivacaine/epi": 210,
+          "bupivacaine/epi": 225,
           "ropivacaine/plain": 210,
           "mepivacaine/plain": 350,
           "chloroprocaine/plain": 770,
@@ -245,9 +245,9 @@
         "max": {
           "lidocaine/plain": 18.9,
           "lidocaine/epi": 29.4,
-          "bupivacaine/plain": 10.5,
           "ropivacaine/plain": 12.6,
-          "chloroprocaine/plain": 66
+          "chloroprocaine/plain": 66,
+          "bupivacaine/plain": null
         },
         "max_table_warning_codes": {
           "bupivacaine/plain": [
@@ -256,12 +256,15 @@
           "chloroprocaine/plain": [
             "chloroprocaine_under_3"
           ]
+        },
+        "limited_by": {
+          "bupivacaine/plain": "not_established"
         }
       }
     },
     {
       "id": "V10",
-      "title": "Infant bupivacaine row: reduction plus label warning",
+      "title": "Infant bupivacaine row: label gives no max under 12, not counted",
       "input": {
         "weightKg": 6,
         "ageYears": 0.25,
@@ -279,11 +282,12 @@
         "status": "ok",
         "warnings": [
           "infant_reduction",
-          "bupivacaine_under_12"
+          "bupivacaine_under_12",
+          "no_max_for_age"
         ],
         "info": [],
         "dosing_weight_kg": 6,
-        "total_fraction": 0.47619047619047616
+        "total_fraction": null
       }
     },
     {
@@ -384,7 +388,7 @@
         "dosing_weight_kg": 48.06394699888381,
         "max": {
           "lidocaine/plain": 216.28776149497713,
-          "bupivacaine/plain": 120.15986749720952,
+          "bupivacaine/plain": 175,
           "ropivacaine/plain": 144.19184099665142
         }
       }
@@ -408,7 +412,8 @@
         "basis_used": "ibw",
         "dosing_weight_kg": 50,
         "max": {
-          "bupivacaine/plain": 125
+          "bupivacaine/plain": 175,
+          "lidocaine/plain": 225
         }
       }
     },
@@ -803,6 +808,58 @@
         "info": [],
         "dosing_weight_kg": 40,
         "total_fraction": 0.8333333333333334
+      }
+    },
+    {
+      "id": "V31",
+      "title": "Small adult 50 kg: bupivacaine stays at the label's 175 mg",
+      "input": {
+        "weightKg": 50,
+        "ageYears": 30,
+        "rows": [
+          {
+            "agent": "bupivacaine",
+            "variant": "plain",
+            "amount": 30,
+            "unit": "mL",
+            "concentrationPercent": 0.25
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [],
+        "info": [],
+        "dosing_weight_kg": 50,
+        "total_fraction": 0.42857142857142855,
+        "max": {
+          "bupivacaine/plain": 175,
+          "bupivacaine/epi": 225
+        },
+        "limited_by": {
+          "bupivacaine/plain": "flat"
+        }
+      }
+    },
+    {
+      "id": "V32",
+      "title": "Teen 14 y, 45 kg: bupivacaine label adult max applies",
+      "input": {
+        "weightKg": 45,
+        "ageYears": 14
+      },
+      "expect": {
+        "status": "ok",
+        "warnings": [],
+        "info": [
+          "no_rows"
+        ],
+        "dosing_weight_kg": 45,
+        "total_fraction": null,
+        "max": {
+          "bupivacaine/plain": 175,
+          "lidocaine/plain": 202.5
+        }
       }
     }
   ]

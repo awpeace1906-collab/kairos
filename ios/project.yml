@@ -13,6 +13,8 @@ packages:
     path: Packages/ExtubationEngine
   NEECore:
     path: Packages/NEECore
+  LAMaxCore:
+    path: Packages/LAMaxCore
   TraumaCore:
     path: Packages/TraumaCore
 
@@ -57,6 +59,9 @@ targets:
       # NEE calculator logic: the kit file, bundled byte for byte (not OTA).
       - path: ../Resources/NEE/nee-logic.json
         buildPhase: resources
+      # Local anesthetic max dose logic: the kit file, bundled byte for byte (not OTA).
+      - path: ../Resources/LAMaxDose/la-maxdose-logic.json
+        buildPhase: resources
       # Local Protocols: only the auto-rule templates are bundled. Profiles
       # (Resources/TraumaActivation/profiles/) never are; see the check below.
       - path: ../Resources/TraumaActivation/rule-templates.json
@@ -64,6 +69,7 @@ targets:
     dependencies:
       - package: ExtubationEngine
       - package: NEECore
+      - package: LAMaxCore
       - package: TraumaCore
     postBuildScripts:
       - name: "Fail if a Local Protocols profile is bundled"
@@ -102,6 +108,7 @@ targets:
       - target: Kairos
       - package: ExtubationEngine
       - package: NEECore
+      - package: LAMaxCore
       - package: TraumaCore
     settings:
       base:

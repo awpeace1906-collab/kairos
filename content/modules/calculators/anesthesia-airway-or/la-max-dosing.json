@@ -1,0 +1,43 @@
+{
+  "id": "la-max-dosing",
+  "section": "Calculators",
+  "category": "Anesthesia / Airway / OR",
+  "title": "Local Anesthetic Max Dose",
+  "settingEmphasis": [
+    "or",
+    "ed"
+  ],
+  "audience": [
+    "adult",
+    "peds"
+  ],
+  "keywords": [
+    "local anesthetic max dose",
+    "LAST",
+    "lidocaine max",
+    "bupivacaine max",
+    "ropivacaine max",
+    "toxic dose"
+  ],
+  "contentType": "calculator",
+  "content_version": 1,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
+  "review_tier": 1,
+  "sources": [
+    "US prescribing information: lidocaine with epinephrine (Hospira 2026), Marcaine (Pfizer 2026), Naropin (2024), Polocaine (2019), Nesacaine (2025), Exparel (2023)",
+    "El-Boghdadly K, Pawa A, Chin KJ. Local Reg Anesth 2018",
+    "Rosenberg PH, Veering BT, Urmey WF. Reg Anesth Pain Med 2004",
+    "de Jong RH, Bonin JD. Anesthesiology 1981",
+    "Cot\u00e9 CJ, Wilson S (AAP/AAPD). Pediatrics 2019"
+  ],
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-12-05",
+      "change": "Initial entry. Navigation stub only: every agent, dose, ceiling, rule, message, note and citation comes from Resources/LAMaxDose/la-maxdose-logic.json (logic v1.1.0) at runtime. Title and search keywords from the kit's task card."
+    }
+  ],
+  "engine": "builtin",
+  "tool": "la-max-dosing"
+}

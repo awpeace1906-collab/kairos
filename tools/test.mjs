@@ -13,6 +13,7 @@ import { interpret as axisInterpret } from "../web/src/lib/axisEngine.js";
 import { interpret as abgInterpret } from "../web/src/lib/acidBaseEngine.js";
 import { evaluate as extubationEvaluate, alertItemIds as extubationAlertItemIds, alertScreenId as extubationAlertScreenId } from "../web/src/lib/extubationEngine.js";
 import { computeNEE } from "../web/src/lib/neeEngine.js";
+import { computeLAMax } from "../web/src/lib/laMaxEngine.js";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -522,6 +523,70 @@ for (const m of mods) {
     ok(`nee: no JSON text in ${rel}`, leaked.length === 0, leaked.slice(0, 3).join(" | "));
     const m = numbers.exec(src);
     ok(`nee: no factor/threshold number in ${rel}`, !m, m?.[0]);
+  }
+}
+
+// ------------------------------- LA max dose calculator (kit vignettes)
+// Same comparison rules as Resources/LAMaxDose/run-vignettes.js: absolute
+// tolerance from the file; warning/info/error/risk codes compared as sets;
+// max, limited_by, remaining and max-table codes checked for listed keys.
+{
+  const KIT = new URL("../Resources/LAMaxDose/", import.meta.url);
+  const logicBytes = readFileSync(new URL("la-maxdose-logic.json", KIT));
+  const logic = JSON.parse(logicBytes.toString("utf8"));
+  const suite = JSON.parse(readFileSync(new URL("la-maxdose-vignettes.json", KIT), "utf8"));
+  eq("la-max: vignettes are for this logic version", suite.logic_version, logic.logic_version);
+  const tol = suite.tolerance;
+  const sameCodes = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+  const close = (a, b) => (a == null || b == null ? (a ?? null) === (b ?? null) : Math.abs(a - b) <= tol);
+  const key = (x) => `${x.agent}/${x.variant}`;
+  for (const v of suite.vignettes) {
+    const r = computeLAMax(logic, v.input);
+    const e = v.expect;
+    const fails = [];
+    if (r.status !== e.status) fails.push("status");
+    if (e.status === "ok" && r.status === "ok") {
+      if (!sameCodes(r.warnings.map((w) => w.code), e.warnings)) fails.push("warnings");
+      if (!sameCodes(r.info.map((i) => i.code), e.info)) fails.push("info");
+      if (!sameCodes(r.risk_notes.map((i) => i.code), e.risk_notes || [])) fails.push("risk_notes");
+      if (!close(r.dosing_weight_kg, e.dosing_weight_kg)) fails.push("dosing_weight_kg");
+      if ("total_fraction" in e && !close(r.total_fraction, e.total_fraction)) fails.push("total_fraction");
+      if (e.basis_used && r.basis_used !== e.basis_used) fails.push("basis_used");
+      if ("exparel_mg" in e && !close(r.exparel_mg, e.exparel_mg)) fails.push("exparel_mg");
+      const mt = Object.fromEntries(r.max_table.map((t) => [key(t), t]));
+      for (const [k, val] of Object.entries(e.max || {})) if (!mt[k] || !close(mt[k].max_mg, val)) fails.push(`max ${k}`);
+      for (const [k, val] of Object.entries(e.limited_by || {})) if (mt[k]?.limited_by !== val) fails.push(`limited_by ${k}`);
+      for (const [k, val] of Object.entries(e.max_table_warning_codes || {})) if (!mt[k] || !sameCodes(mt[k].warning_codes, val)) fails.push(`max_table_warning_codes ${k}`);
+      const rem = Object.fromEntries(r.remaining.map((t) => [key(t), t.mg]));
+      for (const [k, val] of Object.entries(e.remaining || {})) if (!close(rem[k], val)) fails.push(`remaining ${k}`);
+      if ("remaining_count" in e && r.remaining.length !== e.remaining_count) fails.push("remaining_count");
+    } else if (e.status === "error" && !sameCodes(r.errors.map((x) => x.code), e.errors)) fails.push("errors");
+    ok(`la-max ${v.id} ${v.title}`, fails.length === 0, fails.join(", "));
+  }
+  for (const rel of ["../web/content/tools/la-maxdose-logic.json", "dist/content/tools/la-maxdose-logic.json"]) {
+    const u = new URL(rel, import.meta.url);
+    if (existsSync(u)) ok(`la-max: ${rel} is byte-identical to the kit`, readFileSync(u).equals(logicBytes));
+  }
+  // Kit acceptance grep: no dose, ceiling, threshold or message text in engine/screen code.
+  const strings = [];
+  (function walk(o) {
+    if (typeof o === "string") { if (/\s/.test(o.trim()) && o.length >= 8) strings.push(o); }
+    else if (Array.isArray(o)) o.forEach(walk);
+    else if (o && typeof o === "object") Object.values(o).forEach(walk);
+  })(logic);
+  const numbers = /(?<![\w.])(4\.5|300|500|175|225|250|400|800|1000|266|13\.3|0\.7|0\.8)(?![\w.])/;
+  for (const rel of [
+    "../web/src/lib/laMaxEngine.js", "../web/src/views/laMaxTool.js",
+    "../ios/Packages/LAMaxCore/Sources/LAMaxCore/LAMaxEngine.swift", "../ios/Packages/LAMaxCore/Sources/LAMaxCore/LAMaxLogic.swift",
+    "../ios/Sources/Views/LAMaxToolView.swift",
+  ]) {
+    const u = new URL(rel, import.meta.url);
+    if (!existsSync(u)) { ok(`la-max: ${rel} exists`, false); continue; }
+    const src = readFileSync(u, "utf8");
+    const leaked = strings.filter((s) => src.includes(s));
+    ok(`la-max: no JSON text in ${rel}`, leaked.length === 0, leaked.slice(0, 3).join(" | "));
+    const m = numbers.exec(src);
+    ok(`la-max: no dose/ceiling/threshold number in ${rel}`, !m, m?.[0]);
   }
 }
 

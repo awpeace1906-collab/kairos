@@ -58,7 +58,8 @@ function agentMax(logic, agent, variant, dosingW, age) {
   // Returns { max_mg, limited_by, infant_reduced }
   if (variant.adult_flat_mg !== undefined) {
     const p = variant.peds;
-    if (given(age) && p && age < p.from_age_years) return { max_mg: null, limited_by: "not_established", infant_reduced: false };
+    if (given(age) && variant.no_max_below_age_years !== undefined && age < variant.no_max_below_age_years)
+      return { max_mg: null, limited_by: "not_established", infant_reduced: false };
     if (given(age) && p && age >= p.from_age_years && age < p.below_age_years) {
       const byW = p.mg_per_kg * dosingW;
       return byW < p.ceiling_mg
@@ -177,7 +178,9 @@ function computeLAMax(logic, input) {
       seenPedsWarn.add(a.id);
       warnings.push({ code: a.peds_warning.code, agent: a.id, text: msg[`warning_${a.peds_warning.code}`] });
     }
-    if (a.counted_in_total) { total += fraction; counted++; }
+    if (a.counted_in_total && max === null) {
+      warnings.push({ code: "no_max_for_age", agent: a.id, text: fill(msg.warning_no_max_for_age, { agent: a.label }) });
+    } else if (a.counted_in_total) { total += fraction; counted++; }
     else { exparelMg = (exparelMg || 0) + mg; exparelMax = max; }
     if (a.id === partnerId) bupiHclMg += mg;
     else if (a.counted_in_total) otherNonBupi = true;
@@ -194,7 +197,7 @@ function computeLAMax(logic, input) {
   const left = 1 - (total_fraction || 0);
   if (left > 0) {
     for (const t of max_table) {
-      if (!t.counted_in_total) continue;
+      if (!t.counted_in_total || t.max_mg === null) continue;
       const mg = t.max_mg * left;
       remaining.push({ agent: t.agent, variant: t.variant, mg, ml_at: mlAt(logic, agents[t.agent], mg) });
     }

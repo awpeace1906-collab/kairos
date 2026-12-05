@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "logic_version": "1.0.0",
+  "logic_version": "1.1.0",
   "id": "la-max-dosing",
   "title": "Local Anesthetic Max Dose",
   "last_verified": "2026-12-05",
@@ -36,9 +36,16 @@
     "breakdown_heading": "Breakdown",
     "sources_heading": "Sources",
     "clear_all": "Clear all",
-    "sources_rule": "Sources lists the citation of every agent shown in the max table, then of every note shown (static notes always count), each once, in that order.",
+    "sources_rule": "Sources lists the citation of every agent in the max table, then the weight basis citation when IBW or LBW is used, then the infant reduction citation when it applies, then the citation of each checked risk factor, then of each static note, each once, in that order.",
     "max_table_limited_by_flat": "label flat maximum",
-    "max_table_not_established": "Not approved at this age"
+    "max_table_not_established": "Not approved at this age",
+    "agent_label": "Agent",
+    "remove_row": "Remove",
+    "mg_value": "{mg} mg",
+    "ml_at": "{ml} mL of {percent}%",
+    "ml_fixed": "{ml} mL",
+    "result_value": "{percent}%",
+    "percent_of_max": "{percent}% of its maximum"
   },
   "output": {
     "display_decimals": {
@@ -132,7 +139,8 @@
       "den": 10
     },
     "citation": "aapd_cote",
-    "alternative_not_used": "El-Boghdadly 2018: reduce 15% below 4 months."
+    "alternative_not_used": "El-Boghdadly 2018: reduce 15% below 4 months.",
+    "chosen_because": "Joint AAP/AAPD guideline (Coté & Wilson 2019) gives a specific rule. The ESRA/ASRA pediatric recommendations (Suresh 2018) say only that doses under 2 years should be reduced, with no amount; El-Boghdadly 2018 (15% under 4 months) is a single narrative review."
   },
   "mixing": {
     "model": "additive",
@@ -186,21 +194,22 @@
         {
           "id": "plain",
           "label": "plain",
-          "mg_per_kg": 2.5,
-          "ceiling_mg": 175
+          "adult_flat_mg": 175,
+          "no_max_below_age_years": 12
         },
         {
           "id": "epi",
           "label": "with epinephrine",
-          "mg_per_kg": 3,
-          "ceiling_mg": 225
+          "adult_flat_mg": 225,
+          "no_max_below_age_years": 12
         }
       ],
       "peds_warning": {
         "below_age_years": 12,
         "code": "bupivacaine_under_12"
       },
-      "citation": "label_marcaine"
+      "citation": "label_marcaine",
+      "label_basis": "US label gives adult single maximums only (no mg/kg) and does not recommend use under 12 years."
     },
     {
       "id": "ropivacaine",
@@ -296,7 +305,8 @@
             "below_age_years": 17,
             "mg_per_kg": 4,
             "ceiling_mg": 266
-          }
+          },
+          "no_max_below_age_years": 6
         }
       ],
       "peds_warning": {
@@ -390,13 +400,19 @@
     "risk_hepatic": "Liver disease: a single dose usually needs no change, but reduce repeat doses and infusions.",
     "risk_renal": "Renal failure: usually no reduction unless uremic with acidosis.",
     "risk_high_absorption_site": "Absorption is faster from intercostal, paravertebral and fascial plane sites. Consider dosing on lean body weight and a lower total.",
-    "risk_repeat_or_infusion": "These are single-dose limits. Repeat doses and infusions have their own 24-hour limits."
+    "risk_repeat_or_infusion": "These are single-dose limits. Repeat doses and infusions have their own 24-hour limits.",
+    "warning_no_max_for_age": "{agent}: the label gives no maximum at this age, so it is not in the combined total."
   },
   "static_notes": [
     {
       "id": "not_evidence_based",
       "text": "Published maximum doses are not evidence based. Toxicity depends on site, speed, injection into a vessel and the patient, not only on mg/kg.",
       "citation": "rosenberg_2004"
+    },
+    {
+      "id": "bupivacaine_label",
+      "text": "Bupivacaine maximums are the label's adult single doses (175 mg plain, 225 mg with epinephrine), which are not weight-based. The label says to individualize for size and physical status, and not to exceed 400 mg in 24 hours.",
+      "citation": "label_marcaine"
     },
     {
       "id": "additive",
@@ -421,7 +437,7 @@
   ],
   "citations": {
     "label_lidocaine": "Lidocaine HCl and epinephrine injection, USP. US prescribing information (Hospira). DailyMed setid c3490a23-14c4-43f7-b066-96a4c4298fde, revised 4/2026.",
-    "label_marcaine": "Marcaine (bupivacaine HCl) and Marcaine with epinephrine. US prescribing information (Hospira/Pfizer). DailyMed setid 67578b56-7540-487e-1fba-481255620e78, revised 10/2026.",
+    "label_marcaine": "Marcaine (bupivacaine HCl) and Marcaine with epinephrine. US prescribing information (Hospira/Pfizer). DailyMed setid 67578b56-7540-487e-1fba-481255620e78, revised 10/2026. Section 2.2, Table 3.",
     "label_naropin": "Naropin (ropivacaine HCl) injection. US prescribing information. DailyMed setid 23d2d448-a744-4877-9f2d-7e57c198da89, revised 3/2024.",
     "label_polocaine": "Polocaine (mepivacaine HCl) injection. US prescribing information (Fresenius Kabi). DailyMed setid a27d0815-ae6b-4a21-a8f5-564c01e83814, revised 4/2019.",
     "label_nesacaine": "Nesacaine (chloroprocaine HCl) injection. US prescribing information (Fresenius Kabi), as posted December 2025.",
@@ -432,7 +448,7 @@
     "neal_2018": "Neal JM, Barrington MJ, Fettiplace MR, et al. The Third American Society of Regional Anesthesia and Pain Medicine Practice Advisory on Local Anesthetic Systemic Toxicity: Executive Summary 2017. Reg Anesth Pain Med. 2018;43(2):113-123. doi:10.1097/AAP.0000000000000720. PMID 29356773.",
     "neal_2021": "Neal JM, Neal EJ, Weinberg GL. American Society of Regional Anesthesia and Pain Medicine Local Anesthetic Systemic Toxicity checklist: 2020 version. Reg Anesth Pain Med. 2021;46(1):81-82. doi:10.1136/rapm-2020-101986. PMID 33148630.",
     "aapd_cote": "American Academy of Pediatric Dentistry. Use of local anesthesia for pediatric dental patients. The Reference Manual of Pediatric Dentistry 2025 (revised 2023), table adapted from Coté CJ, Wilson S. Pediatrics. 2019;143(6):e20191000. doi:10.1542/peds.2019-1000. PMID 31138666.",
-    "suresh_2018": "Suresh S, Ecoffey C, Bosenberg A, et al. The ESRA/ASRA recommendations on local anesthetics and adjuvants dosage in pediatric regional anesthesia. Reg Anesth Pain Med. 2018. doi:10.1097/AAP.0000000000000702. PMID 29319604.",
+    "suresh_2018": "Suresh S, Ecoffey C, Bosenberg A, et al. The European Society of Regional Anaesthesia and Pain Therapy/American Society of Regional Anesthesia and Pain Medicine recommendations on local anesthetics and adjuvants dosage in pediatric regional anesthesia. Reg Anesth Pain Med. 2018;43(2):211-216. doi:10.1097/AAP.0000000000000702. PMID 29319604.",
     "janmahasatian_2005": "Janmahasatian S, Duffull SB, Ash S, et al. Quantification of lean bodyweight. Clin Pharmacokinet. 2005;44(10):1051-1065. PMID 16176118.",
     "devine_1974": "Devine BJ. Gentamicin therapy. Drug Intell Clin Pharm. 1974;8:650-655. Formula as used by the Kairos ideal-body-weight card."
   }
