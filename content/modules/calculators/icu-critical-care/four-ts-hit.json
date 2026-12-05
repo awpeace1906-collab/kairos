@@ -7,19 +7,19 @@
   "aliases": ["4T score", "heparin-induced thrombocytopenia probability", "HIT pretest"],
   "tags": ["HIT", "heparin", "thrombocytopenia", "anticoagulation", "ICU"],
   "contentType": "calculator",
-  "content_version": 1,
-  "last_reviewed": "2026-09-01",
-  "next_review_due": "2026-12-01",
+  "content_version": 2,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
-  "sources": ["Lo GK et al. J Thromb Haemost 2006", "ASH 2018 HIT guideline"],
-  "changelog": [{ "version": 1, "date": "2026-09-01", "change": "Initial entry from Calculator_Logic_Build_Spec.md." }],
+  "sources": ["Lo GK et al. J Thromb Haemost 2006", "ASH 2018 HIT guideline", "Cuker A et al. American Society of Hematology 2018 guidelines for management of VTE: heparin-induced thrombocytopenia. Blood Adv 2018;2:3360-92 (PMID 30482768)"],
+  "changelog": [{ "version": 1, "date": "2026-09-01", "change": "Initial entry from Calculator_Logic_Build_Spec.md." }, { "version": 2, "date": "2026-12-05", "change": "Tier-1 re-review: 1-point thrombocytopenia option corrected to include '> 50% fall with surgery in prior 3 days' (updated 4Ts), matching the existing surgery exclusion on the 2-point option; timing/thrombosis/other-cause weights, 0–3/4–5/6–8 bands and ASH 2018 dispositions checked; no other change." }],
   "engine": "additive",
   "settings": ["ICU"],
   "purpose": "Pretest probability of heparin-induced thrombocytopenia — a low score effectively rules HIT out and avoids unnecessary non-heparin anticoagulation.",
   "items": [
     { "key": "thrombocytopenia", "label": "Thrombocytopenia (fall and nadir)", "options": [
       { "label": "Fall < 30% or nadir < 10", "points": 0 },
-      { "label": "Fall 30-50% or nadir 10-19", "points": 1 },
+      { "label": "Fall 30-50% or nadir 10-19, or fall > 50% with surgery in prior 3 days", "points": 1 },
       { "label": "Fall > 50% AND nadir ≥ 20, no surgery in prior 3 days", "points": 2 }
     ] },
     { "key": "timing", "label": "Timing of the platelet fall", "options": [

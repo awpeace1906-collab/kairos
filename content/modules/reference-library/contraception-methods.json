@@ -26,7 +26,7 @@
     "outpatient"
   ],
   "keywords": [
-    "Nexplanon implant 3 years",
+    "Nexplanon implant 5 years",
     "LNG-IUD 5-8 years",
     "copper IUD 10-12 years most effective EC",
     "depo-provera BMD",
@@ -36,15 +36,22 @@
     "ulipristal 72-120h"
   ],
   "contentType": "reference",
-  "content_version": 2,
-  "last_reviewed": "2026-09-03",
-  "next_review_due": "2026-12-03",
+  "content_version": 3,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
     "Critical Vector — OB Pocket Guide: Contraception (CDC MEC 2024)",
-    "US Medical Eligibility Criteria for Contraceptive Use, CDC 2024"
+    "US Medical Eligibility Criteria for Contraceptive Use, CDC 2024",
+    "Nexplanon (etonogestrel implant 68 mg) FDA labeling, sNDA approval extending use to 5 years, Jan 2026",
+    "US Selected Practice Recommendations for Contraceptive Use, CDC 2024"
   ],
   "changelog": [
+    {
+      "version": 3,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: Nexplanon duration corrected 3 → up to 5 years per the Jan 2026 FDA label extension (with REMS); other method efficacies, DMPA interval, CDC MEC categories, EC doses/windows and quick-start backup intervals checked against CDC MEC/SPR 2024; no other content change."
+    },
     {
       "version": 2,
       "date": "2026-09-07",
@@ -78,7 +85,7 @@
           "Implant (Nexplanon)",
           "< 1%",
           "< 1%",
-          "3 years; subdermal progestin rod; amenorrhoea common; MEC 1 for most conditions"
+          "Up to 5 years (FDA label extended from 3 years, Jan 2026; REMS-certified inserters); subdermal progestin rod; amenorrhoea common; MEC 1 for most conditions"
         ],
         [
           "LNG-IUD (Mirena / Liletta)",

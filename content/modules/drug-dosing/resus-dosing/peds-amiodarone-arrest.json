@@ -24,18 +24,25 @@
     "PALS"
   ],
   "contentType": "drug-card",
-  "content_version": 4,
-  "last_reviewed": "2026-09-15",
-  "next_review_due": "2026-12-01",
+  "content_version": 5,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
     "AHA PALS cardiac arrest algorithm (2020/2025)",
-    "ACLSMedicalTraining PALS drug reference"
+    "ACLSMedicalTraining PALS drug reference",
+    "AHA/AAP 2025 Pediatric Cardiac Arrest Algorithm (and its accessible text description, 2025)",
+    "Resuscitation Council UK / ERC Paediatric Advanced Life Support Guidelines 2025"
   ],
   "flags": [
     "verify-against-mdcalc"
   ],
   "changelog": [
+    {
+      "version": 5,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: repeat-dose cap corrected — the 2nd and 3rd amiodarone doses are now capped at 150 mg (first dose 5 mg/kg max 300 mg unchanged) per the AHA/AAP 2025 Pediatric Cardiac Arrest Algorithm."
+    },
     {
       "version": 4,
       "date": "2026-09-15",
@@ -70,10 +77,21 @@
         "unit": "mg",
         "maxDose": 300,
         "maxDoseUnit": "mg",
-        "repeat": "May repeat 5 mg/kg up to 2 more times (3 doses total) for refractory VF/pVT"
+        "repeat": "May repeat 5 mg/kg up to 2 more times (3 doses total) for refractory VF/pVT — repeat doses max 150 mg (see next row)"
       },
       "notes": "Rapid bolus in arrest (unlike the slow infusion used for a perfusing rhythm). Lidocaine 1 mg/kg IV/IO is the accepted alternative."
+    },
+    {
+      "indication": "Repeat doses (2nd and 3rd) for refractory VF / pulseless VT",
+      "route": "IV / IO bolus",
+      "rule": {
+        "perKg": 5,
+        "unit": "mg",
+        "maxDose": 150,
+        "maxDoseUnit": "mg"
+      },
+      "notes": "AHA/AAP 2025 Pediatric Cardiac Arrest Algorithm: may repeat up to 3 doses total, max 150 mg for subsequent doses."
     }
   ],
-  "buildNote": "Standard PALS: 5 mg/kg, max single dose 300 mg, may repeat twice. If the maintainer has the actual 2025 PALS PDF and it specifies a different subsequent-dose cap, add it back as a second `doses` row (that's how a per-attempt difference is encoded — the engine has no attempt counter)."
+  "buildNote": "AHA/AAP 2025 PALS: 5 mg/kg, first dose max 300 mg, may repeat up to 3 doses total with subsequent doses max 150 mg — encoded as a second `doses` row (the engine has no attempt counter)."
 }

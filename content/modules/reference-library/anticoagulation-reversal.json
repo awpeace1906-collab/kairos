@@ -40,14 +40,16 @@
     "DDAVP"
   ],
   "contentType": "reference",
-  "content_version": 7,
-  "last_reviewed": "2026-09-02",
-  "next_review_due": "2026-12-02",
+  "content_version": 8,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
     "Critical Vector — Bleeding, Reversal & Antiplatelet Decisions (v3, verified against FDA / NEJM / Lancet / JAMA / JACC)",
     "PMC13110298; Bekka et al. Br J Clin Pharmacol 2025",
-    "Reference_Library_Content_Spec.md"
+    "Reference_Library_Content_Spec.md",
+    "FDA Safety Communication: Update on Safety of Andexxa (andexanet alfa), Dec 2025",
+    "AABB News: AstraZeneca Withdraws Factor Xa Reversal Agent From U.S. Market, 23 Dec 2025"
   ],
   "changelog": [
     {
@@ -84,16 +86,21 @@
       "version": 7,
       "date": "2026-09-25",
       "change": "Reformatted for reading on a phone: long paragraphs broken into short paragraphs and lists. Wording and clinical content unchanged."
+    },
+    {
+      "version": 8,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: US andexanet alfa withdrawal date corrected 2026-12-22 -> 2025-12-22 (and 'late 2026' -> 'late 2025') per the FDA safety communication and the AstraZeneca withdrawal notice; pitfall parenthetical reworded so the thromboembolic signal is attributed to andexanet, not 4F-PCC; reversal doses checked against the Kcentra, Praxbind and protamine labels."
     }
   ],
-  "summary": "Reversal once bleeding starts. Andexanet alfa (Andexxa) is no longer available in the US as of 2026-12-22 — 4F-PCC / aPCC is the only US reversal path for apixaban, rivaroxaban, and edoxaban.",
-  "whyThisMatters": "A bleeding anticoagulated patient is a race between the hematoma and the reversal agent, and the right agent depends entirely on which drug and how major the bleed is — get it wrong and you either under-treat a fatal bleed or cause needless thrombosis. The US landscape shifted in late 2026: andexanet alfa is off the market, so 4F-PCC / aPCC is now the only US reversal path for the factor-Xa DOACs.",
+  "summary": "Reversal once bleeding starts. Andexanet alfa (Andexxa) is no longer available in the US as of 2025-12-22 — 4F-PCC / aPCC is the only US reversal path for apixaban, rivaroxaban, and edoxaban.",
+  "whyThisMatters": "A bleeding anticoagulated patient is a race between the hematoma and the reversal agent, and the right agent depends entirely on which drug and how major the bleed is — get it wrong and you either under-treat a fatal bleed or cause needless thrombosis. The US landscape shifted in late 2025: andexanet alfa is off the market, so 4F-PCC / aPCC is now the only US reversal path for the factor-Xa DOACs.",
   "clinicalTakeaway": "First decide whether this is major bleeding (critical site, hemodynamic instability, or a ≥ 2 g/dL hemoglobin drop) — only then reverse. Warfarin: 4F-PCC plus IV vitamin K. Dabigatran: idarucizumab. Apixaban / rivaroxaban / edoxaban: 4F-PCC. Give tranexamic acid and correct calcium alongside, and let the TEG/ROTEM trace target the specific deficit.",
   "body": [
     {
       "type": "callout",
       "tone": "warning",
-      "text": "Andexanet alfa was voluntarily withdrawn from the US market on 2026-12-22 (postmarketing thromboembolic signal). It remains available outside the US (EU conditional approval; marketed as Ondexxya in the UK / Japan). A non-US build should branch on region."
+      "text": "Andexanet alfa was voluntarily withdrawn from the US market on 2025-12-22 (postmarketing thromboembolic signal). It remains available outside the US (EU conditional approval; marketed as Ondexxya in the UK / Japan). A non-US build should branch on region."
     },
     {
       "type": "heading",
@@ -260,7 +267,7 @@
     {
       "type": "callout",
       "tone": "danger",
-      "text": "Pitfalls: 4F-PCC carries a real prothrombotic signal — restart anticoagulation as soon as safely possible (this postmarketing signal is what pulled andexanet from the US market). Vitamin K > 10 mg can make re-warfarinization difficult for days. Protamine → hypotension / anaphylactoid reaction, infuse slowly. The old andexanet 'interferes with heparin monitoring' warning no longer applies in the US — remove it from order sets."
+      "text": "Pitfalls: 4F-PCC carries a real prothrombotic signal — restart anticoagulation as soon as safely possible (andexanet's own thromboembolic signal is what pulled it from the US market). Vitamin K > 10 mg can make re-warfarinization difficult for days. Protamine → hypotension / anaphylactoid reaction, infuse slowly. The old andexanet 'interferes with heparin monitoring' warning no longer applies in the US — remove it from order sets."
     },
     {
       "type": "heading",

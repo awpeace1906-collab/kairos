@@ -43,15 +43,21 @@
     "tube tip 3-5 cm above carina"
   ],
   "contentType": "reference",
-  "content_version": 2,
-  "last_reviewed": "2026-09-02",
-  "next_review_due": "2026-12-02",
+  "content_version": 3,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
     "Critical Vector — EM Pocket Guide: RSI 7 P's + Post-Intubation Management",
-    "ACEP airway guidance (2023); standard emergency airway management (Walls / Manual of Emergency Airway Management)"
+    "ACEP airway guidance (2023); standard emergency airway management (Walls / Manual of Emergency Airway Management)",
+    "Casey JD et al. Ketamine or Etomidate for Tracheal Intubation of Critically Ill Adults (RSI trial). N Engl J Med 2026;394:1608-1620 (PMID 41369227)"
   ],
   "changelog": [
+    {
+      "version": 3,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: preoxygenation, pretreatment, induction-agent and NMB doses, sugammadex rescue dose, LEMON, post-intubation ventilator and sedation settings checked against the Zemuron/Bridion/Diprivan labels and the RSI trial (NEJM 2026); no content change."
+    },
     {
       "version": 2,
       "date": "2026-09-07",

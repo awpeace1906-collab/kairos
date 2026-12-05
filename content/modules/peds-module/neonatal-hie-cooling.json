@@ -27,25 +27,28 @@
     "NICU"
   ],
   "contentType": "peds-tool",
-  "content_version": 1,
-  "last_reviewed": "2026-09-02",
-  "next_review_due": "2026-12-02",
+  "content_version": 2,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
     "Critical Vector — Neonatology Pocket Guide: HIE & Therapeutic Hypothermia",
     "Sarnat HB, Sarnat MS. Arch Neurol 1976;33:696-705",
-    "NICHD (Shankaran S et al. NEJM 2005), TOBY (Azzopardi DV et al. NEJM 2009), CoolCap (Gluckman PD et al. Lancet 2005)"
+    "NICHD (Shankaran S et al. NEJM 2005), TOBY (Azzopardi DV et al. NEJM 2009), CoolCap (Gluckman PD et al. Lancet 2005)",
+    "AHA/AAP 2025 Guidelines for Neonatal Resuscitation (Part 5), Circulation 2025",
+    "Faix RG et al. JAMA Pediatr 2025;179:396-406 (PMID 39992674)"
   ],
   "changelog": [
     {
       "version": 1,
       "date": "2026-09-02",
       "change": "Initial entry — Sarnat staging, therapeutic-hypothermia eligibility and method, the pooled trial outcome, and the multiorgan involvement to expect."
-    }
+    },
+    { "version": 2, "date": "2026-12-05", "change": "Tier-1 re-review: gestational-age eligibility for therapeutic hypothermia corrected from '>= 35-36 weeks' to '>= 36 weeks' per the AHA/AAP 2025 neonatal resuscitation guideline and the 2025 NICHD 33-35-week RCT (no benefit, possible harm); cooling 33.5-34.5 C started <6 h for 72 h unchanged." }
   ],
   "kind": "reference",
   "purpose": "In moderate-to-severe HIE, therapeutic hypothermia started within 6 hours of birth reduces death or major neurodevelopmental disability — it reduces, but does not eliminate, the risk. Recognize it early, stage it on the Sarnat exam, and start cooling on time.",
-  "ageRange": "Newborn ≥ 35–36 weeks gestation",
+  "ageRange": "Newborn ≥ 36 weeks gestation",
   "sourceOfTruth": [],
   "body": [
     {
@@ -100,7 +103,7 @@
     {
       "type": "list",
       "items": [
-        "≥ 35–36 weeks gestation (most protocols require ≥ 36 wk).",
+        "≥ 36 weeks gestation (AHA/AAP 2025; cooling at 33–35 wk did not reduce death or disability and may be harmful — Faix 2025 RCT).",
         "Evidence of perinatal hypoxia-ischemia: Apgar ≤ 5 at 10 min, OR ongoing resuscitation / PPV at 10 min, OR a cord or early neonatal pH / base deficit meeting the protocol's cutoff.",
         "Moderate or severe encephalopathy (Sarnat II or III) on an exam done in the first hours of life.",
         "Cooling INITIATED within 6 hours of birth."

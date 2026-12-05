@@ -42,15 +42,18 @@
     "mixed shock"
   ],
   "contentType": "reference",
-  "content_version": 3,
-  "last_reviewed": "2026-09-02",
-  "next_review_due": "2026-12-02",
+  "content_version": 4,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 3,
   "sources": [
     "Critical Vector — Shock Classification, Hemodynamics, and Bedside Diagnosis: A Clinical Field Guide",
     "Vincent JL, De Backer D. Circulatory shock. NEJM 2013;369:1726-1734",
     "Naidu SS et al. SCAI SHOCK Stage Classification Expert Consensus Update. J Soc Cardiovasc Angiogr Interv 2022;1:100008",
-    "Jentzer JC et al. SCAI staging validation (Mayo Clinic cardiac ICU cohort, n=10,004)"
+    "Jentzer JC et al. SCAI staging validation (Mayo Clinic cardiac ICU cohort, n=10,004)",
+    "Basmaji J et al. The diagnostic accuracy of point-of-care ultrasound in shock: a systematic review and meta-analysis. Can J Anaesth 2025;72:1118-1129 (PMID 40603759)",
+    "Qandil M et al. Pericardiocentesis, drainage and instilled tranexamic acid: 25-case series of penetrating cardiac tamponade. Injury 2026;57:113106 (PMID 41760498)",
+    "Jentzer JC et al. Cardiogenic Shock Classification to Predict Mortality in the Cardiac Intensive Care Unit. J Am Coll Cardiol 2019;74:2117-2128 (PMID 31548097)"
   ],
   "changelog": [
     {
@@ -67,6 +70,11 @@
       "version": 3,
       "date": "2026-09-25",
       "change": "Reformatted for reading on a phone: long paragraphs broken into short paragraphs and lists. Wording and clinical content unchanged."
+    },
+    {
+      "version": 4,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: SCAI Stage C/E lactate thresholds corrected to >= 2 and >= 8 mmol/L per the SCAI SHOCK 2022 update, and the POCUS accuracy table re-attributed to its actual source (Basmaji et al. 2025, 18 studies, n = 2,088); Mayo SCAI mortality figures, Sepsis-3 and the 2026 tamponade case series verified."
     }
   ],
   "summary": "Shock is tissue hypoperfusion, not hypotension. Identify the broken part fast — tank (hypovolemic), pump (cardiogenic), blocked flow (obstructive), or wide pipes (distributive) — then fix it specifically. The first three are low-CO / high-SVR states; distributive is the low-SVR state.",
@@ -180,7 +188,7 @@
         ],
         [
           "C — Classic",
-          "Hypoperfusion requiring pharmacologic or mechanical support. Lactate > 2. Cold extremities, altered mentation, rising creatinine.",
+          "Hypoperfusion requiring pharmacologic or mechanical support. Lactate ≥ 2. Cold extremities, altered mentation, rising creatinine.",
           "12.4%"
         ],
         [
@@ -190,7 +198,7 @@
         ],
         [
           "E — Extremis",
-          "Lactate > 8. Profound hypotension despite maximal support. Actual or impending collapse, arrest in progress.",
+          "Lactate ≥ 8. Profound hypotension despite maximal support. Actual or impending collapse, arrest in progress.",
           "67.0%"
         ]
       ]
@@ -328,7 +336,7 @@
     },
     {
       "type": "text",
-      "text": "POCUS diagnostic accuracy by shock type — systematic review / meta-analysis, n = 1,132, 12 studies."
+      "text": "POCUS diagnostic accuracy by shock type — systematic review / meta-analysis, n = 2,088, 18 studies (Basmaji et al. Can J Anaesth 2025)."
     },
     {
       "type": "heading",

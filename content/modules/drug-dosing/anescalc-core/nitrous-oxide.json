@@ -17,18 +17,25 @@
     "oxide"
   ],
   "contentType": "anesthesia-drug-card",
-  "content_version": 1,
-  "last_reviewed": "2026-09-01",
-  "next_review_due": "2026-12-01",
+  "content_version": 2,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
-    "AnesCalc v2 drug library (DrugCard.swift), imported 2026-09-01"
+    "AnesCalc v2 drug library (DrugCard.swift), imported 2026-09-01",
+    "Hornbein TF et al. Anesth Analg 1982;61:553-6 (PMID 7201254)",
+    "Mapleson WW. Br J Anaesth 1996;76:179-85 (PMID 8777094)"
   ],
   "changelog": [
     {
       "version": 1,
       "date": "2026-09-01",
       "change": "Imported from AnesCalc v2 DrugCard.swift via tools/import-anescalc.mjs."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: MAC (104% at age 40), blood/gas coefficient, adjunct/labor/sedation concentrations, contraindications and diffusion-hypoxia guidance checked against Hornbein 1982 and Mapleson 1996; no content change."
     }
   ],
   "brandName": "N₂O",

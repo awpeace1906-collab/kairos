@@ -16,18 +16,25 @@
     "meperidine"
   ],
   "contentType": "anesthesia-drug-card",
-  "content_version": 1,
-  "last_reviewed": "2026-09-01",
-  "next_review_due": "2026-12-01",
+  "content_version": 2,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
-    "AnesCalc v2 drug library (DrugCard.swift), imported 2026-09-01"
+    "AnesCalc v2 drug library (DrugCard.swift), imported 2026-09-01",
+    "Meperidine Hydrochloride Injection FDA prescribing information (drugs.com/pro)",
+    "Lin YC et al. Sci Rep 2017;7:15323 (PMID 29127294)"
   ],
   "changelog": [
     {
       "version": 1,
       "date": "2026-09-01",
       "change": "Imported from AnesCalc v2 DrugCard.swift via tools/import-anescalc.mjs."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: adult/pediatric pain and premedication doses, MAOI contraindication and normeperidine half-life checked against the meperidine injection label, and intrathecal adjuvant dose against a meta-analysis; no content change."
     }
   ],
   "brandName": "Demerol",

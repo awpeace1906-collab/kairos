@@ -26,9 +26,9 @@
     "ED"
   ],
   "contentType": "procedure",
-  "content_version": 3,
-  "last_reviewed": "2026-09-03",
-  "next_review_due": "2026-12-03",
+  "content_version": 4,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
     "StatPearls — Splinting; Salter-Harris Fractures",
@@ -50,6 +50,11 @@
       "version": 3,
       "date": "2026-09-25",
       "change": "Reformatted for reading on a phone: long paragraphs broken into short paragraphs and lists. Wording and clinical content unchanged."
+    },
+    {
+      "version": 4,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: open-fracture antibiotic timing/cefazolin dose, compartment ΔP < 30 mmHg, acceptable-alignment thresholds (distal radius, humeral shaft, metacarpal, proximal humerus), mallet/Jones/Lisfranc/patella/plateau cut-offs and pediatric patterns checked against standard orthopaedic references; no content change."
     }
   ],
   "purpose": "Region → pattern triage → splint type + position + the neurovascular check that matters, or a reduction / emergent-ortho branch. Includes the common named fractures and pediatric patterns.",

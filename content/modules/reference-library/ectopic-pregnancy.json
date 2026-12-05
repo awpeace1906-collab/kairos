@@ -25,8 +25,8 @@
   ],
   "keywords": [
     "no IUP on TVUS",
-    "discriminatory zone 1500-3000",
-    "beta-hCG rise 53% in 48h",
+    "discriminatory zone 1500-3500",
+    "beta-hCG minimum rise 33-49% in 48h",
     "methotrexate 50 mg/m2",
     "day 4 and 7 hCG",
     "15% fall",
@@ -35,15 +35,21 @@
     "ruptured ectopic OR"
   ],
   "contentType": "reference",
-  "content_version": 2,
+  "content_version": 3,
   "last_reviewed": "2026-09-03",
   "next_review_due": "2026-12-03",
   "review_tier": 1,
   "sources": [
     "Critical Vector — OB Pocket Guide: Ectopic Pregnancy (ACOG 2023)",
-    "ACOG Practice Bulletin 193, Tubal Ectopic Pregnancy"
+    "ACOG Practice Bulletin 193, Tubal Ectopic Pregnancy",
+    "ACOG Clinical Practice Update: Rh D Immune Globulin Administration After Abortion or Pregnancy Loss at Less Than 12 0/7 Weeks of Gestation, Obstet Gynecol 2024 (PMID 39255498)"
   ],
   "changelog": [
+    {
+      "version": 3,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: discriminatory zone corrected to 1500–3500 mIU/mL and the minimum 48-h β-hCG rise for a viable IUP corrected from ≥53% to the ACOG start-level-stratified values (49%/40%/33%) per ACOG Practice Bulletin 193; methotrexate regimen and monitoring checked; methotrexate eligibility list flagged. Not re-dated: open items flagged for maintainer review (docs/TIER1_VERIFICATION.md, Dec 2026 re-review)."
+    },
     {
       "version": 2,
       "date": "2026-09-07",
@@ -73,11 +79,11 @@
       "rows": [
         [
           "Discriminatory zone",
-          "β-hCG 1500–3000 mIU/mL — a normal IUP should be visible on TVUS at this level"
+          "β-hCG 1500–3500 mIU/mL — ACOG advises a conservatively high level (up to 3500) to avoid interrupting a viable IUP; above it a normal IUP should be visible on TVUS"
         ],
         [
           "Below the discriminatory zone",
-          "Serial β-hCG q48h. Normal IUP rises ≥ 53–66% in 48 h; ectopic plateaus or rises < 53%"
+          "Serial β-hCG q48h. Minimum 48-h rise for a viable IUP depends on the starting level (ACOG): ~49% if < 1500, ~40% if 1500–3000, ~33% if > 3000 mIU/mL; a slower rise or plateau suggests an abnormal pregnancy (ectopic or failing IUP)"
         ],
         [
           "β-hCG falling > 50% in 48 h",

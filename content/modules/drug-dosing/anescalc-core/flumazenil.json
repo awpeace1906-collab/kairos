@@ -16,31 +16,37 @@
     "flumazenil"
   ],
   "contentType": "anesthesia-drug-card",
-  "content_version": 1,
-  "last_reviewed": "2026-09-01",
-  "next_review_due": "2026-12-01",
+  "content_version": 2,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
-    "AnesCalc v2 drug library (DrugCard.swift), imported 2026-09-01"
+    "AnesCalc v2 drug library (DrugCard.swift), imported 2026-09-01",
+    "Flumazenil Injection FDA prescribing information (drugs.com/pro)"
   ],
   "changelog": [
     {
       "version": 1,
       "date": "2026-09-01",
       "change": "Imported from AnesCalc v2 DrugCard.swift via tools/import-anescalc.mjs."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: contraindications corrected to the flumazenil label (added life-threatening-condition BZD use and serious cyclic antidepressant overdose), adult max clarified as 1 mg per series (repeat q20 min, ≤3 mg/hr), pediatric 0.2 mg per-dose cap added, and mechanism wording corrected (does block non-BZD agonists at the BZD site)."
     }
   ],
   "brandName": "Romazicon",
   "tallManLetters": "fluMAZenil",
   "drugClass": "reversal",
   "drugClassLabel": "Reversal",
-  "mechanism": "Competitive benzodiazepine receptor antagonist at GABA-A BZD binding site → reverses BZD sedation, anxiolysis, and amnesia. Does NOT reverse non-BZD hypnotics.",
+  "mechanism": "Competitive benzodiazepine receptor antagonist at GABA-A BZD binding site → reverses BZD sedation, anxiolysis, and amnesia. Does NOT antagonize drugs that act on GABA-ergic neurons other than via the BZD receptor (ethanol, barbiturates, general anesthetics) or opioids; does block non-BZD agonists at the BZD receptor (e.g., zopiclone).",
   "onset": "1–2 min",
   "duration": "30–60 min (SHORTER than most BZDs — resedation very likely)",
-  "dosing": "Standard adult: 0.2 mg IV q1 min (MAX 1 mg total)\nPediatric: 0.01 mg/kg IV q1 min (MAX 0.05 mg/kg or 1 mg)\nResedation prevention infusion: 0.1–0.5 mg/hr",
+  "dosing": "Standard adult: 0.2 mg IV over 15 sec, then 0.2 mg q1 min PRN (MAX 1 mg per series; may repeat q20 min for resedation, no more than 3 mg in any 1 hr)\nPediatric (age ≥1 yr): 0.01 mg/kg (up to 0.2 mg) IV q1 min (MAX 0.05 mg/kg or 1 mg, whichever is lower)\nResedation prevention infusion: 0.1–0.5 mg/hr",
   "cautions": [
     "AEs: Acute BZD withdrawal in chronic users (tachycardia, hypertension, SEIZURES); resedation (common — duration shorter than most BZDs); anxiety, agitation",
-    "CI: Seizure disorders controlled by BZDs; patients on BZDs for seizure prophylaxis; hypersensitivity",
+    "CI: Hypersensitivity to flumazenil or BZDs; patients given a BZD for control of a potentially life-threatening condition (e.g., status epilepticus, ICP control); signs of serious cyclic (tricyclic) antidepressant overdose",
     "Precautions: Lowers seizure threshold; resedation common — monitor 60–120 min after administration; does NOT reverse propofol, ketamine, barbiturates, or alcohol"
   ],
   "pearls": [

@@ -33,15 +33,21 @@
     "tranexamic acid"
   ],
   "contentType": "reference",
-  "content_version": 2,
-  "last_reviewed": "2026-09-03",
-  "next_review_due": "2026-12-03",
+  "content_version": 3,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
     "Critical Vector — OB Pocket Guide: Abnormal Uterine Bleeding (FIGO 2023)",
-    "FIGO AUB System 1 & 2 (PALM-COEIN); ACOG guidance on acute AUB in non-pregnant reproductive-age women"
+    "FIGO AUB System 1 & 2 (PALM-COEIN); ACOG guidance on acute AUB in non-pregnant reproductive-age women",
+    "ACOG Committee Opinion No. 557: Management of acute abnormal uterine bleeding in nonpregnant reproductive-aged women. Obstet Gynecol 2013;121:891-6 (PMID 23635706)"
   ],
   "changelog": [
+    {
+      "version": 3,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: acute HMB regimens (combined OC TID x7 d, high-dose progestin, IV conjugated estrogen 25 mg q4-6h), TXA adjunct, endometrial-biopsy criteria and PALM-COEIN classification checked against ACOG Committee Opinion 557 and FIGO 2018; no content change."
+    },
     {
       "version": 2,
       "date": "2026-09-07",

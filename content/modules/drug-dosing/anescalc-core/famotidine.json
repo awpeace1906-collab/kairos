@@ -16,18 +16,24 @@
     "famotidine"
   ],
   "contentType": "anesthesia-drug-card",
-  "content_version": 1,
-  "last_reviewed": "2026-09-01",
-  "next_review_due": "2026-12-01",
+  "content_version": 2,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
-    "AnesCalc v2 drug library (DrugCard.swift), imported 2026-09-01"
+    "AnesCalc v2 drug library (DrugCard.swift), imported 2026-09-01",
+    "Famotidine Injection Prescribing Information (Pepcid Injection label, rxlist)"
   ],
   "changelog": [
     {
       "version": 1,
       "date": "2026-09-01",
       "change": "Imported from AnesCalc v2 DrugCard.swift via tools/import-anescalc.mjs."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: IV/PO doses, onset and duration checked against the famotidine injection label; corrected the renal CNS-toxicity mechanism (parent-drug accumulation — the only human metabolite, the S-oxide, is not an active metabolite)."
     }
   ],
   "brandName": "Pepcid",
@@ -39,7 +45,7 @@
   "duration": "10–12h (significantly longer than ranitidine — preferred H₂ antagonist after ranitidine market withdrawal)",
   "dosing": "Aspiration prophylaxis IV: 20 mg IV 30–60 min before induction\nAspiration prophylaxis PO: 20–40 mg PO night before + morning of surgery\nPediatric: 0.5 mg/kg IV (MAX 20 mg)\nGERD/PUD: 20–40 mg PO BID",
   "cautions": [
-    "AEs: Headache, dizziness, constipation/diarrhea; QTc prolongation (rare, dose-dependent); thrombocytopenia (rare); CNS effects in renal failure (delirium, hallucinations — accumulation of active metabolite)",
+    "AEs: Headache, dizziness, constipation/diarrhea; QTc prolongation (rare, dose-dependent); thrombocytopenia (rare); CNS effects in renal failure (delirium, hallucinations — accumulation of famotidine; dose-reduce per label)",
     "CI: Hypersensitivity to H₂ antagonists",
     "Precautions: Renal impairment — accumulates; does NOT reliably reduce residual gastric volume (only raises pH); less potent acid suppression than PPIs but faster IV onset; does not substitute for RSI technique in high-aspiration-risk patients"
   ],

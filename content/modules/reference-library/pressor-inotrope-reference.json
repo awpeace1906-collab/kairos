@@ -45,20 +45,29 @@
     "peripheral vasopressor"
   ],
   "contentType": "reference",
-  "content_version": 2,
-  "last_reviewed": "2026-09-02",
-  "next_review_due": "2026-12-02",
+  "content_version": 3,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 3,
   "sources": [
     "Critical Vector — Vasopressors & Inotropes (The Workshop, critical-care pharmacology)",
     "Surviving Sepsis Campaign 2021. Crit Care Med 2021;49(11):e1063-e1143",
-    "Zhang J et al. Adverse events with peripheral administration of vasopressors: systematic review & meta-analysis. JAMA Netw Open 2026 (31,212+ administrations, 48 studies)",
-    "De Backer D et al. Dopamine vs norepinephrine in shock. NEJM 2010;362(9):779-789"
+    "ZhangJian S-J et al. Incidence of adverse events in peripheral intravenous vasopressor use: systematic review & meta-analysis. JAMA Netw Open 2026;9(3):e260710 (33,060 catheters, 49 studies)",
+    "De Backer D et al. Dopamine vs norepinephrine in shock. NEJM 2010;362(9):779-789",
+    "Giapreza (angiotensin II) FDA prescribing information",
+    "Terlivaz (terlipressin) FDA prescribing information 2022",
+    "Vasostrict (vasopressin) FDA prescribing information",
+    "Isuprel (isoproterenol) FDA prescribing information"
   ],
   "flags": [
     "institution-specific"
   ],
   "changelog": [
+    {
+      "version": 3,
+      "date": "2026-12-05",
+      "change": "Tier-3 re-review: isoproterenol unit corrected mcg/kg/min → mcg/min; angiotensin II range corrected to 20–80 ng/kg/min; terlipressin dosing/route, vasopressin ceiling, SSC 2021 grading and peripheral-AE citation aligned with the Isuprel, Giapreza, Terlivaz and Vasostrict labels, SSC 2021 and ZhangJian 2026."
+    },
     {
       "version": 2,
       "date": "2026-09-07",
@@ -70,7 +79,7 @@
       "change": "Initial entry — converted from the CV Vasopressors & Inotropes workshop: the two infusion formulas, mixing cards, the tiered receptor/hemodynamic table, and the refractory-vasoplegia rescue sequence."
     }
   ],
-  "summary": "The exact prep, dose range, and rate math for the drugs reached for first in shock, plus the receptor-level map and the rescue tier for refractory vasoplegia. Norepinephrine is first-line for septic/distributive shock (SSC 2021, Grade 1B); start it peripherally rather than delaying for a central line.",
+  "summary": "The exact prep, dose range, and rate math for the drugs reached for first in shock, plus the receptor-level map and the rescue tier for refractory vasoplegia. Norepinephrine is first-line for septic/distributive shock (SSC 2021, strong recommendation); start it peripherally rather than delaying for a central line.",
   "whyThisMatters": "Under-dosing from concentration/rate confusion, and choosing an agent by habit rather than by the hemodynamic hole you are filling, are the two ways vasopressor therapy fails — and both are avoidable with the mixing math and the receptor map in front of you.",
   "clinicalTakeaway": "Norepinephrine is first-line for septic/distributive shock — start it peripherally rather than waiting for a central line. Pick the agent by the missing element: pure vasopressor for low SVR, inodilator for low CO with high filling pressures, inopressor for both. Get the two infusion formulas right, and reach for the vasoplegia rescue tier when refractory.",
   "body": [
@@ -185,7 +194,7 @@
           "Yes — caution in renal failure (renally cleared)"
         ],
         [
-          "Isoproterenol 2–10 mcg/kg/min",
+          "Isoproterenol 2–10 mcg/min",
           "β1, β2, β3",
           "↑↑↑ (high ectopy)",
           "↓",
@@ -225,7 +234,7 @@
       ],
       "rows": [
         [
-          "Vasopressin 0.01–0.04 U/min (max 0.06 sepsis)",
+          "Vasopressin 0.01–0.04 U/min (sepsis: limited label data > 0.07)",
           "V1/V2",
           "↓",
           "↑↑↑",
@@ -245,24 +254,24 @@
           "Yes, short-term; 2.9% AE (50/1756)"
         ],
         [
-          "Angiotensin II 20–200 ng/kg/min",
+          "Angiotensin II 20–80 ng/kg/min (label: ≤ 80 first 3 h, ≤ 40 maintenance)",
           "AT1",
           "⇔",
           "↑↑↑",
           "⇔/↑",
           "↑",
           "Catecholamine-resistant vasodilatory shock; NE-sparing; steroidogenic (FDA 2017)",
-          "CVC required; no PIV safety data"
+          "CVC recommended (label); no PIV safety data"
         ],
         [
-          "Terlipressin 0.5–2 mg q4–6h IV",
+          "Terlipressin 0.85 mg IV q6h, ↑ 1.7 mg q6h from day 4 if SCr fall < 30% (FDA HRS label); non-US regimens 0.5–2 mg q4–6h",
           "V1-selective",
           "↓",
           "↑↑↑",
           "↓",
           "↑",
           "Hepatorenal syndrome type 1 (FDA 2022); variceal bleeding; refractory septic shock",
-          "CVC required"
+          "Peripheral or central line (Terlivaz label)"
         ]
       ]
     },
@@ -291,7 +300,7 @@
           "↑↑↑",
           "⇔/↑",
           "⇔",
-          "Septic/distributive shock — first line (SSC 2021 Grade 1B); cardiogenic adjunct",
+          "Septic/distributive shock — first line (SSC 2021 strong recommendation); cardiogenic adjunct",
           "Yes — start PIV, transition CVC; 2.6% AE (612/23,118)"
         ],
         [
@@ -302,7 +311,7 @@
           "↑↑↑",
           "↑",
           "Anaphylaxis (IM, first line); cardiac arrest; refractory cardiogenic shock; post-ROSC",
-          "Yes — PIV safe; < 1% AE (7/643)"
+          "Yes — PIV; pooled minor AE 0.0% (95% CI 0–24.6%; 643 catheters)"
         ],
         [
           "Dopamine — low 1–4 mcg/kg/min",
@@ -435,13 +444,13 @@
           "Angiotensin II",
           "Pure vasopressor",
           "—",
-          "20–200 ng/kg/min"
+          "20–80 ng/kg/min (≤ 40 maintenance)"
         ],
         [
           "Terlipressin",
           "Pure vasopressor",
           "—",
-          "0.5–2 mg q4–6h IV"
+          "0.85–1.7 mg IV q6h (FDA HRS label)"
         ],
         [
           "Methylene blue",

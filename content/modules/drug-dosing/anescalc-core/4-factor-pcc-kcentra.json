@@ -18,12 +18,16 @@
     "kcentra"
   ],
   "contentType": "anesthesia-drug-card",
-  "content_version": 2,
-  "last_reviewed": "2026-10-07",
-  "next_review_due": "2026-12-01",
+  "content_version": 3,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
-    "AnesCalc v2 drug library (DrugCard.swift), imported 2026-09-01"
+    "AnesCalc v2 drug library (DrugCard.swift), imported 2026-09-01",
+    "Kcentra (Prothrombin Complex Concentrate, Human) US Prescribing Information, CSL Behring (drugs.com/pro/kcentra) 2023",
+    "FDA. Update on the Safety of Andexxa — FDA Safety Communication, December 18, 2025",
+    "Sarode R et al. Circulation 2013;128:1234-1243 (PMID 23935011)",
+    "Goldstein JN et al. Lancet 2015;385:2077-2087 (PMID 25728933)"
   ],
   "changelog": [
     {
@@ -31,24 +35,25 @@
       "date": "2026-09-01",
       "change": "Imported from AnesCalc v2 DrugCard.swift via tools/import-anescalc.mjs."
     },
-    {"version": 2, "date": "2026-10-07", "change": "3F-PCC wording corrected: low, non-therapeutic factor VII (FDA Profilnine label), not 'no FVII'."}
+    {"version": 2, "date": "2026-10-07", "change": "3F-PCC wording corrected: low, non-therapeutic factor VII (FDA Profilnine label), not 'no FVII'."},
+    { "version": 3, "date": "2026-12-05", "change": "Tier-1 re-review: INR-based doses, maxima, contraindications and vitamin K co-administration checked against the Kcentra label; infusion rate corrected (8–12 mL/min → 0.12 mL/kg/min, max 8.4 mL/min), FIX/FX half-lives aligned to label, pediatric use marked not studied, andexanet status updated to US withdrawal, infused volume corrected (~25 mL → ~70–200 mL) and RCT attribution corrected (ANNEXA-4 → Sarode 2013/Goldstein 2015)." }
   ],
   "brandName": "Kcentra / Beriplex / Octaplex",
   "drugClass": "anticoagulant",
   "drugClassLabel": "Anticoagulant / Hemostatic",
   "mechanism": "Prothrombin Complex Concentrate (4-Factor): pooled human plasma-derived concentrate of clotting factors II, VII, IX, and X (vitamin K-dependent factors), plus Proteins C and S. Directly replaces vitamin K-dependent factors depleted by warfarin or factor Xa inhibitors. Provides immediate coagulation factor restoration without large volume load. Activated 4F-PCC (FEIBA) contains activated Factor VII and is used specifically for inhibitor bypassing in hemophilia.",
   "onset": "5–15 min (INR reversal begins within minutes)",
-  "duration": "Factor half-lives vary: FIX ~24h, FX ~40h, FII ~60h, FVII ~4–6h (FVII is shortest — may need repeat dosing for warfarin)",
-  "dosing": "WARFARIN REVERSAL (urgent/emergent — e.g., life-threatening bleeding, urgent surgery):\nINR 2–3.9 → 25 units/kg (max 2,500 units)\nINR 4–6 → 35 units/kg (max 3,500 units)\nINR >6 → 50 units/kg (max 5,000 units)\nALWAYS give with Vitamin K 10 mg IV concurrently (PCC effect lasts only hours; VitK replenishes endogenous production). Target: INR <1.5 within 30 min.\n\nFACTOR Xa INHIBITOR REVERSAL (apixaban, rivaroxaban — off-label use):\n25–50 units/kg IV (literature supports; andexanet alfa is FDA-approved alternative)\nMost institutions use 25–50 units/kg for urgent reversal when andexanet alfa unavailable\n\nPEDIATRIC: Same weight-based dosing; unit doses vary by product\n\nADMINISTRATION: Max infusion rate 8–12 mL/min. Typically administered over 15–30 min. Do NOT mix with other IV medications.\n\n3-FACTOR PCC (factors II, IX, X with only non-therapeutic levels of FVII; e.g., Profilnine):\nLess preferred for warfarin reversal because its FVII content is too low — FVII deficiency is primary driver of warfarin-related INR elevation.",
+  "duration": "Factor half-lives vary: FIX ~42h, FX ~32h, FII ~60h, FVII ~4–5h (Kcentra label, mean terminal t½) (FVII is shortest — may need repeat dosing for warfarin)",
+  "dosing": "WARFARIN REVERSAL (urgent/emergent — e.g., life-threatening bleeding, urgent surgery):\nINR 2–3.9 → 25 units/kg (max 2,500 units)\nINR 4–6 → 35 units/kg (max 3,500 units)\nINR >6 → 50 units/kg (max 5,000 units)\nALWAYS give with Vitamin K 10 mg IV concurrently (PCC effect lasts only hours; VitK replenishes endogenous production). Target: INR <1.5 within 30 min.\n\nFACTOR Xa INHIBITOR REVERSAL (apixaban, rivaroxaban — off-label use):\n25–50 units/kg IV (literature supports; andexanet alfa was withdrawn from the US market Dec 2025)\nMost institutions use 25–50 units/kg for urgent reversal when andexanet alfa unavailable\n\nPEDIATRIC: Safety and efficacy not studied (Kcentra label); any weight-based use is off-label\n\nADMINISTRATION: Infuse at 0.12 mL/kg/min (~3 units/kg/min), max 8.4 mL/min (~210 units/min) per Kcentra label. Do NOT mix with other IV medications.\n\n3-FACTOR PCC (factors II, IX, X with only non-therapeutic levels of FVII; e.g., Profilnine):\nLess preferred for warfarin reversal because its FVII content is too low — FVII deficiency is primary driver of warfarin-related INR elevation.",
   "cautions": [
     "THROMBOEMBOLISM: Contains concentrated procoagulant factors — risk of DVT, PE, MI, stroke (particularly in patients with pre-existing thrombotic risk or DIC). Use lowest effective dose. Avoid in active thrombosis unless life-threatening bleeding.",
     "HEPARIN-INDUCED THROMBOCYTOPENIA: Some 4F-PCC formulations contain heparin as stabilizer — contraindicated in HIT. Check product insert (Kcentra does contain heparin).",
     "ALWAYS CO-ADMINISTER VITAMIN K for warfarin reversal: PCC factors are consumed within hours; without concurrent VitK (10 mg IV), INR will re-elevate as PCC factors are metabolized. VitK takes 6–24h to restore endogenous synthesis.",
     "DIC CONTRAINDICATION: Do not use in disseminated intravascular coagulation — adding concentrated factors to an already dysregulated coagulation cascade can worsen DIC and thrombotic complications.",
-    "Volume advantage vs. FFP: 4F-PCC delivers equivalent factor replacement in ~25 mL vs. 4–6 units FFP (~1,000 mL). Critical advantage in volume-sensitive patients (CHF, severe renal failure, pediatric)."
+    "Volume advantage vs. FFP: 4F-PCC delivers equivalent factor replacement in ~70–200 mL (25–50 units/kg at ~25 units/mL reconstituted) vs. 4–6 units FFP (~1,000 mL). Critical advantage in volume-sensitive patients (CHF, severe renal failure, pediatric)."
   ],
   "pearls": [
-    "WARFARIN REVERSAL — FOUR-Rs: Kcentra (4F-PCC) is now preferred over FFP for urgent warfarin reversal based on ANNEXA-4 and earlier PCC vs FFP RCTs. Faster INR correction (15–30 min vs. 12–24h for VitK alone; 2–6h for FFP), less volume, no blood type required, no viral transmission risk.",
+    "WARFARIN REVERSAL — FOUR-Rs: Kcentra (4F-PCC) is now preferred over FFP for urgent warfarin reversal based on the PCC vs FFP RCTs (Sarode 2013; Goldstein 2015). Faster INR correction (15–30 min vs. 12–24h for VitK alone; 2–6h for FFP), less volume, no blood type required, no viral transmission risk.",
     "FACTOR Xa INHIBITOR (rivaroxaban/apixaban) — OFF-LABEL but widely used: PCC 25–50 units/kg is the de facto standard when andexanet alfa is unavailable (cost, formulary) or for immediate reversal. Evidence comes from healthy volunteer studies and observational data — not as robust as andexanet alfa trial (ANNEXA-4).",
     "FEIBA (Factor Eight Inhibitor Bypassing Activity — activated PCC): Contains activated FVII; used specifically for bleeding in hemophilia A/B WITH inhibitors (antibodies neutralizing FVIII or FIX). NOT interchangeable with Kcentra. Different dosing and indications.",
     "MONITORING POST-ADMINISTRATION: Repeat INR 30 min and 6h post-infusion. If INR re-rises >1.5 after initial correction, consider repeat dosing or evaluation for continued VitK deficiency (especially if VitK not given).",

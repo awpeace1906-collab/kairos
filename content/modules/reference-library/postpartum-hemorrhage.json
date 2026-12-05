@@ -41,15 +41,20 @@
     "Bakri balloon"
   ],
   "contentType": "reference",
-  "content_version": 2,
-  "last_reviewed": "2026-09-02",
-  "next_review_due": "2026-12-02",
+  "content_version": 3,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
     "Critical Vector — OB Pocket Guide: Postpartum Hemorrhage (ACOG 2023)",
     "ACOG Practice Bulletin 183 / reaffirmed; WOMAN trial (TXA, Lancet 2017); FIGO PPH guidance"
   ],
   "changelog": [
+    {
+      "version": 3,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: definition, staged response, uterotonic doses and TXA timing checked against ACOG PB 183 and the WOMAN trial; no content change."
+    },
     {
       "version": 2,
       "date": "2026-09-07",

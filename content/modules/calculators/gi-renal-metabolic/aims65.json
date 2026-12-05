@@ -7,12 +7,12 @@
   "aliases": ["AIMS65", "upper GI bleed mortality"],
   "tags": ["GI bleed", "upper GI hemorrhage", "mortality", "risk stratification", "ED"],
   "contentType": "calculator",
-  "content_version": 1,
-  "last_reviewed": "2026-09-01",
-  "next_review_due": "2026-12-01",
+  "content_version": 2,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": ["Saltzman JR et al. Gastrointest Endosc 2011"],
-  "changelog": [{ "version": 1, "date": "2026-09-01", "change": "Initial entry from Calculator_Logic_Build_Spec.md." }],
+  "changelog": [{ "version": 1, "date": "2026-09-01", "change": "Initial entry from Calculator_Logic_Build_Spec.md." }, { "version": 2, "date": "2026-12-05", "change": "Tier-1 re-review: age criterion corrected from ≥ 65 to > 65 per Saltzman 2011; the other four criteria and the mortality bands were confirmed." }],
   "engine": "additive",
   "settings": ["ED"],
   "purpose": "Fast in-hospital mortality risk for acute upper GI bleeding — needs no endoscopy data. Complements Glasgow-Blatchford (which targets intervention/discharge, not mortality).",
@@ -21,7 +21,7 @@
     { "key": "inr", "label": "INR > 1.5", "options": [{ "label": "No", "points": 0 }, { "label": "Yes", "points": 1 }] },
     { "key": "mental", "label": "Altered mental status", "options": [{ "label": "No", "points": 0 }, { "label": "Yes", "points": 1 }] },
     { "key": "sbp", "label": "Systolic BP ≤ 90 mmHg", "options": [{ "label": "No", "points": 0 }, { "label": "Yes", "points": 1 }] },
-    { "key": "age", "label": "Age ≥ 65", "options": [{ "label": "No", "points": 0 }, { "label": "Yes", "points": 1 }] }
+    { "key": "age", "label": "Age > 65", "options": [{ "label": "No", "points": 0 }, { "label": "Yes", "points": 1 }] }
   ],
   "interpretation": [
     { "min": 0, "max": 1, "label": "Lower risk", "risk": "In-hospital mortality ~ 0.3-1%", "severity": "low" },

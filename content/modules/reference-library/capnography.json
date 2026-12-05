@@ -40,17 +40,24 @@
     "ILCOR"
   ],
   "contentType": "reference",
-  "content_version": 3,
-  "last_reviewed": "2026-09-02",
-  "next_review_due": "2026-12-02",
+  "content_version": 4,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 3,
   "sources": [
     "Critical Vector — Capnography pocket reference (v1, verified against Resuscitation, ILCOR, primary EM/critical-care literature, July 2026)",
     "ILCOR 2020 consensus on science — EtCO2 during CPR",
     "Resuscitation — pooled observational data on EtCO2 and ROSC",
-    "The Critical Vector — EtCO2 vs PaCO2 gradient (Reference Audit); West's Respiratory Physiology (dead space / V/Q)"
+    "The Critical Vector — EtCO2 vs PaCO2 gradient (Reference Audit); West's Respiratory Physiology (dead space / V/Q)",
+    "Soar J et al. Adult Advanced Life Support: 2020 International Consensus on CPR and ECC Science With Treatment Recommendations. Resuscitation 2020;156:A80-A119",
+    "AHA 2025 Guidelines for CPR and ECC — Part 9: Adult Advanced Life Support"
   ],
   "changelog": [
+    {
+      "version": 4,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: EtCO2 norms and gradient, arrest prognostic thresholds (ILCOR 2020 ALS CoSTR: weak recommendation, moderate-quality evidence) and ROSC detection checked against ILCOR 2020 and AHA 2025 Part 9; no content change."
+    },
     {
       "version": 3,
       "date": "2026-09-09",

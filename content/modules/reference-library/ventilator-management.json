@@ -29,9 +29,9 @@
     "ICU"
   ],
   "contentType": "reference",
-  "content_version": 6,
-  "last_reviewed": "2026-09-02",
-  "next_review_due": "2026-12-02",
+  "content_version": 7,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
     "ARDS Network. NEJM 2000;342:1301 (6 mL/kg, PEEP/FiO2 ladder)",
@@ -39,7 +39,8 @@
     "Boles J et al. Eur Respir J 2007;29:1033 (weaning classification)",
     "MacIntyre NR et al. ACCP/AARC/ACCM. Chest 2001",
     "IHI Ventilator Bundle; 2022 oral-care practice update",
-    "Critical Vector — Mechanical Ventilation (full guide, original content)"
+    "Critical Vector — Mechanical Ventilation (full guide, original content)",
+    "Hernandez G et al. Benefit with preventive noninvasive ventilation in subgroups of patients at high-risk for reintubation: a post hoc analysis. J Intensive Care 2022;10:43"
   ],
   "changelog": [
     {
@@ -71,6 +72,11 @@
       "version": 6,
       "date": "2026-09-25",
       "change": "Reformatted for reading on a phone: long paragraphs broken into short paragraphs and lists. Wording and clinical content unchanged."
+    },
+    {
+      "version": 7,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: PBW formulas, ARDSNet protocol and lower-PEEP/FiO2 ladder, driving pressure, weaning classification, SBT/RSBI, post-extubation HFNC/NIV data and TracMan checked against primary sources; no content change."
     }
   ],
   "summary": "Initial settings, pressure terms and waveform troubleshooting, the ARDSNet protocol + PEEP/FiO2 ladder, the distinct status-asthmaticus strategy, weaning, and VAP prevention.",

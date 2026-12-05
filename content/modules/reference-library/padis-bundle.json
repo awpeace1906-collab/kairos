@@ -38,15 +38,21 @@
     "avoid benzodiazepines"
   ],
   "contentType": "reference",
-  "content_version": 2,
-  "last_reviewed": "2026-09-02",
-  "next_review_due": "2026-12-02",
+  "content_version": 3,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 3,
   "sources": [
     "Critical Vector — ICU Pocket Guide: PADIS Bundle (SCCM/PADIS 2025)",
-    "SCCM PADIS guideline (2018) + 2025 update; ICU Liberation / ABCDEF bundle"
+    "SCCM PADIS guideline (2018) + 2025 update; ICU Liberation / ABCDEF bundle",
+    "Lewis K et al. Crit Care Med 2025;53:e711-e727 (PMID 39982143)"
   ],
   "changelog": [
+    {
+      "version": 3,
+      "date": "2026-12-05",
+      "change": "Tier-3 re-review: domains, targets, RASS and agent ranges checked against the SCCM 2025 PADIS focused update (dexmedetomidine over propofol, anxiety as a new domain); no content change."
+    },
     {
       "version": 2,
       "date": "2026-09-07",
