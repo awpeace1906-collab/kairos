@@ -37,7 +37,7 @@
     "ELSO"
   ],
   "contentType": "reference",
-  "content_version": 2,
+  "content_version": 3,
   "last_reviewed": "2026-09-02",
   "next_review_due": "2026-12-02",
   "review_tier": 1,
@@ -45,9 +45,15 @@
     "Critical Vector — ECMO & Advanced Circulatory Support (VA-ECMO physiology, cannulation, indications, evidence)",
     "Lorusso R et al. ELSO Interim Guidelines for VA-ECMO in Adult Cardiac Patients. ASAIO J 2021;67:827-844",
     "Schmidt M et al. SAVE score. Eur Heart J 2015;36:2246-2256",
-    "Ostadal P et al. ECMO-CS. Circulation 2023;147:454-464; Thiele H et al. ECLS-SHOCK. NEJM 2023;389:1286-1297; Combes A et al. EOLIA. NEJM 2018"
+    "Ostadal P et al. ECMO-CS. Circulation 2023;147:454-464; Thiele H et al. ECLS-SHOCK. NEJM 2023;389:1286-1297; Combes A et al. EOLIA. NEJM 2018",
+    "Cusanno A et al. Sci Rep 2022;12:13842 (PMID 35974037)"
   ],
   "changelog": [
+    {
+      "version": 3,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: SAVE risk-class bands corrected (class I > 5, class II 1 to 5) per Schmidt et al. 2015; ECMO-CS, ECLS-SHOCK and weaning-failure predictors checked against primary papers; survival-by-indication table flagged for source verification. Not re-dated: open items flagged for maintainer review (docs/TIER1_VERIFICATION.md, Dec 2026 re-review)."
+    },
     {
       "version": 2,
       "date": "2026-09-07",
@@ -168,12 +174,12 @@
       "rows": [
         [
           "I",
-          "≥ 5",
+          "> 5",
           "75%"
         ],
         [
           "II",
-          "1 to 4",
+          "1 to 5",
           "58%"
         ],
         [

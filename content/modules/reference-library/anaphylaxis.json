@@ -35,15 +35,16 @@
     "discharge with auto-injector"
   ],
   "contentType": "reference",
-  "content_version": 3,
-  "last_reviewed": "2026-09-15",
-  "next_review_due": "2026-12-03",
+  "content_version": 4,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
     "Critical Vector — EM Pocket Guide: Anaphylaxis (ACAAI 2024)",
     "Joint Task Force Anaphylaxis Practice Parameter 2023 update"
   ],
   "changelog": [
+    { "version": 4, "date": "2026-12-05", "change": "Tier-1 re-review: IM epinephrine dose and interval, diagnostic criteria, adjunct roles, refractory-shock measures and discharge auto-injector advice checked against the 2023 JTF anaphylaxis practice parameter; no content change." },
     {
       "version": 3,
       "date": "2026-09-15",

@@ -25,16 +25,18 @@
     "OR"
   ],
   "contentType": "procedure",
-  "content_version": 5,
-  "last_reviewed": "2026-10-07",
-  "next_review_due": "2026-12-02",
+  "content_version": 6,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
     "Frerk C, Mitchell VS, McNarry AF, et al. Difficult Airway Society 2015 guidelines for management of unanticipated difficult intubation in adults. Br J Anaesth. 2015;115(6):827-848. doi:10.1093/bja/aev371 (Plans A–D)", "Vortex approach (conceptual)",
     "Procedures_Content_Spec.md",
     "Critical Vector — Physiologically Difficult Airway (PREOXI, PREPARE II, RSI trial 2025)",
     "Schmid B, et al. (GSAIC COVALENT). Conventional vs Video-Assisted Laryngoscopy for Perioperative Endotracheal Intubation. JAMA Netw Open. 2026;9(8):e2625965",
-    "Alkalinised lidocaine ETT-cuff meta-analyses (PLOS ONE; evidence-based review, 2337 patients) — reduced post-extubation sore throat and cough"
+    "Alkalinised lidocaine ETT-cuff meta-analyses (PLOS ONE; evidence-based review, 2337 patients) — reduced post-extubation sore throat and cough",
+    "Ahmad I, El-Boghdadly K, Iliff H, et al. Difficult Airway Society 2025 guidelines for management of unanticipated difficult tracheal intubation in adults. Br J Anaesth 2026;136(1):283-307 (PMID 41203471)",
+    "Lam F, Lin YC, Tsai HC, et al. Effect of intracuff lidocaine on postoperative sore throat and the emergence phenomenon: a systematic review and meta-analysis. PLoS One 2015;10(8):e0136184 (PMID 26288276)"
   ],
   "changelog": [
     {
@@ -57,7 +59,8 @@
       "date": "2026-09-25",
       "change": "Reformatted for reading on a phone: long paragraphs broken into short paragraphs and lists. Wording and clinical content unchanged."
     },
-    {"version": 5, "date": "2026-10-07", "change": "Plan letters aligned with DAS 2015: repeated laryngoscopy is still Plan A (max 3 + 1 attempts), the supraglottic airway is Plan B, a final face-mask attempt is Plan C, and front-of-neck access is Plan D. Previously the flow called 'change one thing' Plan B and the SGA Plan C."}
+    {"version": 5, "date": "2026-10-07", "change": "Plan letters aligned with DAS 2015: repeated laryngoscopy is still Plan A (max 3 + 1 attempts), the supraglottic airway is Plan B, a final face-mask attempt is Plan C, and front-of-neck access is Plan D. Previously the flow called 'change one thing' Plan B and the SGA Plan C."},
+    { "version": 6, "date": "2026-12-05", "change": "Tier-1 re-review: Plan A–D structure, 3+1 laryngoscopy and 3 SGA attempt limits, VL-first and capnography confirmation checked against the DAS 2025 guideline (unchanged from DAS 2015); attribution updated from DAS 2015 to DAS 2015/2025; COVALENT first-pass figures and intracuff-lidocaine RR checked against the primary papers." }
   ],
   "purpose": "A workflow wrapper that orchestrates existing calculators and drug cards into a pre-intubation → Plan A/B/C/D → confirmation sequence. Not new clinical content.",
   "outputType": "workflow",
@@ -104,13 +107,13 @@
       "id": "s4",
       "type": "step",
       "prompt": "4. Plan A, continued — first attempt failed",
-      "body": "Change one thing: alternate blade or a video device, add a bougie, reposition, second operator. DAS 2015: no more than 3 attempts, plus 1 by a more experienced operator — each attempt worsens edema and desaturation."
+      "body": "Change one thing: alternate blade or a video device, add a bougie, reposition, second operator. DAS 2015 and DAS 2025: no more than 3 attempts, plus 1 by a more experienced operator — each attempt worsens edema and desaturation."
     },
     {
       "id": "s5",
       "type": "step",
       "prompt": "5. Plan B — failed intubation: supraglottic airway",
-      "body": "Insert a second-generation supraglottic airway as rescue oxygenation (DAS 2015 Plan B; up to 3 attempts). Reassess: wake the patient if feasible, or proceed to a definitive airway with the most experienced operator."
+      "body": "Insert a second-generation supraglottic airway as rescue oxygenation (DAS 2015/2025 Plan B; up to 3 attempts). Reassess: wake the patient if feasible, or proceed to a definitive airway with the most experienced operator."
     },
     {
       "id": "s6",

@@ -51,7 +51,7 @@
     "H2FPEF"
   ],
   "contentType": "reference",
-  "content_version": 3,
+  "content_version": 4,
   "last_reviewed": "2026-09-02",
   "next_review_due": "2026-12-02",
   "review_tier": 1,
@@ -60,7 +60,10 @@
     "EMPEROR-Preserved NEJM 2021; DELIVER NEJM 2022; FINEARTS-HF NEJM 2024; STEP-HFpEF NEJM 2023",
     "DanGer Shock (Møller JE et al. NEJM 2024;390:1382-1393) + 10-year follow-up (ESC 2025 / NEJM 2025)",
     "ATTR-ACT (Maurer MS et al. NEJM 2018); EXPLORER-HCM (Lancet 2020); VALOR-HCM (JACC 2023)",
-    "SCAI SHOCK Stage Classification Expert Consensus Update. J Soc Cardiovasc Angiogr Interv 2022;1:100008"
+    "SCAI SHOCK Stage Classification Expert Consensus Update. J Soc Cardiovasc Angiogr Interv 2022;1:100008",
+    "Reddy YNV et al. Circulation 2018;138:861-870 (PMID 29792299)",
+    "Pieske B et al. Eur Heart J 2019;40:3297-3317 (PMID 31504452)",
+    "Møller JE et al. Long-Term Outcomes of the DanGer Shock Trial. N Engl J Med 2025;393:1037-1038 (PMID 40888722)"
   ],
   "changelog": [
     {
@@ -77,6 +80,11 @@
       "version": 3,
       "date": "2026-09-25",
       "change": "Reformatted for reading on a phone: long paragraphs broken into short paragraphs and lists. Wording and clinical content unchanged."
+    },
+    {
+      "version": 4,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: HFpEF score thresholds corrected (H2FPEF ≥ 6/9, HFA-PEFF ≥ 5/6); trial results (EMPEROR-Preserved, DELIVER, FINEARTS-HF, STEP-HFpEF, ATTR-ACT, DanGer Shock incl. long-term) checked; SCAI-stage mortality and survivor-outcome figures flagged as unsourced. Not re-dated: open items flagged for maintainer review (docs/TIER1_VERIFICATION.md, Dec 2026 re-review)."
     }
   ],
   "summary": "One disease spectrum, three flashpoints: the cardiomyopathy phenotype underneath, the HFpEF syndrome that two unexpected drug classes finally cracked (SGLT2i, finerenone), and the cardiogenic shock event that still kills ~46% even with the device (Impella CP) proven to help.",
@@ -180,7 +188,7 @@
     {
       "type": "list",
       "items": [
-        "Diagnosis (2023 ACC / 2021 ESC): LVEF ≥ 50% + HF signs/symptoms + a structural/functional abnormality (LVH, LA dilation, elevated filling pressures). NT-proBNP ≥ 125 pg/mL (SR) or ≥ 365 (AF). If uncertain: H2FPEF or HFA-PEFF (score ≥ 5/9 = high probability).",
+        "Diagnosis (2023 ACC / 2021 ESC): LVEF ≥ 50% + HF signs/symptoms + a structural/functional abnormality (LVH, LA dilation, elevated filling pressures). NT-proBNP ≥ 125 pg/mL (SR) or ≥ 365 (AF). If uncertain: H2FPEF (≥ 6 of 9 = high probability) or HFA-PEFF (≥ 5 of 6 = HFpEF).",
         "Phenotypes drive treatment — treating HFpEF as one disease is how the trials missed. Cardiometabolic/obese (~80%): SGLT2i + GLP-1 RA. Elderly hypertensive: BP < 130. AF phenotype: rhythm/rate control + anticoagulation. Amyloid phenotype (~13%): screen if LV wall ≥ 12 mm with low voltage.",
         "SGLT2i is the universal first layer; finerenone, BP control, rhythm management, weight loss, and amyloid-specific therapy layer on top of the phenotype in front of you. Loop diuretics for congestion are indispensable but have no randomized mortality benefit — HFpEF patients are preload-dependent, over-diuresis causes low output and azotemia."
       ]

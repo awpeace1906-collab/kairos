@@ -34,15 +34,20 @@
     "72 hour reassessment"
   ],
   "contentType": "reference",
-  "content_version": 2,
-  "last_reviewed": "2026-09-03",
-  "next_review_due": "2026-12-03",
+  "content_version": 3,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
     "Critical Vector — OB Pocket Guide: PID & TOA (CDC 2021)",
     "CDC STI Treatment Guidelines 2021"
   ],
   "changelog": [
+    {
+      "version": 3,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: regimens aligned with CDC 2021 — added the ceftriaxone/doxycycline/metronidazole inpatient regimen, metronidazole (or clindamycin for TOA) in oral step-down, the gentamicin 2 mg/kg load and 3–5 mg/kg daily option, and corrected the 'all regimens include metronidazole' statement."
+    },
     {
       "version": 2,
       "date": "2026-09-07",
@@ -54,9 +59,9 @@
       "change": "Initial entry — minimum diagnostic criteria, hospitalization indications, inpatient/outpatient regimens, and TOA drainage indications."
     }
   ],
-  "summary": "Treat empirically at a low threshold: uterine OR adnexal OR cervical motion tenderness in a sexually active patient at risk is enough to start antibiotics — the cost of a missed PID is infertility and chronic pain. All regimens now include metronidazole for anaerobic coverage.",
+  "summary": "Treat empirically at a low threshold: uterine OR adnexal OR cervical motion tenderness in a sexually active patient at risk is enough to start antibiotics — the cost of a missed PID is infertility and chronic pain. CDC 2021 added metronidazole to the ceftriaxone-based regimens for anaerobic coverage (cefoxitin / cefotetan already cover anaerobes).",
   "whyThisMatters": "PID is treated at a deliberately low threshold because the cost of a missed case — infertility, ectopic risk, chronic pelvic pain — dwarfs the cost of empiric antibiotics in a patient who turns out not to have it.",
-  "clinicalTakeaway": "Start empiric antibiotics on minimal criteria: uterine, adnexal, or cervical motion tenderness in an at-risk sexually active patient. Include metronidazole in every regimen. Suspect a tubo-ovarian abscess if there is a mass or no response in 48–72 h — those need drainage.",
+  "clinicalTakeaway": "Start empiric antibiotics on minimal criteria: uterine, adnexal, or cervical motion tenderness in an at-risk sexually active patient. Cover anaerobes — metronidazole with every ceftriaxone-based regimen, and metronidazole or clindamycin with oral doxycycline for a TOA. Suspect a tubo-ovarian abscess if there is a mass or no response in 48–72 h — those need drainage.",
   "body": [
     {
       "type": "heading",
@@ -98,12 +103,12 @@
       "rows": [
         [
           "Inpatient (TOA / severe PID)",
-          "Cefoxitin 2 g IV q6h + doxycycline 100 mg IV/PO q12h",
-          "Until clinical improvement ≥ 24–48 h, then doxycycline 100 mg PO BID to complete 14 days total"
+          "Ceftriaxone 1 g IV q24h + doxycycline 100 mg PO/IV q12h + metronidazole 500 mg PO/IV q12h, OR cefoxitin 2 g IV q6h (or cefotetan 2 g IV q12h) + doxycycline 100 mg IV/PO q12h",
+          "Until clinical improvement ≥ 24–48 h, then doxycycline 100 mg PO BID + metronidazole 500 mg PO BID to complete 14 days total (TOA: metronidazole or clindamycin 450 mg PO QID with the doxycycline)"
         ],
         [
           "Inpatient (alternative)",
-          "Clindamycin 900 mg IV q8h + gentamicin 1.5 mg/kg IV q8h (or 5 mg/kg q24h)",
+          "Clindamycin 900 mg IV q8h + gentamicin 2 mg/kg IV/IM load, then 1.5 mg/kg q8h (or 3–5 mg/kg q24h)",
           "Then clindamycin 450 mg PO QID or doxycycline 100 mg PO BID to complete 14 days"
         ],
         [

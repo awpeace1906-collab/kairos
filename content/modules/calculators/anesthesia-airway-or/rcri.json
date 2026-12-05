@@ -7,12 +7,13 @@
   "aliases": ["Lee index", "RCRI", "perioperative cardiac risk"],
   "tags": ["perioperative", "cardiac risk", "noncardiac surgery", "preop", "OR"],
   "contentType": "calculator",
-  "content_version": 2,
-  "last_reviewed": "2026-09-01",
-  "next_review_due": "2026-12-01",
+  "content_version": 3,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": ["Lee TH et al. Circulation 1999;100:1043-9 (PMID 10477528)", "Duceppe E et al. CCS. Can J Cardiol 2017;33:17-32"],
   "changelog": [
+    { "version": 3, "date": "2026-12-05", "change": "Tier-1 re-review: six 1-point predictors (Cr >2.0 mg/dL, insulin-treated DM) and Lee 1999 validation-cohort rates 0.4/0.9/6.6/11% re-checked against PMID 10477528; no content change." },
     { "version": 2, "date": "2026-09-01", "change": "Tier 1 verification: replaced the unsourced Class III (~2.4%) / IV (~5.4%+) risk figures with the Lee 1999 validation-cohort rates (0.4 / 0.9 / 6.6 / 11%). Score logic and class boundaries were confirmed correct." },
     { "version": 1, "date": "2026-09-01", "change": "Initial entry from Calculator_Logic_Build_Spec.md." }
   ],

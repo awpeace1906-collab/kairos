@@ -25,15 +25,21 @@
     "peds"
   ],
   "contentType": "drug-card",
-  "content_version": 3,
-  "last_reviewed": "2026-09-15",
-  "next_review_due": "2026-12-01",
+  "content_version": 4,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
     "Drug_Dosing_Peds_Weight_Based_Spec.md",
-    "Green SM et al. Ann Emerg Med 2011;57:449-61"
+    "Green SM et al. Ann Emerg Med 2011;57:449-61",
+    "Ketalar (ketamine HCl) FDA prescribing information"
   ],
   "changelog": [
+    {
+      "version": 4,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: IV induction 1-2 mg/kg (within the Ketalar label 1-4.5 mg/kg) and the age <3 months caution (Green 2011) re-checked; no content change."
+    },
     {
       "version": 3,
       "date": "2026-09-15",

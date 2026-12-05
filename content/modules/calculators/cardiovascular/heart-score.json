@@ -7,16 +7,19 @@
   "aliases": ["HEART", "HEART pathway", "MACE risk"],
   "tags": ["chest pain", "ACS", "risk stratification", "ED", "troponin", "admit or discharge"],
   "contentType": "calculator",
-  "content_version": 2,
-  "last_reviewed": "2026-09-01",
-  "next_review_due": "2026-12-01",
+  "content_version": 3,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
     "Six AJ et al. Neth Heart J 2008 (original derivation)",
     "Mahler SA et al. Circ Cardiovasc Qual Outcomes 2015 (HEART Pathway RCT)",
-    "Fifth Universal Definition of MI (2026) — sex-specific troponin URL"
+    "Fifth Universal Definition of MI (2026) — sex-specific troponin URL",
+    "Backus BE et al. Int J Cardiol 2013;168:2153-8 (PMID 23465250)",
+    "Mills NL, Newby LK, Zaman S, et al. Fifth Universal Definition of Myocardial Infarction (2026). J Am Coll Cardiol 2026 (doi:10.1016/j.jacc.2026.07.025)"
   ],
   "changelog": [
+    { "version": 3, "date": "2026-12-05", "change": "Tier-1 re-review: component bins and the 0-3 / 4-6 / 7-10 MACE bands checked against the Backus 2013 prospective validation (1.7 / 16.6 / 50.1%); sex-specific troponin note confirmed against the Fifth UDMI (2026); no content change." },
     { "version": 2, "date": "2026-09-01", "change": "Added a note: per the Fifth Universal Definition of MI (2026), the troponin 'normal limit' is the SEX-SPECIFIC 99th-percentile URL. Scoring unchanged." },
     { "version": 1, "date": "2026-08-31", "change": "Initial entry transcribed from Calculator_Logic_Build_Spec.md" }
   ],

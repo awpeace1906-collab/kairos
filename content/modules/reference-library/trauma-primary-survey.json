@@ -39,13 +39,15 @@
     "seashore vs barcode sign"
   ],
   "contentType": "reference",
-  "content_version": 3,
+  "content_version": 4,
   "last_reviewed": "2026-09-02",
   "next_review_due": "2026-12-02",
   "review_tier": 1,
   "sources": [
     "Critical Vector — EM Pocket Guide: ATLS Primary Survey / Hemorrhagic Shock / Trauma Activation",
-    "ATLS 11th edition (2024); CRASH-2 (TXA); PROPPR (1:1:1 ratio); CDC/ACS-COT Field Triage Guidelines 2021"
+    "ATLS 11th edition (2024); CRASH-2 (TXA); PROPPR (1:1:1 ratio); CDC/ACS-COT Field Triage Guidelines 2021",
+    "Newgard CD et al. National guideline for the field triage of injured patients: Recommendations of the National Expert Panel on Field Triage, 2021. J Trauma Acute Care Surg 2022;93:e49-e60 (PMID 35475939)",
+    "ACS Committee on Trauma. ATLS 11th edition Compendium of Changes 2025"
   ],
   "changelog": [
     {
@@ -62,6 +64,11 @@
       "version": 3,
       "date": "2026-09-25",
       "change": "Reformatted for reading on a phone: long paragraphs broken into short paragraphs and lists. Wording and clinical content unchanged."
+    },
+    {
+      "version": 4,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: field-triage mental-status criterion corrected (GCS <= 13 -> unable to follow commands, motor GCS < 6) and the SpO2 < 90% criterion added per the 2021 National Field Triage Guideline; hemorrhagic-shock class table and TBI BP target flagged against ATLS 11 (2025). Not re-dated: open items flagged for maintainer review (docs/TIER1_VERIFICATION.md, Dec 2026 re-review)."
     }
   ],
   "summary": "ABCDE, addressing each life-threat as it's found. Control external hemorrhage first (direct pressure → tourniquet → wound packing). Permissive hypotension (SBP 80–90) until surgical control — EXCEPT in TBI, where you protect cerebral perfusion (MAP ≥ 80). Give blood in a 1:1:1 ratio and TXA within 3 hours.",
@@ -205,7 +212,7 @@
     },
     {
       "type": "text",
-      "text": "Trauma team activation (CDC/ACS-COT field triage): highest-tier / trauma-center transport for GCS ≤ 13, SBP < 90 (or < 110 if ≥ 65), RR < 10 or > 29, shock index > 1.0, any penetrating injury to head/neck/torso/proximal extremity, flail chest, ≥ 2 proximal long-bone fractures, crushed/degloved/mangled or amputated-proximal-to-wrist/ankle extremity, pelvic fracture, open/depressed skull fracture, or paralysis."
+      "text": "Trauma team activation (CDC/ACS-COT field triage): highest-tier / trauma-center transport for inability to follow commands (motor GCS < 6), SpO2 < 90% on room air, SBP < 90 (or < 110 if ≥ 65), RR < 10 or > 29, shock index > 1.0, any penetrating injury to head/neck/torso/proximal extremity, flail chest, ≥ 2 proximal long-bone fractures, crushed/degloved/mangled or amputated-proximal-to-wrist/ankle extremity, pelvic fracture, open/depressed skull fracture, or paralysis."
     }
   ],
   "related": [

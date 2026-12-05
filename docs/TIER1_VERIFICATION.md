@@ -648,3 +648,13 @@ legend at the top of this file.
   "high-risk" items force the correct band).
 
 Pipeline after fixes: pending (validate/build/test/sync).
+
+---
+
+# December 2026 re-review (2026-12-05)
+
+All 162 tripwire modules due on or before 2026-12-04 were re-reviewed against
+primary sources. 62 passed, 25 were corrected, 75 are flagged for the
+maintainer and keep their old review date. Full results, every correction and
+every flag: `docs/reviews/2026-12/README.md` (per-module evidence in the batch
+logs beside it).

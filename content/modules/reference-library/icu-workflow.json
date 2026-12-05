@@ -38,17 +38,24 @@
     "read-back"
   ],
   "contentType": "reference",
-  "content_version": 2,
-  "last_reviewed": "2026-09-02",
-  "next_review_due": "2026-12-02",
+  "content_version": 3,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 3,
   "sources": [
     "Critical Vector — ICU Workflow: Admission · Pre-Rounding · Signout",
     "REVISE Trial (pantoprazole stress-ulcer prophylaxis, n=4,821)",
     "NICE-SUGAR (glucose control, n=6,104)",
-    "I-PASS Study Group (handoff bundle — 23% error reduction); ABCDEF bundle cohort (n=15,226)"
+    "I-PASS Study Group (handoff bundle — 23% error reduction); ABCDEF bundle cohort (n=15,226)",
+    "Kakkos S et al. Cochrane Database Syst Rev 2022;1:CD005258 (PMID 35089599)",
+    "Cook D et al. (REVISE) N Engl J Med 2024;391:9-20 (PMID 38875111)"
   ],
   "changelog": [
+    {
+      "version": 3,
+      "date": "2026-12-05",
+      "change": "Tier-3 re-review: combined IPC + pharmacologic prophylaxis PE odds ratio corrected 0.39 → 0.46 per the current Cochrane review (Kakkos 2022); REVISE, NICE-SUGAR, PREVENT, ABCDEF and I-PASS figures verified."
+    },
     {
       "version": 2,
       "date": "2026-09-07",
@@ -137,7 +144,7 @@
     {
       "type": "callout",
       "tone": "info",
-      "text": "VTE prophylaxis nuance: in surgical / trauma cohorts, combined IPC + pharmacologic prophylaxis reduces symptomatic PE (OR 0.39) vs pharmacologic alone — but in the medical ICU, adding IPC to heparin showed NO reduction in proximal DVT (3.9% vs 4.2%). Use IPC as the sole method only when pharmacologic prophylaxis is contraindicated."
+      "text": "VTE prophylaxis nuance: in surgical / trauma cohorts, combined IPC + pharmacologic prophylaxis reduces symptomatic PE (OR 0.46) vs pharmacologic alone — but in the medical ICU, adding IPC to heparin showed NO reduction in proximal DVT (3.9% vs 4.2%). Use IPC as the sole method only when pharmacologic prophylaxis is contraindicated."
     },
     {
       "type": "heading",

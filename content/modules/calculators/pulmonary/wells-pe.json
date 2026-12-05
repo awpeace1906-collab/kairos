@@ -7,16 +7,17 @@
   "aliases": ["Wells PE", "Wells score pulmonary embolism", "PE pretest probability"],
   "tags": ["pulmonary embolism", "shortness of breath", "pleuritic chest pain", "d-dimer", "ED"],
   "contentType": "calculator",
-  "content_version": 1,
-  "last_reviewed": "2026-08-31",
-  "next_review_due": "2026-11-30",
+  "content_version": 2,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
     "Wells PS et al. Thromb Haemost 2000",
     "Wells PS et al. Ann Intern Med 2001 (dichotomized)"
   ],
   "changelog": [
-    { "version": 1, "date": "2026-08-31", "change": "Initial entry transcribed from Calculator_Logic_Build_Spec.md" }
+    { "version": 1, "date": "2026-08-31", "change": "Initial entry transcribed from Calculator_Logic_Build_Spec.md" },
+    { "version": 2, "date": "2026-12-05", "change": "Tier-1 re-review: item weights (max 12.5), 3-tier <2/2–6/>6 and 2-tier ≤4/>4 cutoffs and risk figures checked against Wells 2000 and Wells 2001; no content change." }
   ],
   "engine": "additive",
   "settings": ["ED"],

@@ -43,19 +43,26 @@
     "bioterrorism"
   ],
   "contentType": "reference",
-  "content_version": 2,
+  "content_version": 3,
   "last_reviewed": "2026-09-02",
   "next_review_due": "2026-12-02",
   "review_tier": 3,
   "sources": [
     "Critical Vector — Empiric Therapy Guide Part II: ED/ICU & Critical Infections (IDSA-pattern reasoning)",
     "IDSA/ATS HAP/VAP guideline framework",
-    "IDSA practice guidelines: intra-abdominal infection, bacterial meningitis, infective endocarditis, febrile neutropenia, candidiasis, aspergillosis"
+    "IDSA practice guidelines: intra-abdominal infection, bacterial meningitis, infective endocarditis, febrile neutropenia, candidiasis, aspergillosis",
+    "Cresemba (isavuconazonium sulfate) FDA prescribing information — indication: invasive mucormycosis",
+    "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026, Crit Care Med 2026"
   ],
   "flags": [
     "institution-specific"
   ],
   "changelog": [
+    {
+      "version": 3,
+      "date": "2026-12-05",
+      "change": "Tier-3 re-review: cross-cutting Mucorales line corrected (isavuconazole/posaconazole are active; fluconazole/voriconazole are not) per the Cresemba label; syndrome coverage classes checked against IDSA guidance; aspiration, meningitis-imaging and COVID-steroid wording flagged. Not re-dated: open items flagged for maintainer review (docs/TIER1_VERIFICATION.md, Dec 2026 re-review)."
+    },
     {
       "version": 2,
       "date": "2026-09-07",
@@ -336,7 +343,7 @@
         "Broaden deliberately, de-escalate on purpose — plan the narrowing from the first order, and reassess at 48–72 h against culture data.",
         "Source control (drainage, debridement, line removal, decompression of an obstructed tract) is co-equal with — often more important than — the antibiotic.",
         "Clindamycin or linezolid is added to a beta-lactam in necrotizing fasciitis and toxic shock specifically to shut down exotoxin synthesis, not for extra killing.",
-        "Azoles have no activity against Mucorales — if the CT and the host (DKA, neutropenia) fit mucormycosis, the drug is amphotericin, not voriconazole.",
+        "Fluconazole and voriconazole have no activity against Mucorales (isavuconazole and posaconazole do, as alternatives / step-down) — if the CT and the host (DKA, neutropenia) fit mucormycosis, first-line is amphotericin, not voriconazole.",
         "Steroids in PJP and in severe COVID go WITH or BEFORE the first antimicrobial dose; in bacterial meningitis, dexamethasone goes with or before the first antibiotic."
       ]
     }

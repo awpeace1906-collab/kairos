@@ -7,12 +7,13 @@
   "aliases": ["Wells DVT", "DVT pretest probability", "leg swelling risk"],
   "tags": ["deep vein thrombosis", "leg swelling", "d-dimer", "ED"],
   "contentType": "calculator",
-  "content_version": 2,
-  "last_reviewed": "2026-09-01",
-  "next_review_due": "2026-12-01",
+  "content_version": 3,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
-  "sources": ["Wells PS et al. Lancet 1997;350:1795-8", "Wells PS et al. NEJM 2003;349:1227-35"],
+  "sources": ["Wells PS et al. Lancet 1997;350:1795-8", "Wells PS et al. NEJM 2003;349:1227-35", "Wells PS et al. Does this patient have deep vein thrombosis? JAMA 2006;295:199-207 (PMID 16403932)"],
   "changelog": [
+    { "version": 3, "date": "2026-12-05", "change": "Tier-1 re-review: 9 +1 items and −2 alternative-diagnosis item, 3-tier and 2-tier cutoffs checked against Wells 1997/2003; ~5/17/53% prevalence confirmed against the Wells 2006 JAMA meta-analysis; no content change." },
     { "version": 2, "date": "2026-09-01", "change": "Tier 1 verification: item weights and 3-tier bands confirmed. Added the modified 2-tier reading (≤ 1 'DVT unlikely' → D-dimer; ≥ 2 'DVT likely' → ultrasound)." },
     { "version": 1, "date": "2026-08-31", "change": "Initial entry from Calculator_Logic_Build_Spec.md" }
   ],

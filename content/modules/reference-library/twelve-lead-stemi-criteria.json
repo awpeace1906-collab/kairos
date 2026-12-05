@@ -25,15 +25,21 @@
     "UDMI"
   ],
   "contentType": "reference",
-  "content_version": 3,
-  "last_reviewed": "2026-09-01",
-  "next_review_due": "2026-12-01",
+  "content_version": 4,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
     "Mills NL et al. Fifth Universal Definition of Myocardial Infarction (2026). Eur Heart J 2026;ehag101 / J Am Coll Cardiol 2026",
-    "Thygesen K et al. Fourth Universal Definition of MI. Circulation 2018"
+    "Thygesen K et al. Fourth Universal Definition of MI. Circulation 2018",
+    "Zaman S et al. The Fifth Universal Definition of Myocardial Infarction: Towards a Truly Global Definition. Glob Heart 2026;21:85 (PMID 43066360)"
   ],
   "changelog": [
+    {
+      "version": 4,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: Fifth UDMI framing (primary/secondary/procedure-related categories, sex-specific troponin URL, MINOCA as injury) confirmed against the published document, and ST-elevation thresholds checked against the Fourth UDMI; no content change."
+    },
     {
       "version": 3,
       "date": "2026-09-07",

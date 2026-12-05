@@ -30,7 +30,7 @@
     "ICU"
   ],
   "keywords": [
-    "SBP >= 160 treat within 15-60 min",
+    "SBP >= 160 treat within 30-60 min",
     "labetalol 20-40-80",
     "hydralazine 5-10 mg",
     "magnesium 6 g load 1-2 g/hr",
@@ -39,15 +39,21 @@
     "deliver >= 34 weeks HELLP"
   ],
   "contentType": "reference",
-  "content_version": 2,
-  "last_reviewed": "2026-09-02",
-  "next_review_due": "2026-12-02",
+  "content_version": 3,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
     "Critical Vector — OB Pocket Guide: Preeclampsia / Eclampsia / HELLP (ACOG 2024)",
-    "ACOG Practice Bulletin on gestational hypertension and preeclampsia; AHA OBLS 2024; Tennessee HELLP criteria (Sibai)"
+    "ACOG Practice Bulletin on gestational hypertension and preeclampsia; Obstetric Life Support (OBLS) manual, Shields et al. 2024; Tennessee HELLP criteria (Sibai)",
+    "ACOG Committee Opinion No. 767. Obstet Gynecol 2019;133:e174-e180 (PMID 30575639)"
   ],
   "changelog": [
+    {
+      "version": 3,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: acute BP target corrected 140–155/90–105 → 140–150/90–100 and treatment window 15–60 → 30–60 min per ACOG CO 767; OBLS source attribution corrected; antihypertensive and magnesium dosing verified."
+    },
     {
       "version": 2,
       "date": "2026-09-07",
@@ -59,9 +65,9 @@
       "change": "Initial entry — diagnostic criteria + severe features, the severe-hypertension treatment table, the full magnesium protocol (loading / maintenance / monitoring / antidote), and HELLP with delivery timing."
     }
   ],
-  "summary": "Severe-range BP (SBP ≥ 160 or DBP ≥ 110, sustained) must be treated within 15–60 minutes to prevent hemorrhagic stroke — target 140–155 / 90–105. Magnesium sulfate is for seizure prophylaxis and treatment, NOT for blood pressure. Definitive treatment is delivery.",
+  "summary": "Severe-range BP (SBP ≥ 160 or DBP ≥ 110, sustained) must be treated as soon as possible within 30–60 minutes to prevent hemorrhagic stroke — target 140–150 / 90–100. Magnesium sulfate is for seizure prophylaxis and treatment, NOT for blood pressure. Definitive treatment is delivery.",
   "whyThisMatters": "Two separate emergencies get conflated: the severe-range blood pressure that causes maternal stroke within the hour if untreated, and the seizure risk that magnesium — not antihypertensives — prevents. Using one drug for the other job is a recognized error.",
-  "clinicalTakeaway": "Treat sustained SBP ≥ 160 or DBP ≥ 110 within 15–60 minutes (labetalol, hydralazine, or oral nifedipine) to a target of 140–155 / 90–105. Give magnesium sulfate for seizure prophylaxis and treatment — it is not a blood-pressure drug. Definitive treatment is delivery.",
+  "clinicalTakeaway": "Treat sustained SBP ≥ 160 or DBP ≥ 110 within 30–60 minutes (labetalol, hydralazine, or oral nifedipine) to a target of 140–150 / 90–100. Give magnesium sulfate for seizure prophylaxis and treatment — it is not a blood-pressure drug. Definitive treatment is delivery.",
   "body": [
     {
       "type": "heading",
@@ -94,7 +100,7 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "Severe hypertension — treat within 15–60 min"
+      "text": "Severe hypertension — treat within 30–60 min"
     },
     {
       "type": "table",
@@ -123,7 +129,7 @@
     },
     {
       "type": "text",
-      "text": "Target 140–155 / 90–105 mmHg — avoid over-correction (uteroplacental insufficiency, fetal distress)."
+      "text": "Target 140–150 / 90–100 mmHg — avoid over-correction (uteroplacental insufficiency, fetal distress)."
     },
     {
       "type": "heading",

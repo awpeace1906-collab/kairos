@@ -44,9 +44,9 @@
     "POCUS during pulse checks"
   ],
   "contentType": "reference",
-  "content_version": 2,
-  "last_reviewed": "2026-09-04",
-  "next_review_due": "2026-12-04",
+  "content_version": 3,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
     "AHA 2025 — Part 4: Systems of Care. Circulation 2025;152:S116-S148; Part 7: Adult BLS; Part 9: Adult ALS",
@@ -54,9 +54,15 @@
     "Critical Vector — Code Blue: Run the Room (verified vs AHA 2025 and the primary trials, July 2026)",
     "Vallentin MF et al. Calcium vs saline in cardiac arrest (COCA). JAMA 2021;326:2268-2276",
     "Granfeldt A et al. Sodium bicarbonate for in-hospital cardiac arrest (BIHCA). JAMA, June 11 2026",
-    "Perkins GD et al. Epinephrine in out-of-hospital cardiac arrest (PARAMEDIC2). NEJM 2018; Cheskes S et al. DOSE-VF. NEJM 2022; Kudenchuk PJ et al. ALPS. NEJM 2016"
+    "Perkins GD et al. Epinephrine in out-of-hospital cardiac arrest (PARAMEDIC2). NEJM 2018; Cheskes S et al. DOSE-VF. NEJM 2022; Kudenchuk PJ et al. ALPS. NEJM 2016",
+    "Granfeldt A et al. Sodium Bicarbonate for In-Hospital Cardiac Arrest: A Randomized Clinical Trial. JAMA 2026;336:647-654 (PMID 42273960)"
   ],
   "changelog": [
+    {
+      "version": 3,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: CPR quality targets, epinephrine timing and dose, calcium/bicarbonate (COCA, BIHCA), antiarrhythmic and refractory-VF recommendations checked against AHA 2025 Part 9 and the primary trials; no content change."
+    },
     {
       "version": 2,
       "date": "2026-09-07",

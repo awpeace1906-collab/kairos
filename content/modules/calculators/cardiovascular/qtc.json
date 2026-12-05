@@ -7,16 +7,18 @@
   "aliases": ["QTc", "Bazett", "Fridericia", "QT correction"],
   "tags": ["QTc", "arrhythmia", "ECG", "drug-induced QT prolongation", "ED", "ICU", "OR"],
   "contentType": "calculator",
-  "content_version": 3,
-  "last_reviewed": "2026-09-15",
-  "next_review_due": "2026-12-01",
+  "content_version": 4,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
     "Bazett HC. Heart 1920;7:353-70",
     "Fridericia LS. Acta Med Scand 1920;53:469-86",
-    "Rautaharju PM et al. AHA/ACCF/HRS. Circulation 2009;119:e241-50"
+    "Rautaharju PM et al. AHA/ACCF/HRS. Circulation 2009;119:e241-50",
+    "Drew BJ et al. Prevention of torsade de pointes in hospital settings: AHA/ACCF scientific statement. J Am Coll Cardiol 2010;55:934-47 (PMID 20185054)"
   ],
   "changelog": [
+    { "version": 4, "date": "2026-12-05", "change": "Tier-1 re-review: Bazett/Fridericia formulas and the 450/460 ms thresholds confirmed; the ≥500 ms 'markedly abnormal' threshold was misattributed to AHA/ACCF/HRS 2009 and is now credited to the AHA/ACCF 2010 torsades-prevention statement." },
     { "version": 3, "date": "2026-09-15", "change": "Content audit Batch 4 housekeeping: added missing tags[] field. No scoring content changed." },
     { "version": 2, "date": "2026-09-01", "change": "Tier 1 verification: formulas confirmed. Added a Fridericia interpretation band set; borderline band now starts at 450 ms (men) per AHA/ACCF/HRS 2009." },
     { "version": 1, "date": "2026-08-31", "change": "Initial entry transcribed from Calculator_Logic_Build_Spec.md" }
@@ -41,6 +43,6 @@
     { "forKey": "fridericia", "min": 450, "max": 499, "label": "Prolonged — review QT-prolonging meds and electrolytes", "severity": "moderate" },
     { "forKey": "fridericia", "min": 500, "max": 800, "label": "Markedly prolonged — high torsades risk", "severity": "high" }
   ],
-  "notes": "AHA/ACCF/HRS 2009: 'prolonged' ≥ 450 ms (men) / ≥ 460 ms (women); 'markedly abnormal' ≥ 500 ms. Fridericia is more accurate at extremes of heart rate — prefer it for HR < 60 or > 100. Bazett over-corrects at high HR and under-corrects at low HR.",
+  "notes": "AHA/ACCF/HRS 2009: 'prolonged' ≥ 450 ms (men) / ≥ 460 ms (women). QTc > 500 ms is 'highly abnormal' with a 2- to 3-fold higher torsades risk (AHA/ACCF 2010 torsades prevention statement). Fridericia is more accurate at extremes of heart rate — prefer it for HR < 60 or > 100. Bazett over-corrects at high HR and under-corrects at low HR.",
   "buildNote": "Formula engine. Fridericia uses a cube root — verify the app's expression evaluator supports cbrt()."
 }

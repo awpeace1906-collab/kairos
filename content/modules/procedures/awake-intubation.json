@@ -33,15 +33,19 @@
     "DAS"
   ],
   "contentType": "procedure",
-  "content_version": 2,
-  "last_reviewed": "2026-09-02",
-  "next_review_due": "2026-12-02",
+  "content_version": 3,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
     "Critical Vector — Awake Intubation in the ICU (verified vs primary literature)",
     "Russotto V et al. INTUBE study. JAMA 2021 (45.2% major peri-intubation adverse event)",
     "Difficult Airway Society — topical local anaesthetic ceiling 9 mg/kg lean body weight",
-    "Propensity-matched ICU awake vs VL vs DL study (adverse events 2.2% vs 22% vs 47%)"
+    "Propensity-matched ICU awake vs VL vs DL study (adverse events 2.2% vs 22% vs 47%)",
+    "Ahmad I, El-Boghdadly K, Bhagrath R, et al. Difficult Airway Society guidelines for awake tracheal intubation (ATI) in adults. Anaesthesia 2020;75(4):509-528 (PMID 31729018)",
+    "Weingart SD, Trueger NS, Wong N, et al. Delayed sequence intubation: a prospective observational study. Ann Emerg Med 2015;65(4):349-355 (PMID 25447559)",
+    "Tang ZH, Chen Q, Wang X, et al. Remifentanil and dexmedetomidine for awake fiberoptic intubation: systematic review and meta-analysis. Medicine (Baltimore) 2021;100(14):e25324 (PMID 33832107)",
+    "Russotto V, Myatra SN, Laffey JG, et al. Intubation practices and adverse peri-intubation events in critically ill patients from 29 countries (INTUBE). JAMA 2021;325(12):1164-1172 (PMID 33755076)"
   ],
   "changelog": [
     {
@@ -53,6 +57,11 @@
       "version": 2,
       "date": "2026-09-25",
       "change": "Reformatted for reading on a phone: long paragraphs broken into short paragraphs and lists. Wording and clinical content unchanged."
+    },
+    {
+      "version": 3,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: DSI ketamine dose corrected from ~0.3 mg/kg to 1 mg/kg IV then 0.5 mg/kg aliquots per Weingart 2015; 9 mg/kg LBW topical lidocaine ceiling, glycopyrrolate, sedation and two-point confirmation checked against the DAS 2020 ATI guideline; INTUBE 45.2% and dexmedetomidine-vs-remifentanil RR 2.47 confirmed."
     }
   ],
   "purpose": "Keep the sickest patients breathing through the intubation. Awake intubation preserves spontaneous ventilation, sympathetic tone, and airway reflexes — it buys time instead of racing a desaturation clock. The tube goes in BEFORE the patient goes to sleep.",
@@ -117,7 +126,7 @@
       "id": "dsi",
       "type": "step",
       "prompt": "Fallback — delayed sequence intubation (DSI)",
-      "body": "For the agitated / intolerant patient who can't cooperate with topicalization: a dissociative dose of ketamine (~0.3 mg/kg reported for the apnea-free window) to allow effective preoxygenation, then proceed. DSI is a preoxygenation strategy, not a separate induction technique."
+      "body": "For the agitated / intolerant patient who can't cooperate with topicalization: a dissociative dose of ketamine (1 mg/kg IV, then 0.5 mg/kg aliquots until dissociated — Weingart 2015) to allow effective preoxygenation, then proceed. DSI is a preoxygenation strategy, not a separate induction technique."
     }
   ],
   "checklist": [

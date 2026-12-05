@@ -17,18 +17,27 @@
     "lmwh"
   ],
   "contentType": "anesthesia-drug-card",
-  "content_version": 1,
-  "last_reviewed": "2026-09-01",
-  "next_review_due": "2026-12-01",
+  "content_version": 2,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
-    "AnesCalc v2 drug library (DrugCard.swift), imported 2026-09-01"
+    "AnesCalc v2 drug library (DrugCard.swift), imported 2026-09-01",
+    "Lovenox (enoxaparin sodium) Prescribing Information, Sanofi (drugs.com/pro/lovenox)",
+    "Arixtra (fondaparinux) Prescribing Information (drugs.com/pro/arixtra)",
+    "Horlocker TT et al. Reg Anesth Pain Med 2018;43:263-309 (PMID 29561531)",
+    "Andexxa (andexanet alfa) US Prescribing Information, AstraZeneca, rev. 5/2025 (DailyMed setid 2d9d90a6-63e6-46ef-96ff-dd6519ae7b6c)"
   ],
   "changelog": [
     {
       "version": 1,
       "date": "2026-09-01",
       "change": "Imported from AnesCalc v2 DrugCard.swift via tools/import-anescalc.mjs."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: prophylaxis, treatment, ACS/PCI and renal doses checked against the Lovenox label and neuraxial timing against ASRA 2018; corrected the false claim that andexanet is FDA-approved for LMWH, the protamine neutralization statement, post-catheter-removal dosing intervals (→ ≥4h) and fondaparinux half-life (longer, 17–21h, not shorter)."
     }
   ],
   "brandName": "Lovenox",
@@ -43,16 +52,16 @@
     "RENAL ACCUMULATION: Enoxaparin is renally cleared — dose-reduce significantly in CrCl <30 mL/min. Anti-Xa monitoring mandatory for renal impairment. Risk of severe bleeding with accumulation.",
     "HIT: Lower risk than UFH (~0.1–0.2%) but CROSS-REACTS with HIT antibodies — do NOT use enoxaparin in confirmed or suspected HIT. Switch to argatroban or fondaparinux.",
     "EPIDURAL/SPINAL HEMATOMA (neuraxial anesthesia): ASRA guidelines — wait 12h after prophylactic dose, 24h after therapeutic dose before neuraxial procedure. After neuraxial, wait 12h before resuming prophylactic dose, 24h before therapeutic. High risk — follow ASRA guidelines strictly.",
-    "REVERSAL INCOMPLETE: Protamine neutralizes ~60% of anti-IIa activity; anti-Xa activity only ~60% reversed. For life-threatening bleeding, consider andexanet alfa (FDA-approved for LMWH reversal).",
+    "REVERSAL INCOMPLETE: Protamine (1 mg per 1 mg enoxaparin given within 8h) neutralizes anti-IIa activity, but anti-Xa activity is never completely neutralized (max ~60%, Lovenox label). Andexanet alfa was never FDA-approved for LMWH reversal (label limited to apixaban/rivaroxaban) and was withdrawn from the US market Dec 2025.",
     "PREGNANCY: Enoxaparin does NOT cross placenta — preferred anticoagulant in pregnancy for VTE treatment and prevention. Monitor anti-Xa levels throughout pregnancy (volume of distribution changes).",
     "WEIGHT EXTREMES: <45 kg → accumulation; >100 kg → subtherapeutic with standard dosing. Monitor anti-Xa in these patients."
   ],
   "pearls": [
     "PERIOPERATIVE BRIDGING — key timing: Therapeutic enoxaparin → last dose 24h before surgery; resume 24–48h post-op (after hemostasis confirmed). Prophylactic → last dose 12h before; resume 12–24h post-op. Always individualize for bleeding vs. thrombotic risk.",
     "ANTI-XA MONITORING: Not routinely needed for standard weight patients. Indicated for: renal impairment (CrCl <30), extremes of weight (<45 kg or >100 kg), pregnancy. Peak anti-Xa drawn 4h after SQ dose. Therapeutic target: q12h dosing → 0.6–1.0 IU/mL; daily dosing → 1.0–2.0 IU/mL.",
-    "NEURAXIAL TIMING (ASRA 2018): Prophylactic enoxaparin: 12h hold before / 12h after catheter removal. Therapeutic: 24h hold before / 24h after removal. These are MINIMUM intervals — increase for renal impairment or epidural catheter in situ.",
+    "NEURAXIAL TIMING (ASRA 2018): Prophylactic enoxaparin: 12h hold before needle/catheter; first dose ≥12h after needle placement and ≥4h after catheter removal. Therapeutic: 24h hold before; resume ≥24h after needle placement (48h if high-bleeding-risk surgery), remove catheter ≥4h before the first dose. These are MINIMUM intervals — increase for renal impairment or epidural catheter in situ.",
     "PREGNANCY VTE TREATMENT: Preferred over UFH (no teratogenicity, more predictable dosing). Dose requirements typically increase during pregnancy due to ↑renal clearance and ↑volume of distribution — anti-Xa monitoring recommended each trimester.",
-    "FONDAPARINUX (Arixtra) is a pure anti-Xa agent with NO protamine reversal — for HIT patients requiring anticoagulation who cannot use argatroban. Shorter t½ than enoxaparin; renally cleared."
+    "FONDAPARINUX (Arixtra) is a pure anti-Xa agent with NO protamine reversal — for HIT patients requiring anticoagulation who cannot use argatroban. Longer t½ than enoxaparin (17–21h, Arixtra label); renally cleared."
   ],
-  "reversal": "Protamine 1 mg per 1 mg enoxaparin (60% reversal); andexanet alfa for life-threatening bleeding"
+  "reversal": "Protamine 1 mg per 1 mg enoxaparin if dosed within 8h (anti-Xa max ~60% neutralized); andexanet alfa not FDA-approved for LMWH"
 }

@@ -8,13 +8,14 @@
   "crossListIn": [{"section": "Calculators", "category": "Neuro / Stroke / Head Injury"}],
   "aliases": ["peds GCS", "pGCS", "children's coma scale"],
   "contentType": "peds-tool",
-  "content_version": 1,
-  "last_reviewed": "2026-08-31",
-  "next_review_due": "2026-11-30",
+  "content_version": 2,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
-  "sources": ["Holmes JF et al. Acad Emerg Med 2005 (pediatric GCS validation)"],
+  "sources": ["Holmes JF et al. Acad Emerg Med 2005 (pediatric GCS validation)", "Holmes JF et al. Acad Emerg Med 2005;12:814-9 (PMID 16141014)"],
   "changelog": [
-    { "version": 1, "date": "2026-08-31", "change": "Initial entry — age-adjusted verbal scale for preverbal children." }
+    { "version": 1, "date": "2026-08-31", "change": "Initial entry — age-adjusted verbal scale for preverbal children." },
+    { "version": 2, "date": "2026-12-05", "change": "Tier-1 re-review: infant-modified verbal (coos 5 to none 1) and motor (spontaneous 6 to none 1) scales, eye scale and the 13-15/9-12/3-8 bands checked against Holmes 2005; no content change." }
   ],
   "kind": "calculator",
   "purpose": "Age-adjusted GCS for preverbal/nonverbal children. Pediatric counterpart to the adult GCS entry in Calculators.",

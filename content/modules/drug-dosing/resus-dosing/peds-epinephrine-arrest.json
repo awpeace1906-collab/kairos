@@ -17,14 +17,21 @@
     "peds code dose"
   ],
   "contentType": "drug-card",
-  "content_version": 3,
-  "last_reviewed": "2026-09-15",
-  "next_review_due": "2026-11-30",
+  "content_version": 4,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
-    "AHA 2025 PALS algorithm"
+    "AHA 2025 PALS algorithm",
+    "AHA/AAP 2025 Pediatric Cardiac Arrest Algorithm",
+    "Resuscitation Council UK / ERC Paediatric Advanced Life Support Guidelines 2025"
   ],
   "changelog": [
+    {
+      "version": 4,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: IV/IO epinephrine 0.01 mg/kg (0.1 mg/mL, max 1 mg, q3-5 min) checked against the AHA/AAP 2025 Pediatric Cardiac Arrest Algorithm; ETT 0.1 mg/kg (1 mg/mL) and the IV/IO-preferred guidance unchanged; no content change."
+    },
     {
       "version": 3,
       "date": "2026-09-15",

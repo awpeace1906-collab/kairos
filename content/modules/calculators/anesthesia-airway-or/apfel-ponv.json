@@ -7,12 +7,12 @@
   "aliases": ["postoperative nausea vomiting risk", "PONV score", "Apfel"],
   "tags": ["PONV", "postoperative nausea", "antiemetic prophylaxis", "OR"],
   "contentType": "calculator",
-  "content_version": 1,
-  "last_reviewed": "2026-09-01",
-  "next_review_due": "2026-12-01",
+  "content_version": 2,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
-  "sources": ["Apfel CC et al. Anesthesiology 1999"],
-  "changelog": [{ "version": 1, "date": "2026-09-01", "change": "Initial entry from Calculator_Logic_Build_Spec.md." }],
+  "sources": ["Apfel CC et al. Anesthesiology 1999", "Gan TJ et al. Fourth Consensus Guidelines for the Management of Postoperative Nausea and Vomiting. Anesth Analg 2020;131:411-448 (PMID 32467512)"],
+  "changelog": [{ "version": 1, "date": "2026-09-01", "change": "Initial entry from Calculator_Logic_Build_Spec.md." }, { "version": 2, "date": "2026-12-05", "change": "Tier-1 re-review: factor weights and 10/20/40/60/80% risk bands confirmed against Apfel 1999; prophylaxis dispositions updated to the Fourth Consensus PONV Guidelines (score 1 now 2 interventions; score 3 changed from '≥ 2-3' to 3-4 interventions)." }],
   "engine": "additive",
   "settings": ["OR", "Anesthesia"],
   "purpose": "Predicts postoperative nausea and vomiting risk; each risk factor roughly adds one antiemetic intervention to the prophylaxis plan.",
@@ -24,9 +24,9 @@
   ],
   "interpretation": [
     { "min": 0, "max": 0, "label": "~10% risk", "severity": "low" },
-    { "min": 1, "max": 1, "label": "~20% risk", "severity": "low" },
+    { "min": 1, "max": 1, "label": "~20% risk", "disposition": "2 prophylactic interventions", "severity": "low" },
     { "min": 2, "max": 2, "label": "~40% risk", "disposition": "2 prophylactic interventions", "severity": "moderate" },
-    { "min": 3, "max": 3, "label": "~60% risk", "disposition": "≥ 2-3 interventions + TIVA / opioid-sparing", "severity": "high" },
+    { "min": 3, "max": 3, "label": "~60% risk", "disposition": "3-4 interventions, incl. TIVA / opioid-sparing", "severity": "high" },
     { "min": 4, "max": 4, "label": "~80% risk", "disposition": "Multimodal prophylaxis + TIVA", "severity": "high" }
   ]
 }

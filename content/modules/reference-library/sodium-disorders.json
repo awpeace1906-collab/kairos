@@ -40,15 +40,23 @@
     "free water deficit formula"
   ],
   "contentType": "reference",
-  "content_version": 2,
+  "content_version": 3,
   "last_reviewed": "2026-09-02",
   "next_review_due": "2026-12-02",
   "review_tier": 1,
   "sources": [
     "Critical Vector — EM Pocket Guide: Sodium Disorders",
-    "ESC/ESE/ERBP hyponatremia guidance (2014, 2023 update); standard ICU electrolyte management"
+    "ESC/ESE/ERBP hyponatremia guidance (2014, 2023 update); standard ICU electrolyte management",
+    "Spasovski G et al. Clinical practice guideline on diagnosis and treatment of hyponatraemia (ESICM/ESE/ERBP). Nephrol Dial Transplant 2014;29 Suppl 2:i1-i39 (PMID 24569496)",
+    "Adrogue HJ, Madias NE. Hypernatremia. N Engl J Med 2000;342:1493-1499 (PMID 10816188)",
+    "DDAVP (desmopressin acetate) injection prescribing information"
   ],
   "changelog": [
+    {
+      "version": 3,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: free-water deficit formula corrected (0.6 x body weight, not 0.6 x TBW) per Adrogue & Madias 2000; hyponatremia severity bands, guideline attribution and SIADH urine-sodium criterion flagged against the 2014 ESICM/ESE/ERBP guideline. Not re-dated: open items flagged for maintainer review (docs/TIER1_VERIFICATION.md, Dec 2026 re-review)."
+    },
     {
       "version": 2,
       "date": "2026-09-07",
@@ -160,7 +168,7 @@
     },
     {
       "type": "text",
-      "text": "Free water deficit (L) = 0.6 × TBW(kg) × [(Na⁺ / 140) − 1] (use 0.5 for women/elderly). Replace over 48–72 h; maximum rate of Na⁺ decline 0.5 mEq/L/hr (≤ 10–12/24 h) — faster risks cerebral edema. Add ongoing and insensible losses to the deficit."
+      "text": "Free water deficit (L) = 0.6 × body weight (kg) × [(Na⁺ / 140) − 1] (use 0.5 for women/elderly). Replace over 48–72 h; maximum rate of Na⁺ decline 0.5 mEq/L/hr (≤ 10–12/24 h) — faster risks cerebral edema. Add ongoing and insensible losses to the deficit."
     },
     {
       "type": "callout",

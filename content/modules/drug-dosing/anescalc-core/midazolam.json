@@ -16,18 +16,25 @@
     "midazolam"
   ],
   "contentType": "anesthesia-drug-card",
-  "content_version": 1,
-  "last_reviewed": "2026-09-01",
-  "next_review_due": "2026-12-01",
+  "content_version": 2,
+  "last_reviewed": "2026-12-05",
+  "next_review_due": "2027-03-05",
   "review_tier": 1,
   "sources": [
-    "AnesCalc v2 drug library (DrugCard.swift), imported 2026-09-01"
+    "AnesCalc v2 drug library (DrugCard.swift), imported 2026-09-01",
+    "Midazolam Injection FDA prescribing information (drugs.com/pro)",
+    "Midazolam HCl Syrup FDA prescribing information (drugs.com/pro)"
   ],
   "changelog": [
     {
       "version": 1,
       "date": "2026-09-01",
       "change": "Imported from AnesCalc v2 DrugCard.swift via tools/import-anescalc.mjs."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-05",
+      "change": "Tier-1 re-review: adult premedication corrected from 0.5 mg/kg IV (max 10 mg) to 0.07–0.08 mg/kg IM (~5 mg) or IV 1–2 mg titrated, and pediatric oral premed max corrected 15 → 20 mg (0.25–0.5 mg/kg) per the midazolam injection and syrup labels."
     }
   ],
   "brandName": "Versed",
@@ -37,7 +44,7 @@
   "mechanism": "Positive allosteric GABA-A modulator (benzodiazepine binding site) — augments endogenous GABA activity; does not directly activate the receptor. Anxiolysis, sedation, amnesia, anticonvulsant.",
   "onset": "IV 2–3 min; IM 5–15 min; IN 5–10 min; PO 15–30 min",
   "duration": "IV 45–60 min",
-  "dosing": "Premedication adult: 0.5 mg/kg IV (MAX 10 mg)\nPremedication peds: 0.5 mg/kg PO (MAX 15 mg)\nSedation: 0.02 mg/kg IV (MAX 5 mg); titrate 1–2 mg q2–3 min\nInduction adjunct: 0.05–0.1 mg/kg IV\nAnticonvulsant: 0.1 mg/kg IV (MAX 10 mg)\nICU infusion: 0.02–0.1 mg/kg/hr",
+  "dosing": "Premedication adult: 0.07–0.08 mg/kg IM (~5 mg) up to 1h preop; IV: titrate 1–2 mg (no more than 2.5 mg initial over ≥2 min)\nPremedication peds: 0.25–0.5 mg/kg PO (up to 1 mg/kg age 6 mo–<6 yr; MAX 20 mg)\nSedation: 0.02 mg/kg IV (MAX 5 mg); titrate 1–2 mg q2–3 min\nInduction adjunct: 0.05–0.1 mg/kg IV\nAnticonvulsant: 0.1 mg/kg IV (MAX 10 mg)\nICU infusion: 0.02–0.1 mg/kg/hr",
   "cautions": [
     "AEs: Respiratory depression, apnea, hypotension, paradoxical agitation (peds), retrograde amnesia, nystagmus",
     "CI: Acute narrow-angle glaucoma; hypersensitivity; premature infants; intrathecal/epidural administration",
