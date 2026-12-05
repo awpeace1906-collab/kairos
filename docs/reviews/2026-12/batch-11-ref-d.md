@@ -18,7 +18,7 @@ Reviewer: subagent, batch `11-ref-d`. Nine long reference-library modules. Each 
 - **RSI trial (ketamine vs etomidate):** matches the NEJM paper. CV collapse 22.1% vs 17.0%; 28-day in-hospital death 28.1% vs 29.1%, no difference.
 - **Notes (not errors):**
   - Dexmedetomidine 0.2–1.5 mcg/kg/hr goes above the Precedex label maintenance ceiling of 0.7 mcg/kg/hr. 1.5 is the common off-label/PADIS/SPICE III ceiling. Suggest marking ">0.7 off-label".
-  - ATLS 11 (2025) defines sustained ETCO2 as CO2 on ≥ 7 breaths. The module says ≥ 6. Harmonise if desired.
+  - ATLS 11 (2025) defines sustained ETCO2 as CO2 on ≥ 7 breaths. The module says ≥ 6. Harmonize if desired.
 - **Sources:**
   - Casey JD et al. NEJM 2026;394:1608-1620 (PMID 41369227).
   - Zemuron and Bridion labels (dose ranges).

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-25T00:00:00Z",
+  "generatedAt": "2026-12-05T00:00:00Z",
   "groupOrder": [
     "Guidelines & consensus statements",
     "Randomized trials & major studies",
@@ -7,7 +7,7 @@
     "Reference texts & drug libraries",
     "Other primary sources"
   ],
-  "count": 1025,
+  "count": 1133,
   "items": [
     {
       "text": "2025 PALS — Pediatric Cardiac Arrest Algorithm; Pediatric Bradycardia with a Pulse; Pediatric Tachycardia with a Pulse (AHA-aligned)",
@@ -196,6 +196,18 @@
       ]
     },
     {
+      "text": "ACOG Clinical Practice Update: Rh D Immune Globulin Administration After Abortion or Pregnancy Loss at Less Than 12 0/7 Weeks of Gestation, Obstet Gynecol 2024 (PMID 39255498)",
+      "group": "Guidelines & consensus statements",
+      "usedBy": [
+        {
+          "id": "ectopic-pregnancy",
+          "title": "Ectopic Pregnancy",
+          "section": "Reference Library",
+          "route": "/reference-library/obstetric-gynecologic/ectopic-pregnancy"
+        }
+      ]
+    },
+    {
       "text": "ACOG Committee Opinion 692 — acute-onset severe hypertension in pregnancy/postpartum",
       "group": "Guidelines & consensus statements",
       "usedBy": [
@@ -204,6 +216,30 @@
           "title": "Emergency Drugs in Pregnancy",
           "section": "Reference Library",
           "route": "/reference-library/obstetric-gynecologic/emergency-drugs-pregnancy"
+        }
+      ]
+    },
+    {
+      "text": "ACOG Committee Opinion No. 557: Management of acute abnormal uterine bleeding in nonpregnant reproductive-aged women. Obstet Gynecol 2013;121:891-6 (PMID 23635706)",
+      "group": "Guidelines & consensus statements",
+      "usedBy": [
+        {
+          "id": "abnormal-uterine-bleeding",
+          "title": "Abnormal Uterine Bleeding (PALM-COEIN)",
+          "section": "Reference Library",
+          "route": "/reference-library/obstetric-gynecologic/abnormal-uterine-bleeding"
+        }
+      ]
+    },
+    {
+      "text": "ACOG Committee Opinion No. 767. Obstet Gynecol 2019;133:e174-e180 (PMID 30575639)",
+      "group": "Guidelines & consensus statements",
+      "usedBy": [
+        {
+          "id": "preeclampsia-eclampsia-hellp",
+          "title": "Preeclampsia / Eclampsia / HELLP",
+          "section": "Reference Library",
+          "route": "/reference-library/obstetric-gynecologic/preeclampsia-eclampsia-hellp"
         }
       ]
     },
@@ -280,7 +316,7 @@
       ]
     },
     {
-      "text": "ACOG Practice Bulletin on gestational hypertension and preeclampsia; AHA OBLS 2024; Tennessee HELLP criteria (Sibai)",
+      "text": "ACOG Practice Bulletin on gestational hypertension and preeclampsia; Obstetric Life Support (OBLS) manual, Shields et al. 2024; Tennessee HELLP criteria (Sibai)",
       "group": "Guidelines & consensus statements",
       "usedBy": [
         {
@@ -400,6 +436,30 @@
       ]
     },
     {
+      "text": "AHA 2025 ACLS Adult Bradycardia Algorithm",
+      "group": "Guidelines & consensus statements",
+      "usedBy": [
+        {
+          "id": "atropine",
+          "title": "Atropine",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/reversal-anticholinergic-agents/atropine"
+        }
+      ]
+    },
+    {
+      "text": "AHA 2025 Guidelines for CPR and ECC — Part 9: Adult Advanced Life Support",
+      "group": "Guidelines & consensus statements",
+      "usedBy": [
+        {
+          "id": "capnography",
+          "title": "Capnography — Waveform Interpretation",
+          "section": "Reference Library",
+          "route": "/reference-library/resuscitation-airway/capnography"
+        }
+      ]
+    },
+    {
       "text": "AHA 2025 guidelines refresh (Oct 22 2025) — clinical steps only, original wording",
       "group": "Guidelines & consensus statements",
       "usedBy": [
@@ -448,6 +508,18 @@
       ]
     },
     {
+      "text": "AHA 2025 PALS Pediatric Bradycardia With a Pulse Algorithm",
+      "group": "Guidelines & consensus statements",
+      "usedBy": [
+        {
+          "id": "atropine",
+          "title": "Atropine",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/reversal-anticholinergic-agents/atropine"
+        }
+      ]
+    },
+    {
       "text": "AHA Obstetric Life Support (OBLS) 2024; AHA ACLS 2025 refresh",
       "group": "Guidelines & consensus statements",
       "usedBy": [
@@ -472,6 +544,18 @@
       ]
     },
     {
+      "text": "AHA/AAP 2025 Guidelines for Neonatal Resuscitation (Part 5), Circulation 2025",
+      "group": "Guidelines & consensus statements",
+      "usedBy": [
+        {
+          "id": "neonatal-hie-cooling",
+          "title": "Neonatal HIE & Therapeutic Hypothermia",
+          "section": "Peds Module",
+          "route": "/peds-module/neonatology/neonatal-hie-cooling"
+        }
+      ]
+    },
+    {
       "text": "AHA/AAP 2025 Pediatric Bradycardia With a Pulse Algorithm (atropine 0.02 mg/kg IV/IO, may repeat once; minimum 0.1 mg, maximum single dose 0.5 mg)",
       "group": "Guidelines & consensus statements",
       "usedBy": [
@@ -480,6 +564,42 @@
           "title": "Atropine — Pediatric (bradycardia / RSI premedication)",
           "section": "Drug & Dosing Cards",
           "route": "/drug-dosing/weight-age-based-pediatric-resuscitation-dosing/peds-atropine-bradycardia"
+        }
+      ]
+    },
+    {
+      "text": "AHA/AAP 2025 Pediatric Cardiac Arrest Algorithm",
+      "group": "Guidelines & consensus statements",
+      "usedBy": [
+        {
+          "id": "peds-epinephrine-arrest",
+          "title": "Epinephrine — Pediatric Cardiac Arrest",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/weight-age-based-pediatric-resuscitation-dosing/peds-epinephrine-arrest"
+        }
+      ]
+    },
+    {
+      "text": "AHA/AAP 2025 Pediatric Cardiac Arrest Algorithm (and its accessible text description, 2025)",
+      "group": "Guidelines & consensus statements",
+      "usedBy": [
+        {
+          "id": "peds-amiodarone-arrest",
+          "title": "Amiodarone — Pediatric VF / Pulseless VT",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/weight-age-based-pediatric-resuscitation-dosing/peds-amiodarone-arrest"
+        }
+      ]
+    },
+    {
+      "text": "AHA/AAP 2025 Pediatric Tachyarrhythmia With a Pulse Algorithm",
+      "group": "Guidelines & consensus statements",
+      "usedBy": [
+        {
+          "id": "peds-adenosine-svt",
+          "title": "Adenosine — Pediatric Stable SVT",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/weight-age-based-pediatric-resuscitation-dosing/peds-adenosine-svt"
         }
       ]
     },
@@ -558,6 +678,30 @@
           "title": "CICO — Declare, and Choose the Technique",
           "section": "Procedures",
           "route": "/procedures/cico-front-of-neck-access/cico-declare-and-choose"
+        }
+      ]
+    },
+    {
+      "text": "Ahmad I, El-Boghdadly K, Bhagrath R, et al. Difficult Airway Society guidelines for awake tracheal intubation (ATI) in adults. Anaesthesia 2020;75(4):509-528 (PMID 31729018)",
+      "group": "Guidelines & consensus statements",
+      "usedBy": [
+        {
+          "id": "awake-intubation",
+          "title": "Awake Intubation (ICU)",
+          "section": "Procedures",
+          "route": "/procedures/airway-sedation-workflows/awake-intubation"
+        }
+      ]
+    },
+    {
+      "text": "Ahmad I, El-Boghdadly K, Iliff H, et al. Difficult Airway Society 2025 guidelines for management of unanticipated difficult tracheal intubation in adults. Br J Anaesth 2026;136(1):283-307 (PMID 41203471)",
+      "group": "Guidelines & consensus statements",
+      "usedBy": [
+        {
+          "id": "airway-management-flow",
+          "title": "Airway Management Flow",
+          "section": "Procedures",
+          "route": "/procedures/airway-sedation-workflows/airway-management-flow"
         }
       ]
     },
@@ -1234,6 +1378,18 @@
       ]
     },
     {
+      "text": "Cuker A et al. American Society of Hematology 2018 guidelines for management of VTE: heparin-induced thrombocytopenia. Blood Adv 2018;2:3360-92 (PMID 30482768)",
+      "group": "Guidelines & consensus statements",
+      "usedBy": [
+        {
+          "id": "four-ts-hit",
+          "title": "4Ts Score for HIT",
+          "section": "Calculators",
+          "route": "/calculators/icu-critical-care/four-ts-hit"
+        }
+      ]
+    },
+    {
       "text": "de Franchis R, et al. Baveno VII consensus workshop on portal hypertension.",
       "group": "Guidelines & consensus statements",
       "usedBy": [
@@ -1302,6 +1458,18 @@
           "title": "CICO — Declare, and Choose the Technique",
           "section": "Procedures",
           "route": "/procedures/cico-front-of-neck-access/cico-declare-and-choose"
+        }
+      ]
+    },
+    {
+      "text": "Drew BJ et al. Prevention of torsade de pointes in hospital settings: AHA/ACCF scientific statement. J Am Coll Cardiol 2010;55:934-47 (PMID 20185054)",
+      "group": "Guidelines & consensus statements",
+      "usedBy": [
+        {
+          "id": "qtc",
+          "title": "Corrected QT Interval (QTc)",
+          "section": "Calculators",
+          "route": "/calculators/cardiovascular-chest-pain-arrhythmia/qtc"
         }
       ]
     },
@@ -1482,6 +1650,18 @@
           "title": "Central Line Placement (CVC)",
           "section": "Procedures",
           "route": "/procedures/vascular-thoracic-access/central-line-placement"
+        }
+      ]
+    },
+    {
+      "text": "Gan TJ et al. Fourth Consensus Guidelines for the Management of Postoperative Nausea and Vomiting. Anesth Analg 2020;131:411-448 (PMID 32467512)",
+      "group": "Guidelines & consensus statements",
+      "usedBy": [
+        {
+          "id": "apfel-ponv",
+          "title": "Apfel Score for PONV",
+          "section": "Calculators",
+          "route": "/calculators/anesthesia-airway-or/apfel-ponv"
         }
       ]
     },
@@ -2050,6 +2230,18 @@
       ]
     },
     {
+      "text": "Newgard CD et al. National guideline for the field triage of injured patients: Recommendations of the National Expert Panel on Field Triage, 2021. J Trauma Acute Care Surg 2022;93:e49-e60 (PMID 35475939)",
+      "group": "Guidelines & consensus statements",
+      "usedBy": [
+        {
+          "id": "trauma-primary-survey",
+          "title": "Trauma — Primary Survey, Hemorrhagic Shock & MTP",
+          "section": "Reference Library",
+          "route": "/reference-library/resuscitation-airway/trauma-primary-survey"
+        }
+      ]
+    },
+    {
       "text": "Newgard CD, Fischer PE, Gestring M, et al. National guideline for the field triage of injured patients: recommendations of the National Expert Panel on Field Triage, 2021. J Trauma Acute Care Surg. 2022;93(2):e49-e60. doi:10.1097/TA.0000000000003627",
       "group": "Guidelines & consensus statements",
       "usedBy": [
@@ -2170,6 +2362,24 @@
       ]
     },
     {
+      "text": "Prescott HC et al. Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026. Crit Care Med 2026 (PMID 41869847)",
+      "group": "Guidelines & consensus statements",
+      "usedBy": [
+        {
+          "id": "qsofa",
+          "title": "qSOFA",
+          "section": "Calculators",
+          "route": "/calculators/sepsis-infectious-disease/qsofa"
+        },
+        {
+          "id": "sirs",
+          "title": "SIRS Criteria",
+          "section": "Calculators",
+          "route": "/calculators/sepsis-infectious-disease/sirs"
+        }
+      ]
+    },
+    {
       "text": "Raja AS, Greenberg JO, Qaseem A, et al. Evaluation of patients with suspected acute pulmonary embolism: best practice advice from the Clinical Guidelines Committee of the American College of Physicians. Ann Intern Med. 2015;163(9):701-711. doi:10.7326/M14-1772",
       "group": "Guidelines & consensus statements",
       "usedBy": [
@@ -2250,6 +2460,30 @@
           "title": "Ketamine",
           "section": "Drug & Dosing Cards",
           "route": "/drug-dosing/induction-sedation-agents/ketamine"
+        }
+      ]
+    },
+    {
+      "text": "Resuscitation Council UK / ERC Paediatric Advanced Life Support Guidelines 2025",
+      "group": "Guidelines & consensus statements",
+      "usedBy": [
+        {
+          "id": "peds-adenosine-svt",
+          "title": "Adenosine — Pediatric Stable SVT",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/weight-age-based-pediatric-resuscitation-dosing/peds-adenosine-svt"
+        },
+        {
+          "id": "peds-amiodarone-arrest",
+          "title": "Amiodarone — Pediatric VF / Pulseless VT",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/weight-age-based-pediatric-resuscitation-dosing/peds-amiodarone-arrest"
+        },
+        {
+          "id": "peds-epinephrine-arrest",
+          "title": "Epinephrine — Pediatric Cardiac Arrest",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/weight-age-based-pediatric-resuscitation-dosing/peds-epinephrine-arrest"
         }
       ]
     },
@@ -2440,6 +2674,18 @@
       ]
     },
     {
+      "text": "Soar J et al. Adult Advanced Life Support: 2020 International Consensus on CPR and ECC Science With Treatment Recommendations. Resuscitation 2020;156:A80-A119",
+      "group": "Guidelines & consensus statements",
+      "usedBy": [
+        {
+          "id": "capnography",
+          "title": "Capnography — Waveform Interpretation",
+          "section": "Reference Library",
+          "route": "/reference-library/resuscitation-airway/capnography"
+        }
+      ]
+    },
+    {
       "text": "Society for Perioperative Assessment and Quality Improvement (SPAQI) multidisciplinary consensus statement on GLP-1 receptor agonist perioperative management.",
       "group": "Guidelines & consensus statements",
       "usedBy": [
@@ -2448,6 +2694,18 @@
           "title": "Perioperative Home Medication Management",
           "section": "Reference Library",
           "route": "/reference-library/perioperative-anesthesia/perioperative-home-medication-management"
+        }
+      ]
+    },
+    {
+      "text": "Spasovski G et al. Clinical practice guideline on diagnosis and treatment of hyponatraemia (ESICM/ESE/ERBP). Nephrol Dial Transplant 2014;29 Suppl 2:i1-i39 (PMID 24569496)",
+      "group": "Guidelines & consensus statements",
+      "usedBy": [
+        {
+          "id": "sodium-disorders",
+          "title": "Sodium Disorders — Hypo- & Hypernatremia",
+          "section": "Reference Library",
+          "route": "/reference-library/critical-care/sodium-disorders"
         }
       ]
     },
@@ -2572,6 +2830,18 @@
       ]
     },
     {
+      "text": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026, Crit Care Med 2026",
+      "group": "Guidelines & consensus statements",
+      "usedBy": [
+        {
+          "id": "empiric-antibiotics-ed-icu",
+          "title": "Empiric Antibiotics — ED / ICU Syndromes",
+          "section": "Reference Library",
+          "route": "/reference-library/infectious-disease-immunization/empiric-antibiotics-ed-icu"
+        }
+      ]
+    },
+    {
       "text": "Thompson JA, Schneider BJ, Brahmer J, et al. NCCN Guidelines Insights: Management of Immunotherapy-Related Toxicities, Version 2.2024. J Natl Compr Canc Netw. 2024;22(9):582-592.",
       "group": "Guidelines & consensus statements",
       "usedBy": [
@@ -2628,6 +2898,18 @@
           "title": "DKA & HHS — Adult Management",
           "section": "Reference Library",
           "route": "/reference-library/critical-care/dka-hhs-adult-management"
+        }
+      ]
+    },
+    {
+      "text": "Van Gelder IC et al. 2024 ESC Guidelines for the management of atrial fibrillation. Eur Heart J 2024;45:3314-3414 (doi:10.1093/eurheartj/ehae176)",
+      "group": "Guidelines & consensus statements",
+      "usedBy": [
+        {
+          "id": "has-bled",
+          "title": "HAS-BLED Score",
+          "section": "Calculators",
+          "route": "/calculators/cardiovascular-chest-pain-arrhythmia/has-bled"
         }
       ]
     },
@@ -2884,6 +3166,18 @@
       ]
     },
     {
+      "text": "Casey JD et al. Ketamine or Etomidate for Tracheal Intubation of Critically Ill Adults (RSI trial). N Engl J Med 2026;394:1608-1620 (PMID 41369227)",
+      "group": "Randomized trials & major studies",
+      "usedBy": [
+        {
+          "id": "rsi-seven-ps",
+          "title": "RSI — the 7 P's, Drugs & Post-Intubation",
+          "section": "Reference Library",
+          "route": "/reference-library/resuscitation-airway/rsi-seven-ps"
+        }
+      ]
+    },
+    {
       "text": "Celli BR et al. NEJM 2004",
       "group": "Randomized trials & major studies",
       "usedBy": [
@@ -3118,6 +3412,18 @@
       ]
     },
     {
+      "text": "Faix RG et al. JAMA Pediatr 2025;179:396-406 (PMID 39992674)",
+      "group": "Randomized trials & major studies",
+      "usedBy": [
+        {
+          "id": "neonatal-hie-cooling",
+          "title": "Neonatal HIE & Therapeutic Hypothermia",
+          "section": "Peds Module",
+          "route": "/peds-module/neonatology/neonatal-hie-cooling"
+        }
+      ]
+    },
+    {
       "text": "Fishman JA. Infection in organ transplantation. Am J Transplant. 2017;17(4):856-879 (the updated successor to the 2007 NEJM timeline; net state of immunosuppression; prophylaxis delays rather than prevents disease).",
       "group": "Randomized trials & major studies",
       "usedBy": [
@@ -3166,7 +3472,31 @@
       ]
     },
     {
+      "text": "Goldstein JN et al. Lancet 2015;385:2077-2087 (PMID 25728933)",
+      "group": "Randomized trials & major studies",
+      "usedBy": [
+        {
+          "id": "4-factor-pcc-kcentra",
+          "title": "4-Factor PCC (Kcentra)",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/anticoagulants-hemostatics/4-factor-pcc-kcentra"
+        }
+      ]
+    },
+    {
       "text": "Granfeldt A et al. Sodium bicarbonate for in-hospital cardiac arrest (BIHCA). JAMA, June 11 2026",
+      "group": "Randomized trials & major studies",
+      "usedBy": [
+        {
+          "id": "code-leadership-run-the-room",
+          "title": "Running the Code — Team Leadership",
+          "section": "Reference Library",
+          "route": "/reference-library/resuscitation-airway/code-leadership-run-the-room"
+        }
+      ]
+    },
+    {
+      "text": "Granfeldt A et al. Sodium Bicarbonate for In-Hospital Cardiac Arrest: A Randomized Clinical Trial. JAMA 2026;336:647-654 (PMID 42273960)",
       "group": "Randomized trials & major studies",
       "usedBy": [
         {
@@ -3412,6 +3742,18 @@
       ]
     },
     {
+      "text": "Møller JE et al. Long-Term Outcomes of the DanGer Shock Trial. N Engl J Med 2025;393:1037-1038 (PMID 40888722)",
+      "group": "Randomized trials & major studies",
+      "usedBy": [
+        {
+          "id": "heart-failure-continuum",
+          "title": "Heart Failure — Chronic to Acute",
+          "section": "Reference Library",
+          "route": "/reference-library/cardiac-ecg/heart-failure-continuum"
+        }
+      ]
+    },
+    {
       "text": "New INN nomenclature for monoclonal antibodies. Lancet. 2022;399(10319):24.",
       "group": "Randomized trials & major studies",
       "usedBy": [
@@ -3520,7 +3862,7 @@
       ]
     },
     {
-      "text": "PREOXI (Casey JD et al. NEJM 2024;390:1949-1961); FELLOW (Semler MW et al. AJRCCM 2016)",
+      "text": "PREOXI (Gibbs KW et al. NEJM 2024;390:2165-2177); FELLOW (Semler MW et al. AJRCCM 2016)",
       "group": "Randomized trials & major studies",
       "usedBy": [
         {
@@ -3665,6 +4007,30 @@
     },
     {
       "text": "Russotto V et al. INTUBE study. JAMA 2021 (45.2% major peri-intubation adverse event)",
+      "group": "Randomized trials & major studies",
+      "usedBy": [
+        {
+          "id": "awake-intubation",
+          "title": "Awake Intubation (ICU)",
+          "section": "Procedures",
+          "route": "/procedures/airway-sedation-workflows/awake-intubation"
+        }
+      ]
+    },
+    {
+      "text": "Russotto V et al. JAMA 2021;325:1164-1172 (PMID 33755076)",
+      "group": "Randomized trials & major studies",
+      "usedBy": [
+        {
+          "id": "physiologically-difficult-airway",
+          "title": "The Physiologically Difficult Airway",
+          "section": "Reference Library",
+          "route": "/reference-library/resuscitation-airway/physiologically-difficult-airway"
+        }
+      ]
+    },
+    {
+      "text": "Russotto V, Myatra SN, Laffey JG, et al. Intubation practices and adverse peri-intubation events in critically ill patients from 29 countries (INTUBE). JAMA 2021;325(12):1164-1172 (PMID 33755076)",
       "group": "Randomized trials & major studies",
       "usedBy": [
         {
@@ -3940,6 +4306,18 @@
       ]
     },
     {
+      "text": "Teasdale G et al. The Glasgow Coma Scale at 40 years: standing the test of time. Lancet Neurol 2014;13:844-54 (PMID 25030516)",
+      "group": "Randomized trials & major studies",
+      "usedBy": [
+        {
+          "id": "gcs",
+          "title": "Glasgow Coma Scale (GCS)",
+          "section": "Calculators",
+          "route": "/calculators/neuro-stroke-head-injury/gcs"
+        }
+      ]
+    },
+    {
       "text": "Teasdale G, Jennett B. Lancet 1974",
       "group": "Randomized trials & major studies",
       "usedBy": [
@@ -4048,6 +4426,18 @@
       ]
     },
     {
+      "text": "Wells PS et al. Does this patient have deep vein thrombosis? JAMA 2006;295:199-207 (PMID 16403932)",
+      "group": "Randomized trials & major studies",
+      "usedBy": [
+        {
+          "id": "wells-dvt",
+          "title": "Wells' Criteria for DVT",
+          "section": "Calculators",
+          "route": "/calculators/pulmonary-pe-dvt-resp-failure/wells-dvt"
+        }
+      ]
+    },
+    {
       "text": "Wells PS et al. Lancet 1997;350:1795-8",
       "group": "Randomized trials & major studies",
       "usedBy": [
@@ -4108,18 +4498,6 @@
       ]
     },
     {
-      "text": "Zhang J et al. Adverse events with peripheral administration of vasopressors: systematic review & meta-analysis. JAMA Netw Open 2026 (31,212+ administrations, 48 studies)",
-      "group": "Randomized trials & major studies",
-      "usedBy": [
-        {
-          "id": "pressor-inotrope-reference",
-          "title": "Vasopressors & Inotropes Reference",
-          "section": "Reference Library",
-          "route": "/reference-library/resuscitation-airway/pressor-inotrope-reference"
-        }
-      ]
-    },
-    {
       "text": "ZhangJian S-J et al. Incidence of Adverse Events in Peripheral Intravenous Vasopressor Use: A Systematic Review and Meta-Analysis. JAMA Netw Open 2026;9(3):e260710",
       "group": "Randomized trials & major studies",
       "usedBy": [
@@ -4132,6 +4510,18 @@
       ]
     },
     {
+      "text": "ZhangJian S-J et al. Incidence of adverse events in peripheral intravenous vasopressor use: systematic review & meta-analysis. JAMA Netw Open 2026;9(3):e260710 (33,060 catheters, 49 studies)",
+      "group": "Randomized trials & major studies",
+      "usedBy": [
+        {
+          "id": "pressor-inotrope-reference",
+          "title": "Vasopressors & Inotropes Reference",
+          "section": "Reference Library",
+          "route": "/reference-library/resuscitation-airway/pressor-inotrope-reference"
+        }
+      ]
+    },
+    {
       "text": "Achten NB, et al. Update to the Neonatal Early-Onset Sepsis Calculator Utilizing a Contemporary Cohort. Pediatrics. 2024;154(4):e2023065267.",
       "group": "Cohort, registry & systematic reviews",
       "usedBy": [
@@ -4140,6 +4530,18 @@
           "title": "Neonatal Early-Onset Sepsis Risk (Kaiser EOS Model)",
           "section": "Peds Module",
           "route": "/peds-module/neonatology/neonatal-early-onset-sepsis-risk"
+        }
+      ]
+    },
+    {
+      "text": "Basmaji J et al. The diagnostic accuracy of point-of-care ultrasound in shock: a systematic review and meta-analysis. Can J Anaesth 2025;72:1118-1129 (PMID 40603759)",
+      "group": "Cohort, registry & systematic reviews",
+      "usedBy": [
+        {
+          "id": "shock-classification",
+          "title": "Shock Classification & Bedside Diagnosis",
+          "section": "Reference Library",
+          "route": "/reference-library/resuscitation-airway/shock-classification"
         }
       ]
     },
@@ -4432,6 +4834,18 @@
       ]
     },
     {
+      "text": "Lam F, Lin YC, Tsai HC, et al. Effect of intracuff lidocaine on postoperative sore throat and the emergence phenomenon: a systematic review and meta-analysis. PLoS One 2015;10(8):e0136184 (PMID 26288276)",
+      "group": "Cohort, registry & systematic reviews",
+      "usedBy": [
+        {
+          "id": "airway-management-flow",
+          "title": "Airway Management Flow",
+          "section": "Procedures",
+          "route": "/procedures/airway-sedation-workflows/airway-management-flow"
+        }
+      ]
+    },
+    {
       "text": "Lee TH et al. Albumin + furosemide meta-analysis. PLOS One 2021 (13 studies, 422 pts)",
       "group": "Cohort, registry & systematic reviews",
       "usedBy": [
@@ -4552,6 +4966,18 @@
       ]
     },
     {
+      "text": "Tang ZH, Chen Q, Wang X, et al. Remifentanil and dexmedetomidine for awake fiberoptic intubation: systematic review and meta-analysis. Medicine (Baltimore) 2021;100(14):e25324 (PMID 33832107)",
+      "group": "Cohort, registry & systematic reviews",
+      "usedBy": [
+        {
+          "id": "awake-intubation",
+          "title": "Awake Intubation (ICU)",
+          "section": "Procedures",
+          "route": "/procedures/airway-sedation-workflows/awake-intubation"
+        }
+      ]
+    },
+    {
       "text": "Than M, et al. Development and validation of the Emergency Department Assessment of Chest pain Score and 2 h accelerated diagnostic protocol. Emerg Med Australas. 2014;26(1):34-41.",
       "group": "Cohort, registry & systematic reviews",
       "usedBy": [
@@ -4620,6 +5046,30 @@
           "title": "PONV Treatment Algorithm",
           "section": "Reference Library",
           "route": "/reference-library/perioperative-anesthesia/ponv-treatment-algorithm"
+        }
+      ]
+    },
+    {
+      "text": "Weingart SD, Trueger NS, Wong N, et al. Delayed sequence intubation: a prospective observational study. Ann Emerg Med 2015;65(4):349-355 (PMID 25447559)",
+      "group": "Cohort, registry & systematic reviews",
+      "usedBy": [
+        {
+          "id": "awake-intubation",
+          "title": "Awake Intubation (ICU)",
+          "section": "Procedures",
+          "route": "/procedures/airway-sedation-workflows/awake-intubation"
+        }
+      ]
+    },
+    {
+      "text": "ACS Committee on Trauma. ATLS 11th edition Compendium of Changes 2025",
+      "group": "Reference texts & drug libraries",
+      "usedBy": [
+        {
+          "id": "trauma-primary-survey",
+          "title": "Trauma — Primary Survey, Hemorrhagic Shock & MTP",
+          "section": "Reference Library",
+          "route": "/reference-library/resuscitation-airway/trauma-primary-survey"
         }
       ]
     },
@@ -5590,6 +6040,18 @@
       ]
     },
     {
+      "text": "AABB News: AstraZeneca Withdraws Factor Xa Reversal Agent From U.S. Market, 23 Dec 2025",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "anticoagulation-reversal",
+          "title": "Anticoagulation Reversal Reference",
+          "section": "Reference Library",
+          "route": "/reference-library/anticoagulation-labs/anticoagulation-reversal"
+        }
+      ]
+    },
+    {
       "text": "AABB Technical Manual, 21st ed. — Noninfectious Complications of Blood Transfusion.",
       "group": "Other primary sources",
       "usedBy": [
@@ -5770,6 +6232,30 @@
       ]
     },
     {
+      "text": "Adrenalin (epinephrine injection) 1 mg/mL Prescribing Information, Par, rev. 2026 (NDA 204640)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "epinephrine",
+          "title": "Epinephrine",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/vasopressors-inotropes/epinephrine"
+        }
+      ]
+    },
+    {
+      "text": "Adrogue HJ, Madias NE. Hypernatremia. N Engl J Med 2000;342:1493-1499 (PMID 10816188)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "sodium-disorders",
+          "title": "Sodium Disorders — Hypo- & Hypernatremia",
+          "section": "Reference Library",
+          "route": "/reference-library/critical-care/sodium-disorders"
+        }
+      ]
+    },
+    {
       "text": "Adrogué HJ, Madias NE. N Engl J Med 2000;342:1493-9 (rate-of-correction guidance)",
       "group": "Other primary sources",
       "usedBy": [
@@ -5802,6 +6288,18 @@
           "title": "Modified Aldrete Score",
           "section": "Calculators",
           "route": "/calculators/anesthesia-airway-or/modified-aldrete"
+        }
+      ]
+    },
+    {
+      "text": "Aldrete JA. The post-anesthesia recovery score revisited. J Clin Anesth 1995;7(1):89-91 (PMID 7772368)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "procedural-sedation-workflow",
+          "title": "Procedural Sedation Workflow",
+          "section": "Procedures",
+          "route": "/procedures/airway-sedation-workflows/procedural-sedation-workflow"
         }
       ]
     },
@@ -6022,6 +6520,42 @@
       ]
     },
     {
+      "text": "Amicar (aminocaproic acid) tablets and oral solution Prescribing Information (drugs.com dosage)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "aminocaproic-acid-amicar",
+          "title": "Aminocaproic Acid (Amicar)",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/anticoagulants-hemostatics/aminocaproic-acid-amicar"
+        }
+      ]
+    },
+    {
+      "text": "Aminocaproic Acid Injection USP Prescribing Information, Hospira/Pfizer (labeling.pfizer.com id 4318)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "aminocaproic-acid-amicar",
+          "title": "Aminocaproic Acid (Amicar)",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/anticoagulants-hemostatics/aminocaproic-acid-amicar"
+        }
+      ]
+    },
+    {
+      "text": "Andexxa (andexanet alfa) US Prescribing Information, AstraZeneca, rev. 5/2025 (DailyMed setid 2d9d90a6-63e6-46ef-96ff-dd6519ae7b6c)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "enoxaparin-lmwh",
+          "title": "Enoxaparin (LMWH)",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/anticoagulants-hemostatics/enoxaparin-lmwh"
+        }
+      ]
+    },
+    {
       "text": "Anticholinergic Intoxication. EMCrit/IBCC, 2025; Physostigmine in Anticholinergic Poisoning: An Old Antidote with Resurgence. PMC, 2020",
       "group": "Other primary sources",
       "usedBy": [
@@ -6112,6 +6646,18 @@
       ]
     },
     {
+      "text": "Arixtra (fondaparinux) Prescribing Information (drugs.com/pro/arixtra)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "enoxaparin-lmwh",
+          "title": "Enoxaparin (LMWH)",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/anticoagulants-hemostatics/enoxaparin-lmwh"
+        }
+      ]
+    },
+    {
       "text": "Aro AL, Huikuri HV, Tikkanen JT, et al. QRS-T angle as a predictor of sudden cardiac death in a middle-aged general population. Europace. 2012;14(6):872-876 (QRS-T angle ≥100° and arrhythmic death, driven mainly by abnormal T axis)",
       "group": "Other primary sources",
       "usedBy": [
@@ -6196,6 +6742,18 @@
       ]
     },
     {
+      "text": "Atropine Sulfate Injection USP Prescribing Information, Hospira, rev. 11/2020 (NDA 021146)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "atropine",
+          "title": "Atropine",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/reversal-anticholinergic-agents/atropine"
+        }
+      ]
+    },
+    {
       "text": "Ault MJ, Rosen BT, Scher J, Feinglass J, Barsuk JH. Thoracentesis outcomes: a 12-year experience. Thorax. 2015;70(2):127-132 (9,320 procedures: pneumothorax 0.6%, REPE 0.01%, bleeding 0.2%).",
       "group": "Other primary sources",
       "usedBy": [
@@ -6252,6 +6810,18 @@
           "title": "Primary Palliative Care & Comfort-Focused Transitions in the ICU",
           "section": "Reference Library",
           "route": "/reference-library/critical-care/primary-palliative-care-icu"
+        }
+      ]
+    },
+    {
+      "text": "Backus BE et al. Int J Cardiol 2013;168:2153-8 (PMID 23465250)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "heart-score",
+          "title": "HEART Score for Major Cardiac Events",
+          "section": "Calculators",
+          "route": "/calculators/cardiovascular-chest-pain-arrhythmia/heart-score"
         }
       ]
     },
@@ -6472,6 +7042,18 @@
       ]
     },
     {
+      "text": "Bloxiverz (neostigmine methylsulfate) FDA prescribing information 2023",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "neostigmine",
+          "title": "Neostigmine",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/reversal-anticholinergic-agents/neostigmine"
+        }
+      ]
+    },
+    {
       "text": "Boccatonda A, Baldini C, Rampoldi D, et al. Ultrasound-assisted and ultrasound-guided thoracentesis: an educational review. Diagnostics (Basel). 2024;14(11):1124 (15 mm minimum effusion, depth measurement, in-plane technique, post-procedure lung sliding).",
       "group": "Other primary sources",
       "usedBy": [
@@ -6664,6 +7246,18 @@
       ]
     },
     {
+      "text": "Burkman JM, Posner KL, Domino KB. Analysis of the clinical variables associated with recrudescence after malignant hyperthermia reactions. Anesthesiology 2007;106:901-6 (PMID 17457120)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "antidotes-reversal-agents",
+          "title": "Antidotes & Reversal Agents",
+          "section": "Reference Library",
+          "route": "/reference-library/resuscitation-airway/antidotes-reversal-agents"
+        }
+      ]
+    },
+    {
       "text": "Byrne AL, Pace NL, Thomas PS, et al. Peripheral venous blood gas analysis for the diagnosis of respiratory failure, hypercarbia and metabolic disturbance in adults. Cochrane Database Syst Rev. 2025;6(6):CD010841. doi:10.1002/14651858.CD010841.pub2",
       "group": "Other primary sources",
       "usedBy": [
@@ -6768,6 +7362,18 @@
           "title": "Maddrey's Discriminant Function",
           "section": "Calculators",
           "route": "/calculators/gi-renal-metabolic/maddrey-df"
+        }
+      ]
+    },
+    {
+      "text": "Casey JD et al. N Engl J Med 2025;394:1608-1620 (PMID 41369227)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "physiologically-difficult-airway",
+          "title": "The Physiologically Difficult Airway",
+          "section": "Reference Library",
+          "route": "/reference-library/resuscitation-airway/physiologically-difficult-airway"
         }
       ]
     },
@@ -7090,6 +7696,18 @@
       ]
     },
     {
+      "text": "Cook D et al. (REVISE) N Engl J Med 2024;391:9-20 (PMID 38875111)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "icu-workflow",
+          "title": "ICU Workflow — Admission, Rounding, Signout",
+          "section": "Reference Library",
+          "route": "/reference-library/critical-care/icu-workflow"
+        }
+      ]
+    },
+    {
       "text": "Cook TM, Woodall N, Frerk C. Major complications of airway management in the UK: 4th National Audit Project (NAP4). Br J Anaesth. 2011;106(5):617-631 (cannula cricothyroidotomy failed in roughly 60% of cases; surgical technique was near-uniformly successful).",
       "group": "Other primary sources",
       "usedBy": [
@@ -7182,6 +7800,18 @@
           "title": "Blast Injury — Taxonomy, Primary Blast & Blast TBI",
           "section": "Reference Library",
           "route": "/reference-library/resuscitation-airway/blast-injury"
+        }
+      ]
+    },
+    {
+      "text": "Cresemba (isavuconazonium sulfate) FDA prescribing information — indication: invasive mucormycosis",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "empiric-antibiotics-ed-icu",
+          "title": "Empiric Antibiotics — ED / ICU Syndromes",
+          "section": "Reference Library",
+          "route": "/reference-library/infectious-disease-immunization/empiric-antibiotics-ed-icu"
         }
       ]
     },
@@ -7774,6 +8404,18 @@
       ]
     },
     {
+      "text": "CroFab (Crotalidae Polyvalent Immune Fab) prescribing information",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "antidotes-reversal-agents",
+          "title": "Antidotes & Reversal Agents",
+          "section": "Reference Library",
+          "route": "/reference-library/resuscitation-airway/antidotes-reversal-agents"
+        }
+      ]
+    },
+    {
       "text": "Croup: Rapid Evidence Review. Am Fam Physician. 2026 (dosing equivalence data, epinephrine time course, discharge criteria).",
       "group": "Other primary sources",
       "usedBy": [
@@ -7794,6 +8436,18 @@
           "title": "Post-Cesarean Analgesia (PROSPECT 2026)",
           "section": "Reference Library",
           "route": "/reference-library/obstetric-gynecologic/csection-analgesia-prospect"
+        }
+      ]
+    },
+    {
+      "text": "Cusanno A et al. Sci Rep 2022;12:13842 (PMID 35974037)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "ecmo-support",
+          "title": "ECMO & Advanced Circulatory Support",
+          "section": "Reference Library",
+          "route": "/reference-library/critical-care/ecmo-support"
         }
       ]
     },
@@ -7830,6 +8484,18 @@
           "title": "White Phosphorus & Incendiary Casualties",
           "section": "Reference Library",
           "route": "/reference-library/resuscitation-airway/incendiary-chemical-burns"
+        }
+      ]
+    },
+    {
+      "text": "DDAVP (desmopressin acetate) injection prescribing information",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "sodium-disorders",
+          "title": "Sodium Disorders — Hypo- & Hypernatremia",
+          "section": "Reference Library",
+          "route": "/reference-library/critical-care/sodium-disorders"
         }
       ]
     },
@@ -7888,6 +8554,18 @@
       ]
     },
     {
+      "text": "Dexamethasone tablets (Decadron) FDA prescribing information — corticosteroid equivalent-dose table",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "steroid-conversion",
+          "title": "Steroid Equivalent Dosing",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/dosing-fluid-math/steroid-conversion"
+        }
+      ]
+    },
+    {
       "text": "Diagnostic Approach to Pleural Effusion in Adults. Am Fam Physician. 2006;73(7):1211-1220.",
       "group": "Other primary sources",
       "usedBy": [
@@ -7932,6 +8610,30 @@
           "title": "Digoxin Immune Fab (DigiFab) — Vial Dosing",
           "section": "Calculators",
           "route": "/calculators/toxicology-withdrawal/digoxin-immune-fab-dosing"
+        }
+      ]
+    },
+    {
+      "text": "Dilaudid (hydromorphone HCl) FDA prescribing information (drugs.com/pro)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "hydromorphone",
+          "title": "Hydromorphone",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/opioids/hydromorphone"
+        }
+      ]
+    },
+    {
+      "text": "Diprivan (propofol) injectable emulsion FDA prescribing information",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "propofol",
+          "title": "Propofol",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/induction-sedation-agents/propofol"
         }
       ]
     },
@@ -7992,6 +8694,18 @@
           "title": "Age-Adjusted D-Dimer",
           "section": "Calculators",
           "route": "/calculators/pulmonary-pe-dvt-resp-failure/age-adjusted-d-dimer"
+        }
+      ]
+    },
+    {
+      "text": "Droperidol Injection Prescribing Information (DailyMed setid 147e033d-d997-4ef6-8bb5-a9ba372590b2)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "droperidol",
+          "title": "Droperidol",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/antiemetics-aspiration-prophylaxis/droperidol"
         }
       ]
     },
@@ -8106,6 +8820,18 @@
           "title": "Hunter Serotonin Toxicity Criteria",
           "section": "Calculators",
           "route": "/calculators/toxicology-withdrawal/hunter-serotonin"
+        }
+      ]
+    },
+    {
+      "text": "Duramorph (morphine sulfate injection, preservative-free) FDA prescribing information (drugs.com/pro)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "morphine",
+          "title": "Morphine",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/opioids/morphine"
         }
       ]
     },
@@ -8326,6 +9052,18 @@
       ]
     },
     {
+      "text": "Famotidine Injection Prescribing Information (Pepcid Injection label, rxlist)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "famotidine",
+          "title": "Famotidine",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/antiemetics-aspiration-prophylaxis/famotidine"
+        }
+      ]
+    },
+    {
       "text": "Fatal Outcome of Status Epilepticus, Hyperthermia, Rhabdomyolysis After 25I-NBOMe Ingestion. Neurology, 2014",
       "group": "Other primary sources",
       "usedBy": [
@@ -8398,6 +9136,18 @@
       ]
     },
     {
+      "text": "FDA Safety Communication: Update on Safety of Andexxa (andexanet alfa), Dec 2025",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "anticoagulation-reversal",
+          "title": "Anticoagulation Reversal Reference",
+          "section": "Reference Library",
+          "route": "/reference-library/anticoagulation-labs/anticoagulation-reversal"
+        }
+      ]
+    },
+    {
       "text": "FDA. Guidance: Potassium Iodide as a Thyroid Blocking Agent in Radiation Emergencies. CDER, December 2001",
       "group": "Other primary sources",
       "usedBy": [
@@ -8406,6 +9156,18 @@
           "title": "Radiation — Thyroid Blocking & Decorporation Dosing",
           "section": "Reference Library",
           "route": "/reference-library/resuscitation-airway/radiation-decorporation-dosing"
+        }
+      ]
+    },
+    {
+      "text": "FDA. Update on the Safety of Andexxa — FDA Safety Communication, December 18, 2025",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "4-factor-pcc-kcentra",
+          "title": "4-Factor PCC (Kcentra)",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/anticoagulants-hemostatics/4-factor-pcc-kcentra"
         }
       ]
     },
@@ -8430,6 +9192,18 @@
           "title": "Thoracentesis",
           "section": "Procedures",
           "route": "/procedures/aspiration-drainage-procedures/thoracentesis"
+        }
+      ]
+    },
+    {
+      "text": "Fentanyl Citrate Injection (Hospira) FDA prescribing information 2023",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "fentanyl",
+          "title": "Fentanyl",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/opioids/fentanyl"
         }
       ]
     },
@@ -8530,6 +9304,18 @@
       ]
     },
     {
+      "text": "Flumazenil Injection FDA prescribing information (drugs.com/pro)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "flumazenil",
+          "title": "Flumazenil",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/reversal-anticholinergic-agents/flumazenil"
+        }
+      ]
+    },
+    {
       "text": "Focus on the agents most frequently responsible for perioperative anaphylaxis. Clin Mol Allergy. 2018.",
       "group": "Other primary sources",
       "usedBy": [
@@ -8550,6 +9336,18 @@
           "title": "Toxic Alcohols, Anticholinergics, Nicotine, Kratom & Anabolic Steroids",
           "section": "Reference Library",
           "route": "/reference-library/critical-care/tox-alcohols-anticholinergics-other"
+        }
+      ]
+    },
+    {
+      "text": "Forane (isoflurane) FDA prescribing information (drugs.com/pro)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "isoflurane",
+          "title": "Isoflurane",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/volatile-anesthetics/isoflurane"
         }
       ]
     },
@@ -8614,6 +9412,18 @@
       ]
     },
     {
+      "text": "Gaies MG et al. Pediatr Crit Care Med 2010;11:234-8 (PMID 19794327)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "vasoactive-inotropic-score",
+          "title": "Vasoactive-Inotropic Score (VIS)",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/dosing-fluid-math/vasoactive-inotropic-score"
+        }
+      ]
+    },
+    {
       "text": "Gamma-Hydroxybutyrate Toxicity. StatPearls NBK430781; Medscape/emedicine",
       "group": "Other primary sources",
       "usedBy": [
@@ -8622,6 +9432,18 @@
           "title": "Sedative-Hypnotic Toxicity — Benzodiazepines, Barbiturates, GHB",
           "section": "Reference Library",
           "route": "/reference-library/critical-care/tox-sedative-hypnotics"
+        }
+      ]
+    },
+    {
+      "text": "Gan TJ et al. Anesth Analg 2020;131:411-448 (PMID 32467512)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "droperidol",
+          "title": "Droperidol",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/antiemetics-aspiration-prophylaxis/droperidol"
         }
       ]
     },
@@ -8674,6 +9496,18 @@
       ]
     },
     {
+      "text": "Giapreza (angiotensin II) FDA prescribing information",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "pressor-inotrope-reference",
+          "title": "Vasopressors & Inotropes Reference",
+          "section": "Reference Library",
+          "route": "/reference-library/resuscitation-airway/pressor-inotrope-reference"
+        }
+      ]
+    },
+    {
       "text": "Global Initiative for Asthma (GINA). Global Strategy for Asthma Management and Prevention.",
       "group": "Other primary sources",
       "usedBy": [
@@ -8682,6 +9516,30 @@
           "title": "Pediatric Asthma Exacerbation — Severity & Management",
           "section": "Peds Module",
           "route": "/peds-module/peds-resuscitation-decision-support/peds-asthma-exacerbation-management"
+        }
+      ]
+    },
+    {
+      "text": "Glycopyrrolate Injection FDA prescribing information (drugs.com/pro)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "glycopyrrolate",
+          "title": "Glycopyrrolate",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/reversal-anticholinergic-agents/glycopyrrolate"
+        }
+      ]
+    },
+    {
+      "text": "Godwin SA, Burton JH, Gerardo CJ, et al. Clinical policy: procedural sedation and analgesia in the emergency department. Ann Emerg Med 2014;63(2):247-258 (PMID 24438649)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "procedural-sedation-workflow",
+          "title": "Procedural Sedation Workflow",
+          "section": "Procedures",
+          "route": "/procedures/airway-sedation-workflows/procedural-sedation-workflow"
         }
       ]
     },
@@ -8826,6 +9684,18 @@
           "title": "Ketamine — Pediatric RSI Induction",
           "section": "Drug & Dosing Cards",
           "route": "/drug-dosing/weight-age-based-pediatric-resuscitation-dosing/peds-ketamine-rsi"
+        }
+      ]
+    },
+    {
+      "text": "Greer A et al. Crit Care Med 2025;53:e374-e383 (PMID 39570063)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "physiologically-difficult-airway",
+          "title": "The Physiologically Difficult Airway",
+          "section": "Reference Library",
+          "route": "/reference-library/resuscitation-airway/physiologically-difficult-airway"
         }
       ]
     },
@@ -8998,6 +9868,18 @@
       ]
     },
     {
+      "text": "Hernandez G et al. Benefit with preventive noninvasive ventilation in subgroups of patients at high-risk for reintubation: a post hoc analysis. J Intensive Care 2022;10:43",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "ventilator-management",
+          "title": "Ventilator Management",
+          "section": "Reference Library",
+          "route": "/reference-library/resuscitation-airway/ventilator-management"
+        }
+      ]
+    },
+    {
       "text": "Hibbert RM, Atwell TD, Lekah A, et al. Safety of ultrasound-guided thoracentesis in patients with abnormal preprocedural coagulation parameters. Chest. 2013;144(2):456-463.",
       "group": "Other primary sources",
       "usedBy": [
@@ -9046,6 +9928,18 @@
       ]
     },
     {
+      "text": "Holmes JF et al. Acad Emerg Med 2005;12:814-9 (PMID 16141014)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "peds-glasgow-coma-scale",
+          "title": "Pediatric Glasgow Coma Scale",
+          "section": "Peds Module",
+          "route": "/peds-module/peds-resuscitation-decision-support/peds-glasgow-coma-scale"
+        }
+      ]
+    },
+    {
       "text": "Hopkinson-Cranz cube-root scaling law (ScienceDirect Topics, Scaled Distance overview)",
       "group": "Other primary sources",
       "usedBy": [
@@ -9054,6 +9948,30 @@
           "title": "Blast Injury — Taxonomy, Primary Blast & Blast TBI",
           "section": "Reference Library",
           "route": "/reference-library/resuscitation-airway/blast-injury"
+        }
+      ]
+    },
+    {
+      "text": "Horlocker TT et al. Reg Anesth Pain Med 2018;43:263-309 (PMID 29561531)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "enoxaparin-lmwh",
+          "title": "Enoxaparin (LMWH)",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/anticoagulants-hemostatics/enoxaparin-lmwh"
+        }
+      ]
+    },
+    {
+      "text": "Hornbein TF et al. Anesth Analg 1982;61:553-6 (PMID 7201254)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "nitrous-oxide",
+          "title": "Nitrous Oxide",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/volatile-anesthetics/nitrous-oxide"
         }
       ]
     },
@@ -9166,6 +10084,18 @@
       ]
     },
     {
+      "text": "ISMP List of Look-Alike Drug Names with Recommended Tall Man (Mixed Case) Letters",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "epinephrine",
+          "title": "Epinephrine",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/vasopressors-inotropes/epinephrine"
+        }
+      ]
+    },
+    {
       "text": "ISTH SSC Subcommittee on DIC. Updated definition and scoring of disseminated intravascular coagulation in 2025. J Thromb Haemost. 2025.",
       "group": "Other primary sources",
       "usedBy": [
@@ -9174,6 +10104,18 @@
           "title": "ISTH DIC Score",
           "section": "Calculators",
           "route": "/calculators/icu-critical-care/isth-dic-score"
+        }
+      ]
+    },
+    {
+      "text": "Isuprel (isoproterenol) FDA prescribing information",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "pressor-inotrope-reference",
+          "title": "Vasopressors & Inotropes Reference",
+          "section": "Reference Library",
+          "route": "/reference-library/resuscitation-airway/pressor-inotrope-reference"
         }
       ]
     },
@@ -9198,6 +10140,18 @@
           "title": "Adjusted / Lean Body Weight",
           "section": "Drug & Dosing Cards",
           "route": "/drug-dosing/dosing-fluid-math/adjusted-body-weight"
+        }
+      ]
+    },
+    {
+      "text": "Jentzer JC et al. Cardiogenic Shock Classification to Predict Mortality in the Cardiac Intensive Care Unit. J Am Coll Cardiol 2019;74:2117-2128 (PMID 31548097)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "shock-classification",
+          "title": "Shock Classification & Bedside Diagnosis",
+          "section": "Reference Library",
+          "route": "/reference-library/resuscitation-airway/shock-classification"
         }
       ]
     },
@@ -9346,6 +10300,18 @@
       ]
     },
     {
+      "text": "Kakkos S et al. Cochrane Database Syst Rev 2022;1:CD005258 (PMID 35089599)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "icu-workflow",
+          "title": "ICU Workflow — Admission, Rounding, Signout",
+          "section": "Reference Library",
+          "route": "/reference-library/critical-care/icu-workflow"
+        }
+      ]
+    },
+    {
       "text": "Kalmar AF, et al. Influence of steep Trendelenburg position and CO2 pneumoperitoneum on cardiovascular, cerebrovascular, and respiratory homeostasis during robotic prostatectomy. Br J Anaesth. 2010.",
       "group": "Other primary sources",
       "usedBy": [
@@ -9394,6 +10360,18 @@
       ]
     },
     {
+      "text": "Kcentra (Prothrombin Complex Concentrate, Human) US Prescribing Information, CSL Behring (drugs.com/pro/kcentra) 2023",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "4-factor-pcc-kcentra",
+          "title": "4-Factor PCC (Kcentra)",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/anticoagulants-hemostatics/4-factor-pcc-kcentra"
+        }
+      ]
+    },
+    {
       "text": "Kehe K, Szinicz L. Medical aspects of sulphur mustard poisoning. Toxicology. 2005;214(3):198-209",
       "group": "Other primary sources",
       "usedBy": [
@@ -9438,6 +10416,18 @@
           "title": "Severe Alcohol Withdrawal / Delirium Tremens — ICU Escalation",
           "section": "Reference Library",
           "route": "/reference-library/critical-care/severe-alcohol-withdrawal-dts"
+        }
+      ]
+    },
+    {
+      "text": "Ketalar (ketamine HCl) FDA prescribing information",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "peds-ketamine-rsi",
+          "title": "Ketamine — Pediatric RSI Induction",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/weight-age-based-pediatric-resuscitation-dosing/peds-ketamine-rsi"
         }
       ]
     },
@@ -9587,6 +10577,18 @@
     },
     {
       "text": "Koponen T et al. Br J Anaesth 2019",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "vasoactive-inotropic-score",
+          "title": "Vasoactive-Inotropic Score (VIS)",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/dosing-fluid-math/vasoactive-inotropic-score"
+        }
+      ]
+    },
+    {
+      "text": "Koponen T et al. Br J Anaesth 2019;122:428-36 (PMID 30857599)",
       "group": "Other primary sources",
       "usedBy": [
         {
@@ -9766,6 +10768,18 @@
       ]
     },
     {
+      "text": "Lewis K et al. Crit Care Med 2025;53:e711-e727 (PMID 39982143)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "padis-bundle",
+          "title": "PADIS Bundle & RASS",
+          "section": "Reference Library",
+          "route": "/reference-library/critical-care/padis-bundle"
+        }
+      ]
+    },
+    {
       "text": "Li JS, Sexton DJ, Mick N, et al. Proposed modifications to the Duke criteria for the diagnosis of infective endocarditis. Clin Infect Dis. 2000;30(4):633-638.",
       "group": "Other primary sources",
       "usedBy": [
@@ -9798,6 +10812,18 @@
           "title": "CURB-65",
           "section": "Calculators",
           "route": "/calculators/pulmonary-pe-dvt-resp-failure/curb-65"
+        }
+      ]
+    },
+    {
+      "text": "Lin YC et al. Sci Rep 2017;7:15323 (PMID 29127294)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "meperidine",
+          "title": "Meperidine",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/opioids/meperidine"
         }
       ]
     },
@@ -9934,6 +10960,30 @@
       ]
     },
     {
+      "text": "Lovenox (enoxaparin sodium) Prescribing Information, Sanofi (drugs.com/pro/lovenox)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "enoxaparin-lmwh",
+          "title": "Enoxaparin (LMWH)",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/anticoagulants-hemostatics/enoxaparin-lmwh"
+        }
+      ]
+    },
+    {
+      "text": "Lovenox (enoxaparin) FDA prescribing information, Overdosage section",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "protamine-sulfate",
+          "title": "Protamine Sulfate",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/anticoagulants-hemostatics/protamine-sulfate"
+        }
+      ]
+    },
+    {
       "text": "Lund CC, Browder NC. The estimation of areas of burns. Surg Gynecol Obstet. 1944;79:352-358 (original chart).",
       "group": "Other primary sources",
       "usedBy": [
@@ -10026,6 +11076,18 @@
           "title": "Hyperosmolar Therapy — HTS vs Mannitol",
           "section": "Reference Library",
           "route": "/reference-library/resuscitation-airway/hyperosmolar-therapy"
+        }
+      ]
+    },
+    {
+      "text": "Mapleson WW. Br J Anaesth 1996;76:179-85 (PMID 8777094)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "nitrous-oxide",
+          "title": "Nitrous Oxide",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/volatile-anesthetics/nitrous-oxide"
         }
       ]
     },
@@ -10174,6 +11236,18 @@
       ]
     },
     {
+      "text": "Meperidine Hydrochloride Injection FDA prescribing information (drugs.com/pro)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "meperidine",
+          "title": "Meperidine",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/opioids/meperidine"
+        }
+      ]
+    },
+    {
       "text": "Merck Manual Professional Edition",
       "group": "Other primary sources",
       "usedBy": [
@@ -10264,6 +11338,18 @@
       ]
     },
     {
+      "text": "MHAUS: Dantrolene Administration After an MH Event (mhaus.org)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "antidotes-reversal-agents",
+          "title": "Antidotes & Reversal Agents",
+          "section": "Reference Library",
+          "route": "/reference-library/resuscitation-airway/antidotes-reversal-agents"
+        }
+      ]
+    },
+    {
       "text": "Michael JB, Sztajnkrycer MD. Deadly pediatric poisons: nine common agents that kill at low doses. Emerg Med Clin North Am. 2004;22(4):1019-1050.",
       "group": "Other primary sources",
       "usedBy": [
@@ -10272,6 +11358,30 @@
           "title": "Pediatric Toxic Ingestion — \"One Pill Can Kill\"",
           "section": "Peds Module",
           "route": "/peds-module/peds-resuscitation-decision-support/peds-toxic-ingestion-one-pill-can-kill"
+        }
+      ]
+    },
+    {
+      "text": "Midazolam HCl Syrup FDA prescribing information (drugs.com/pro)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "midazolam",
+          "title": "Midazolam",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/induction-sedation-agents/midazolam"
+        }
+      ]
+    },
+    {
+      "text": "Midazolam Injection FDA prescribing information (drugs.com/pro)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "midazolam",
+          "title": "Midazolam",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/induction-sedation-agents/midazolam"
         }
       ]
     },
@@ -10296,6 +11406,18 @@
           "title": "12-Lead: STEMI Criteria & Localization",
           "section": "Reference Library",
           "route": "/reference-library/cardiac-ecg/twelve-lead-stemi-criteria"
+        }
+      ]
+    },
+    {
+      "text": "Mills NL, Newby LK, Zaman S, et al. Fifth Universal Definition of Myocardial Infarction (2026). J Am Coll Cardiol 2026 (doi:10.1016/j.jacc.2026.07.025)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "heart-score",
+          "title": "HEART Score for Major Cardiac Events",
+          "section": "Calculators",
+          "route": "/calculators/cardiovascular-chest-pain-arrhythmia/heart-score"
         }
       ]
     },
@@ -10380,6 +11502,24 @@
           "title": "Accidental Hypothermia — Staging & Rewarming",
           "section": "Reference Library",
           "route": "/reference-library/critical-care/accidental-hypothermia-staging"
+        }
+      ]
+    },
+    {
+      "text": "Naloxone Hydrochloride Injection FDA prescribing information (drugs.com/pro)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "fentanyl",
+          "title": "Fentanyl",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/opioids/fentanyl"
+        },
+        {
+          "id": "naloxone",
+          "title": "Naloxone",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/reversal-anticholinergic-agents/naloxone"
         }
       ]
     },
@@ -10582,6 +11722,18 @@
       ]
     },
     {
+      "text": "Nexplanon (etonogestrel implant 68 mg) FDA labeling, sNDA approval extending use to 5 years, Jan 2026",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "contraception-methods",
+          "title": "Contraception — Methods & Emergency Contraception",
+          "section": "Reference Library",
+          "route": "/reference-library/obstetric-gynecologic/contraception-methods"
+        }
+      ]
+    },
+    {
       "text": "NFPA 472 / 1072. Standard for Competence of Responders to Hazardous Materials / WMD Incidents",
       "group": "Other primary sources",
       "usedBy": [
@@ -10602,6 +11754,18 @@
           "title": "NIH Stroke Scale (NIHSS)",
           "section": "Calculators",
           "route": "/calculators/neuro-stroke-head-injury/nihss"
+        }
+      ]
+    },
+    {
+      "text": "Nimbex (cisatracurium besylate) Prescribing Information, AbbVie (drugs.com/pro/nimbex)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "cisatracurium",
+          "title": "Cisatracurium",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/neuromuscular-blockers/cisatracurium"
         }
       ]
     },
@@ -10912,6 +12076,18 @@
       ]
     },
     {
+      "text": "Pieske B et al. Eur Heart J 2019;40:3297-3317 (PMID 31504452)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "heart-failure-continuum",
+          "title": "Heart Failure — Chronic to Acute",
+          "section": "Reference Library",
+          "route": "/reference-library/cardiac-ecg/heart-failure-continuum"
+        }
+      ]
+    },
+    {
       "text": "Pisters R et al. Chest 2010",
       "group": "Other primary sources",
       "usedBy": [
@@ -11086,6 +12262,18 @@
       ]
     },
     {
+      "text": "Protamine sulfate injection FDA prescribing information",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "protamine-sulfate",
+          "title": "Protamine Sulfate",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/anticoagulants-hemostatics/protamine-sulfate"
+        }
+      ]
+    },
+    {
       "text": "PTU/propranolol/hydrocortisone dosing and the antithyroid-before-iodine sequencing WebSearch-verified before writing.",
       "group": "Other primary sources",
       "usedBy": [
@@ -11106,6 +12294,18 @@
           "title": "Child-Pugh Score",
           "section": "Calculators",
           "route": "/calculators/gi-renal-metabolic/child-pugh"
+        }
+      ]
+    },
+    {
+      "text": "Qandil M et al. Pericardiocentesis, drainage and instilled tranexamic acid: 25-case series of penetrating cardiac tamponade. Injury 2026;57:113106 (PMID 41760498)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "shock-classification",
+          "title": "Shock Classification & Bedside Diagnosis",
+          "section": "Reference Library",
+          "route": "/reference-library/resuscitation-airway/shock-classification"
         }
       ]
     },
@@ -11214,6 +12414,18 @@
           "title": "Dissociative & Hallucinogen Toxicity — Ketamine, PCP, DXM, N2O, LSD, NBOMe",
           "section": "Reference Library",
           "route": "/reference-library/critical-care/tox-dissociatives-hallucinogens"
+        }
+      ]
+    },
+    {
+      "text": "Reddy YNV et al. Circulation 2018;138:861-870 (PMID 29792299)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "heart-failure-continuum",
+          "title": "Heart Failure — Chronic to Acute",
+          "section": "Reference Library",
+          "route": "/reference-library/cardiac-ecg/heart-failure-continuum"
         }
       ]
     },
@@ -11476,6 +12688,18 @@
       ]
     },
     {
+      "text": "Russotto V et al. Am J Respir Crit Care Med 2022;206:449-458 (PMID 35536310)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "physiologically-difficult-airway",
+          "title": "The Physiologically Difficult Airway",
+          "section": "Reference Library",
+          "route": "/reference-library/resuscitation-airway/physiologically-difficult-airway"
+        }
+      ]
+    },
+    {
       "text": "Rutherford RB, et al. Recommended standards for reports dealing with lower extremity ischemia: revised version. J Vasc Surg. 1997;26(3):517-538.",
       "group": "Other primary sources",
       "usedBy": [
@@ -11556,6 +12780,18 @@
           "title": "Neonatal HIE & Therapeutic Hypothermia",
           "section": "Peds Module",
           "route": "/peds-module/neonatology/neonatal-hie-cooling"
+        }
+      ]
+    },
+    {
+      "text": "Sarode R et al. Circulation 2013;128:1234-1243 (PMID 23935011)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "4-factor-pcc-kcentra",
+          "title": "4-Factor PCC (Kcentra)",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/anticoagulants-hemostatics/4-factor-pcc-kcentra"
         }
       ]
     },
@@ -12064,6 +13300,18 @@
       ]
     },
     {
+      "text": "Suprane (desflurane) Prescribing Information, Baxter (drugs.com/pro/suprane)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "desflurane",
+          "title": "Desflurane",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/volatile-anesthetics/desflurane"
+        }
+      ]
+    },
+    {
       "text": "Synovitz CK, Brown EJ. Pericardiocentesis. In: Roberts and Hedges' Clinical Procedures in Emergency Medicine, 7th ed.",
       "group": "Other primary sources",
       "usedBy": [
@@ -12132,6 +13380,18 @@
           "title": "Crush Syndrome — Entrapment, Extrication & Hyperkalemia",
           "section": "Reference Library",
           "route": "/reference-library/resuscitation-airway/crush-syndrome"
+        }
+      ]
+    },
+    {
+      "text": "Terlivaz (terlipressin) FDA prescribing information 2022",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "pressor-inotrope-reference",
+          "title": "Vasopressors & Inotropes Reference",
+          "section": "Reference Library",
+          "route": "/reference-library/resuscitation-airway/pressor-inotrope-reference"
         }
       ]
     },
@@ -12292,7 +13552,31 @@
       ]
     },
     {
+      "text": "Ultiva (remifentanil) FDA prescribing information",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "remifentanil",
+          "title": "Remifentanil",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/opioids/remifentanil"
+        }
+      ]
+    },
+    {
       "text": "US Medical Eligibility Criteria for Contraceptive Use, CDC 2024",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "contraception-methods",
+          "title": "Contraception — Methods & Emergency Contraception",
+          "section": "Reference Library",
+          "route": "/reference-library/obstetric-gynecologic/contraception-methods"
+        }
+      ]
+    },
+    {
+      "text": "US Selected Practice Recommendations for Contraceptive Use, CDC 2024",
       "group": "Other primary sources",
       "usedBy": [
         {
@@ -12372,6 +13656,18 @@
           "title": "Ophthalmologic Emergencies",
           "section": "Reference Library",
           "route": "/reference-library/ent-ophtho-dental-gu/ophthalmologic-emergencies"
+        }
+      ]
+    },
+    {
+      "text": "Vasostrict (vasopressin) FDA prescribing information",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "pressor-inotrope-reference",
+          "title": "Vasopressors & Inotropes Reference",
+          "section": "Reference Library",
+          "route": "/reference-library/resuscitation-airway/pressor-inotrope-reference"
         }
       ]
     },
@@ -12748,6 +14044,18 @@
       ]
     },
     {
+      "text": "Xylocaine (lidocaine HCl) Injection FDA prescribing information 2024",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "lidocaine",
+          "title": "Lidocaine",
+          "section": "Drug & Dosing Cards",
+          "route": "/drug-dosing/local-anesthetics/lidocaine"
+        }
+      ]
+    },
+    {
       "text": "Yang KL, Tobin MJ. A prospective study of indexes predicting the outcome of trials of weaning from mechanical ventilation. N Engl J Med. 1991;324(21):1445-1450 (RSBI)",
       "group": "Other primary sources",
       "usedBy": [
@@ -12780,6 +14088,18 @@
           "title": "Epistaxis Management",
           "section": "Procedures",
           "route": "/procedures/ent-ophtho-dental-gu/epistaxis-management"
+        }
+      ]
+    },
+    {
+      "text": "Zaman S et al. The Fifth Universal Definition of Myocardial Infarction: Towards a Truly Global Definition. Glob Heart 2026;21:85 (PMID 43066360)",
+      "group": "Other primary sources",
+      "usedBy": [
+        {
+          "id": "twelve-lead-stemi-criteria",
+          "title": "12-Lead: STEMI Criteria & Localization",
+          "section": "Reference Library",
+          "route": "/reference-library/cardiac-ecg/twelve-lead-stemi-criteria"
         }
       ]
     },

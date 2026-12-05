@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-25T00:00:00Z",
+  "generatedAt": "2026-12-05T00:00:00Z",
   "entries": [
     {
       "id": "apfel-ponv",
@@ -10900,7 +10900,7 @@
         "outpatient"
       ],
       "keywords": [
-        "Nexplanon implant 3 years",
+        "Nexplanon implant 5 years",
         "LNG-IUD 5-8 years",
         "copper IUD 10-12 years most effective EC",
         "depo-provera BMD",
@@ -10978,8 +10978,8 @@
       ],
       "keywords": [
         "no IUP on TVUS",
-        "discriminatory zone 1500-3000",
-        "beta-hCG rise 53% in 48h",
+        "discriminatory zone 1500-3500",
+        "beta-hCG minimum rise 33-49% in 48h",
         "methotrexate 50 mg/m2",
         "day 4 and 7 hCG",
         "15% fall",
@@ -11403,7 +11403,7 @@
         "ICU"
       ],
       "keywords": [
-        "SBP >= 160 treat within 15-60 min",
+        "SBP >= 160 treat within 30-60 min",
         "labetalol 20-40-80",
         "hydralazine 5-10 mg",
         "magnesium 6 g load 1-2 g/hr",
